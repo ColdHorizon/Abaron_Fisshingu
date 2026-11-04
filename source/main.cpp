@@ -4,8 +4,10 @@
 #include <wiiuse/wpad.h>
 #include <ogc/lwp_watchdog.h>
 #include "Level.h"
+#include "Rod.h"
 #include "HydroArcha_png.h"
 #include "HydroArcha2_png.h"
+#include "AvaliRod_png.h"
 
 
 
@@ -15,8 +17,12 @@ int main(int argc, char **argv)
     HydroArcha.animationTimer = 0;
     HydroArcha.currentAnimation = 0;
     HydroArcha.maxAnimations = 1;
+    Rod avaliRod;
+    avaliRod.positionX = 420;
+    avaliRod.positionY = 420;
 
     GRRLIB_Init();
+    avaliRod.rodTexture = GRRLIB_LoadTexture(AvaliRod_png);
     GRRLIB_texImg* HydroArchaAnimation1 = GRRLIB_LoadTexture(HydroArcha_png);
     GRRLIB_texImg* HydroArchaAnimation2 = GRRLIB_LoadTexture(HydroArcha2_png);
     HydroArcha.mapAnimations[0] = HydroArchaAnimation1;
@@ -28,7 +34,7 @@ int main(int argc, char **argv)
     while(true)
     {
         HydroArcha.animationTimer++;
-        if (HydroArcha.animationTimer >= 120)
+        if (HydroArcha.animationTimer >= 60)
         {
             if (HydroArcha.currentAnimation == HydroArcha.maxAnimations)
             {
@@ -43,6 +49,7 @@ int main(int argc, char **argv)
 
         WPAD_ScanPads();
         GRRLIB_DrawImg(0, 0, HydroArcha.mapAnimations[HydroArcha.currentAnimation], 0, 1, 1, 0xFFFFFFFF);
+        GRRLIB_DrawImg(avaliRod.positionX, avaliRod.positionY, avaliRod.rodTexture, 0, 1, 1, 0xFFFFFFFF);
         GRRLIB_Render();
 
         if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_HOME)
