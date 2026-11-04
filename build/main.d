@@ -81,7 +81,10 @@ main.o: \
  C:/devkitPro/libogc/include/bte/bd_addr.h \
  C:/devkitPro/libogc/include/ogc/lwp_watchdog.h \
  C:/devkitPro/libogc/include/ogcsys.h \
- C:/devkitPro/libogc/include/tuxedo/ppc/clock.h
+ C:/devkitPro/libogc/include/tuxedo/ppc/clock.h \
+ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Level.h \
+ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/HydroArcha_png.h \
+ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/HydroArcha2_png.h
 C:/devkitPro/portlibs/wii/include/grrlib.h:
 C:/devkitPro/libogc/include/gccore.h:
 C:/devkitPro/libogc/include/ogc/dsp.h:
@@ -164,3 +167,6 @@ C:/devkitPro/libogc/include/bte/bd_addr.h:
 C:/devkitPro/libogc/include/ogc/lwp_watchdog.h:
 C:/devkitPro/libogc/include/ogcsys.h:
 C:/devkitPro/libogc/include/tuxedo/ppc/clock.h:
+C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Level.h:
+C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/HydroArcha_png.h:
+C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/HydroArcha2_png.h:

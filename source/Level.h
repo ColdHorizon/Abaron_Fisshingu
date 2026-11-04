@@ -5,7 +5,10 @@
 
 class Level {
 public:
-    GRRLIB_teximg* mapAnimations[10];
+    GRRLIB_texImg* mapAnimations[10];
+    int animationTimer;
+    int currentAnimation;
+    int maxAnimations;
 };
 
 #endif // LEVEL_H
