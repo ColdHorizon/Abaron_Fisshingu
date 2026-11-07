@@ -6,7 +6,7 @@
 extern const uint8_t AvaliRod_png[];
 extern const uint8_t AvaliRod_png_end[];
 #if __cplusplus >= 201103L
-static constexpr size_t AvaliRod_png_size=437;
+static constexpr size_t AvaliRod_png_size=1285;
 #else
-static const size_t AvaliRod_png_size=437;
+static const size_t AvaliRod_png_size=1285;
 #endif
