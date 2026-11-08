@@ -2,7 +2,7 @@
 #define HOOK_H
 
 #include <grrlib.h>
-#include "WaterSpots.h"
+#include "LiquidAmmoniaSpots.h"
 
 class Hook {
 public:
@@ -26,13 +26,13 @@ public:
             }
     }
 
-    void IsCollidingWithAWaterSpot(WaterSpots waterSpots[], int maxWaterSpots)
+    void IsCollidingWithLiquidAmmoniaSpots(LiquidAmmoniaSpot liquidAmmoniaSpots[], int maxLiquidAmmoniaSpots)
     {
-        for (int i = 0; i < maxWaterSpots; i++)
+        for (int i = 0; i < maxLiquidAmmoniaSpots; i++)
         {
             if (GRRLIB_RectOnRect(
-                    waterSpots[i].positionX, waterSpots[i].positionY,
-                    waterSpots[i].sizeX, waterSpots[i].sizeY,
+                    liquidAmmoniaSpots[i].positionX, liquidAmmoniaSpots[i].positionY,
+                    liquidAmmoniaSpots[i].sizeX, liquidAmmoniaSpots[i].sizeY,
                     positionX, positionY, sizeX, sizeY))
                     {
                        return; 

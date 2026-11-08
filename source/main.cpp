@@ -6,7 +6,7 @@
 #include "Level.h"
 #include "Rod.h"
 #include "Hook.h"
-#include "WaterSpots.h"
+#include "LiquidAmmoniaSpots.h"
 #include "HydroArcha_png.h"
 #include "HydroArcha2_png.h"
 #include "AvaliRod_png.h"
@@ -22,7 +22,7 @@ void Load()
     HydroArcha.animationTimer = 0;
     HydroArcha.currentAnimation = 0;
     HydroArcha.maxAnimations = 1;
-    HydroArcha.maxWaterSpots = 50;
+    HydroArcha.maxLiquidAmmoniaSpots = 50;
     avaliRod.positionX = 420;
     avaliRod.positionY = 350;
     hookStorage[0].active = 0;
@@ -31,7 +31,7 @@ void Load()
     HydroArcha.mapAnimations[0] = GRRLIB_LoadTexture(HydroArcha_png);
     HydroArcha.mapAnimations[1] = GRRLIB_LoadTexture(HydroArcha2_png);
 
-    WaterSpots waterSpotsRec[50] = {
+    LiquidAmmoniaSpot liquidAmmoniaSpotsRec[50] = {
         { 0, 318, 12, 43 }, { 12, 318, 13, 43 }, { 25, 318, 13, 43 }, { 38, 318, 13, 49 }, { 51, 318, 13, 49 },
         { 64, 318, 12, 62 }, { 76, 318, 13, 62 }, { 89, 318, 13, 62 }, { 102, 318, 13, 73 }, { 115, 318, 13, 87 },
         { 128, 318, 12, 87 }, { 140, 318, 13, 98 }, { 153, 322, 13, 94 }, { 166, 322, 13, 94 }, { 179, 322, 13, 94 },
@@ -44,9 +44,9 @@ void Load()
         { 576, 371, 12, 92 }, { 588, 371, 13, 92 }, { 601, 371, 13, 92 }, { 614, 381, 13, 82 }, { 627, 381, 13, 82 }
     };
 
-    for (int i = 0; i < HydroArcha.maxWaterSpots; i++)
+    for (int i = 0; i < HydroArcha.maxLiquidAmmoniaSpots; i++)
     {
-        HydroArcha.waterSpots[i] = waterSpotsRec[i];
+        HydroArcha.liquidAmmoniaSpots[i] = liquidAmmoniaSpotsRec[i];
     }
 }
 
@@ -68,9 +68,9 @@ int main(int argc, char **argv)
         GRRLIB_DrawImg(0, 0, HydroArcha.mapAnimations[HydroArcha.currentAnimation], 0, 1, 1, 0xFFFFFFFF);
         if (debug == 1)
         {
-            for (int i = 0; i < HydroArcha.maxWaterSpots; i++)
+            for (int i = 0; i < HydroArcha.maxLiquidAmmoniaSpots; i++)
             {
-                GRRLIB_Rectangle(HydroArcha.waterSpots[i].positionX, HydroArcha.waterSpots[i].positionY, HydroArcha.waterSpots[i].sizeX, HydroArcha.waterSpots[i].sizeY, 0x0000FFFF, true);
+                GRRLIB_Rectangle(HydroArcha.liquidAmmoniaSpots[i].positionX, HydroArcha.liquidAmmoniaSpots[i].positionY, HydroArcha.liquidAmmoniaSpots[i].sizeX, HydroArcha.liquidAmmoniaSpots[i].sizeY, 0x0000FFFF, true);
             }
         }
         if (hookStorage[0].active == 1)
@@ -81,7 +81,7 @@ int main(int argc, char **argv)
             }
             else
             {
-                hookStorage[0].IsCollidingWithAWaterSpot(HydroArcha.waterSpots,50);
+                hookStorage[0].IsCollidingWithLiquidAmmoniaSpots(HydroArcha.liquidAmmoniaSpots, HydroArcha.maxLiquidAmmoniaSpots);
             }
             GRRLIB_DrawImg(hookStorage[0].positionX, hookStorage[0].positionY, hookStorage[0].hookTexture, 0,hookStorage[0].sizeX/20.0f,hookStorage[0].sizeY/20.0f, 0xFFFFFFFF);
         }
