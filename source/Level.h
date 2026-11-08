@@ -2,10 +2,13 @@
 #define LEVEL_H
 
 #include <grrlib.h>
+#include "WaterSpots.h"
 
 class Level {
 public:
     GRRLIB_texImg* mapAnimations[10];
+    WaterSpots waterSpots[50];
+    int maxWaterSpots;
     int animationTimer;
     int currentAnimation;
     int maxAnimations;
