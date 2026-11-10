@@ -83,6 +83,7 @@ main.o: \
  C:/devkitPro/libogc/include/ogcsys.h \
  C:/devkitPro/libogc/include/tuxedo/ppc/clock.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Level.h \
+ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Fish.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/LiquidAmmoniaBorders.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/LiquidAmmoniaSpots.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Rod.h \
@@ -174,6 +175,7 @@ C:/devkitPro/libogc/include/ogc/lwp_watchdog.h:
 C:/devkitPro/libogc/include/ogcsys.h:
 C:/devkitPro/libogc/include/tuxedo/ppc/clock.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Level.h:
+C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Fish.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/LiquidAmmoniaBorders.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/LiquidAmmoniaSpots.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Rod.h:

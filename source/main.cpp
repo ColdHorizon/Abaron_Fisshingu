@@ -25,6 +25,8 @@ void Load()
     HydroArcha.maxAnimations = 1;
     HydroArcha.maxLiquidAmmoniaSpots = 50;
     HydroArcha.maxLiquidAmmoniaBorders = 35;
+    HydroArcha.fishTimer = 0;
+    HydroArcha.maxFish = 10;
     avaliRod.positionX = 420;
     avaliRod.positionY = 350;
     hookStorage[0].active = 0;
@@ -74,8 +76,6 @@ void Load()
 
 int main(int argc, char **argv)
 {
-    
-
     GRRLIB_Init();
     Load();
 
@@ -85,6 +85,7 @@ int main(int argc, char **argv)
     while(true)
     {
         HydroArcha.animationChange();
+        HydroArcha.timer();
 
         WPAD_ScanPads();
         GRRLIB_DrawImg(0, 0, HydroArcha.mapAnimations[HydroArcha.currentAnimation], 0, 1, 1, 0xFFFFFFFF);
@@ -97,6 +98,16 @@ int main(int argc, char **argv)
             for(int i=0; i < HydroArcha.maxLiquidAmmoniaBorders;i++)
             {
                 GRRLIB_Rectangle(HydroArcha.liquidAmmoniaBorder[i].positionX,HydroArcha.liquidAmmoniaBorder[i].positionY,HydroArcha.liquidAmmoniaBorder[i].sizeX,HydroArcha.liquidAmmoniaBorder[i].sizeY,0xFF0000FF,true);
+            }
+        }
+        for(int i=0;i<HydroArcha.maxFish;i++)
+        {
+            if(HydroArcha.fishStorage[i].active==1)
+            {
+                if(debug==1)
+                {
+                GRRLIB_Rectangle(HydroArcha.fishStorage[i].positionX,HydroArcha.fishStorage[i].positionY,HydroArcha.fishStorage[i].sizeX,HydroArcha.fishStorage[i].sizeY,0x000000FF,true);
+                }
             }
         }
         if (hookStorage[0].active == 1)

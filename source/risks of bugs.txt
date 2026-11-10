@@ -1,1 +1,2 @@
 liquidAmoniaSpots not perfect
+solution: img have transparent border

@@ -7,8 +7,8 @@ class Fish {
 public:
     int positionX;
     int positionY;
-    int sizeX;
-    int sizeY;
+    int sizeX = 20;
+    int sizeY = 20;
     int active;
     GRRLIB_texImg* fishTexture;
 };
