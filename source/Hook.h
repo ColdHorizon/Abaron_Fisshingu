@@ -12,6 +12,7 @@ public:
     int sizeX = 20;
     int sizeY = 20;
     int active;
+    int placed;
     GRRLIB_texImg* hookTexture;
 
     void LaunchingHook()
@@ -35,15 +36,21 @@ public:
                     liquidAmmoniaSpots[i].sizeX, liquidAmmoniaSpots[i].sizeY,
                     positionX, positionY, sizeX, sizeY))
                     {
+                        placed =1;
                        return; 
                     }
            
             
         }
+        reset();
+    }
+    void reset()
+    {
+        placed =0;
         active =0;
         positionZ = 120;
         sizeX = 20;
-        sizeY = 20;    
+        sizeY = 20;   
     }
 };
 

@@ -7,6 +7,7 @@
 #include "Rod.h"
 #include "Hook.h"
 #include "LiquidAmmoniaSpots.h"
+#include "LiquidAmmoniaBorders.h"
 #include "HydroArcha_png.h"
 #include "HydroArcha2_png.h"
 #include "AvaliRod_png.h"
@@ -23,6 +24,7 @@ void Load()
     HydroArcha.currentAnimation = 0;
     HydroArcha.maxAnimations = 1;
     HydroArcha.maxLiquidAmmoniaSpots = 50;
+    HydroArcha.maxLiquidAmmoniaBorders = 35;
     avaliRod.positionX = 420;
     avaliRod.positionY = 350;
     hookStorage[0].active = 0;
@@ -48,6 +50,26 @@ void Load()
     {
         HydroArcha.liquidAmmoniaSpots[i] = liquidAmmoniaSpotsRec[i];
     }
+
+    LiquidAmmoniaBorder liquidAmmoniaBordersRec[35] = {
+        { 0, 298, 38, 20 }, { 38, 298, 38, 20 }, { 76, 298, 39, 20 },
+        { 115, 298, 38, 20 }, { 153, 302, 39, 20 }, { 192, 302, 38, 20 },
+        { 230, 302, 38, 20 }, { 268, 306, 39, 20 }, { 307, 306, 38, 20 },
+        { 345, 306, 39, 20 }, { 384, 317, 51, 20 }, { 435, 317, 38, 20 },
+        { 473, 329, 64, 20 }, { 537, 343, 13, 20 }, { 550, 351, 38, 20 },
+        { 588, 351, 26, 20 }, { 614, 361, 26, 20 },
+        { 0, 361, 38, 20 }, { 38, 367, 26, 20 }, { 64, 380, 25, 20 },
+        { 89, 380, 13, 20 }, { 102, 391, 13, 20 }, { 115, 405, 25, 20 },
+        { 140, 416, 26, 20 }, { 166, 416, 26, 20 }, { 192, 423, 25, 20 },
+        { 217, 423, 26, 20 }, { 243, 430, 51, 20 }, { 294, 430, 51, 20 },
+        { 345, 438, 58, 20 }, { 403, 438, 57, 20 }, { 460, 447, 39, 20 },
+        { 499, 455, 25, 20 }, { 524, 463, 64, 20 }, { 588, 463, 52, 20 }
+    };
+
+    for (int i = 0; i < HydroArcha.maxLiquidAmmoniaBorders; i++)
+    {
+        HydroArcha.liquidAmmoniaBorder[i] = liquidAmmoniaBordersRec[i];
+    }
 }
 
 int main(int argc, char **argv)
@@ -72,9 +94,17 @@ int main(int argc, char **argv)
             {
                 GRRLIB_Rectangle(HydroArcha.liquidAmmoniaSpots[i].positionX, HydroArcha.liquidAmmoniaSpots[i].positionY, HydroArcha.liquidAmmoniaSpots[i].sizeX, HydroArcha.liquidAmmoniaSpots[i].sizeY, 0x0000FFFF, true);
             }
+            for(int i=0; i < HydroArcha.maxLiquidAmmoniaBorders;i++)
+            {
+                GRRLIB_Rectangle(HydroArcha.liquidAmmoniaBorder[i].positionX,HydroArcha.liquidAmmoniaBorder[i].positionY,HydroArcha.liquidAmmoniaBorder[i].sizeX,HydroArcha.liquidAmmoniaBorder[i].sizeY,0xFF0000FF,true);
+            }
         }
         if (hookStorage[0].active == 1)
         {
+            if((WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_1)&& hookStorage[0].placed==1)
+            {
+                hookStorage[0].reset();
+            }
             if (hookStorage[0].positionZ >= 0)
             {
                 hookStorage[0].LaunchingHook();
