@@ -21,25 +21,6 @@ public:
     int currentAnimation;
     int maxAnimations;
 
-    void timer()
-    {
-        if(fishTimer >= 600)
-        {
-            for(int i = 0;i<maxFish;i++)
-            {
-                if(fishStorage[i].active==0)
-                {
-                    fishStorage[i].positionX = std::rand() % 481;
-                    fishStorage[i].positionY = std::rand() % 641;
-                    fishStorage[i].active =1;
-                    break;
-                }
-            }
-            fishTimer =0;
-        }
-        fishTimer++;
-    }
-
     void animationChange()
     {
         animationTimer++;
@@ -55,6 +36,81 @@ public:
             }
             animationTimer = 0;
         }
+    }
+
+    void timer()
+    {
+        if(fishTimer >= 300)
+        {
+            for(int i = 0;i<maxFish;i++)
+            {
+                if(fishStorage[i].active==0)
+                {
+                    int fishPositionX = 0;
+                    int fishPositionY = 0;
+                    int fishSizeX = fishStorage[i].sizeX;
+                    int fishSizeY = fishStorage[i].sizeY;
+                    while(true)
+                    {
+                        fishPositionX = std::rand() % 481;
+                        fishPositionY = std::rand() % 641;
+                    
+                        if(checkFishLiquidAmmoniaSpotsCollisions(fishPositionX,fishPositionY,fishSizeX,fishSizeY) == 1 &&
+                        checkFishLiquidAmmoniaBordersCollisions(fishPositionX,fishPositionY,fishSizeX,fishSizeY) == 0 &&
+                        checkFishCollisionsWithOtherFish(fishPositionX,fishPositionY,fishSizeX,fishSizeY) ==0)
+                        {
+                            break;
+                        }
+                    }
+                    fishStorage[i].positionX = fishPositionX;
+                    fishStorage[i].positionY = fishPositionY;
+                    fishStorage[i].active =1;
+                    break;
+                }
+            }
+            fishTimer =0;
+        }
+        fishTimer++;
+    }
+
+    int checkFishLiquidAmmoniaSpotsCollisions(int fishPositionX, int fishPositionY,int fishSizeX,int fishSizeY)
+    {
+        for(int i=0;i<maxLiquidAmmoniaSpots;i++)
+        {
+            if(GRRLIB_RectOnRect(liquidAmmoniaSpots[i].positionX,liquidAmmoniaSpots[i].positionY,liquidAmmoniaSpots[i].sizeX,liquidAmmoniaSpots[i].sizeY,fishPositionX,fishPositionY,fishSizeX,fishSizeY))
+            {
+                return 1;
+            }
+
+        }
+        return 0;
+
+    }
+    int checkFishLiquidAmmoniaBordersCollisions(int fishPositionX, int fishPositionY,int fishSizeX,int fishSizeY)
+    {
+        for(int i=0;i<maxLiquidAmmoniaBorders;i++)
+        {
+            if(GRRLIB_RectOnRect(liquidAmmoniaBorder[i].positionX,liquidAmmoniaBorder[i].positionY,liquidAmmoniaBorder[i].sizeX,liquidAmmoniaBorder[i].sizeY,fishPositionX,fishPositionY,fishSizeX,fishSizeY))
+            {
+                return 1;
+            }
+
+        }
+        return 0;
+        
+    }
+    int checkFishCollisionsWithOtherFish(int fishPositionX, int fishPositionY,int fishSizeX,int fishSizeY)
+    {
+        for(int i=0;i<maxFish;i++)
+        {
+            if(GRRLIB_RectOnRect(fishStorage[i].positionX,fishStorage[i].positionY,fishStorage[i].sizeX,fishStorage[i].sizeY,fishPositionX,fishPositionY,fishSizeX,fishSizeY))
+            {
+                return 1;
+            }
+
+        }
+        return 0;
+        
     }
 };
 

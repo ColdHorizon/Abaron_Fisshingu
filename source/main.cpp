@@ -13,6 +13,7 @@
 #include "AvaliRod_png.h"
 #include "Bobber_png.h"
 
+
 Level HydroArcha;
 Rod avaliRod;
 Hook hookStorage[1];
@@ -76,6 +77,8 @@ void Load()
 
 int main(int argc, char **argv)
 {
+    //add to level loading instead?
+    srand(time(NULL));
     GRRLIB_Init();
     Load();
 
@@ -86,6 +89,10 @@ int main(int argc, char **argv)
     {
         HydroArcha.animationChange();
         HydroArcha.timer();
+        for(int i=0;i<HydroArcha.maxFish;i++)
+        {
+            HydroArcha.fishStorage[i].Move();
+        }
 
         WPAD_ScanPads();
         GRRLIB_DrawImg(0, 0, HydroArcha.mapAnimations[HydroArcha.currentAnimation], 0, 1, 1, 0xFFFFFFFF);
