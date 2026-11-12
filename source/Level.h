@@ -52,8 +52,8 @@ public:
                     int fishSizeY = fishStorage[i].sizeY;
                     while(true)
                     {
-                        fishPositionX = std::rand() % 481;
-                        fishPositionY = std::rand() % 641;
+                        fishPositionX = std::rand() % 641;
+                        fishPositionY = std::rand() % 481;
                     
                         if(checkFishLiquidAmmoniaSpotsCollisions(fishPositionX,fishPositionY,fishSizeX,fishSizeY) == 1 &&
                         checkFishLiquidAmmoniaBordersCollisions(fishPositionX,fishPositionY,fishSizeX,fishSizeY) == 0 &&

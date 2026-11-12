@@ -91,7 +91,10 @@ int main(int argc, char **argv)
         HydroArcha.timer();
         for(int i=0;i<HydroArcha.maxFish;i++)
         {
-            HydroArcha.fishStorage[i].Move();
+            if(HydroArcha.fishStorage[i].active ==1)
+            {
+                HydroArcha.fishStorage[i].Move(HydroArcha,hookStorage[0]);
+            }
         }
 
         WPAD_ScanPads();
