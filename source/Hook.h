@@ -11,10 +11,8 @@ public:
     int positionZ = 120;
     int sizeX = 20;
     int sizeY = 20;
-    int firstMagnetSizeX = 100;
-    int firstMagnetSizeY = 100;
-    int secondMagnetSizeX = 50;
-    int secondMagnetSizeY = 50;
+    int firstMagnetSize = 100;
+    int secondMagnetSize = 50;
     int active;
     int placed;
     GRRLIB_texImg* hookTexture;

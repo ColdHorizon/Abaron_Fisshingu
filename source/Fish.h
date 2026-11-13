@@ -11,12 +11,17 @@ public:
     int positionY;
     int sizeX = 20;
     int sizeY = 20;
+    int speed = 5;
     int movementTimer = 0;
     int active;
-    //change when making the attractions system
-    int attracted = 1;
+    int attractionChance = 20;
+    int attracted = 0;
+    int lured = 0;
+    int luredTimer = std::rand() % 20;
+    int catchTimer = 60;
     GRRLIB_texImg* fishTexture;
 
+    //make better movement
     template <typename Level>
     void Move(Level& level, Hook& hook)
     {   
@@ -25,63 +30,63 @@ public:
             int movementDirection = checkFishAndHookDistance(hook);
 
             if (movementDirection == 0 &&
-                level.checkFishLiquidAmmoniaBordersCollisions(positionX - 5, positionY - 5, sizeX, sizeY) == 0
-            && checkIfFishGoingOutsideTheBox(positionX - 5, positionY - 5)==1)
+                level.checkFishLiquidAmmoniaBordersCollisions(positionX - speed, positionY - speed, sizeX, sizeY) == 0
+            && checkIfFishGoingOutsideTheBox(positionX - speed, positionY - speed)==1)
             {
-                positionX -= 5;
-                positionY -= 5;
+                positionX -= speed;
+                positionY -= speed;
                 movementTimer =0;
             }
             else if (movementDirection == 1 &&
-                    level.checkFishLiquidAmmoniaBordersCollisions(positionX - 5, positionY, sizeX, sizeY) == 0
-                && checkIfFishGoingOutsideTheBox(positionX - 5, positionY)==1)
+                    level.checkFishLiquidAmmoniaBordersCollisions(positionX - speed, positionY, sizeX, sizeY) == 0
+                && checkIfFishGoingOutsideTheBox(positionX - speed, positionY)==1)
             {
-                positionX -= 5;
+                positionX -= speed;
                 movementTimer =0;
             }
             else if (movementDirection == 2 &&
-                    level.checkFishLiquidAmmoniaBordersCollisions(positionX - 5, positionY + 5, sizeX, sizeY) == 0
-                && checkIfFishGoingOutsideTheBox(positionX - 5, positionY + 5)==1)
+                    level.checkFishLiquidAmmoniaBordersCollisions(positionX - speed, positionY + speed, sizeX, sizeY) == 0
+                && checkIfFishGoingOutsideTheBox(positionX - speed, positionY + speed)==1)
             {
-                positionX -= 5;
-                positionY += 5;
+                positionX -= speed;
+                positionY += speed;
                 movementTimer =0;
             }
             else if (movementDirection == 3 &&
-                    level.checkFishLiquidAmmoniaBordersCollisions(positionX, positionY + 5, sizeX, sizeY) == 0
-                && checkIfFishGoingOutsideTheBox(positionX, positionY + 5)==1)
+                    level.checkFishLiquidAmmoniaBordersCollisions(positionX, positionY + speed, sizeX, sizeY) == 0
+                && checkIfFishGoingOutsideTheBox(positionX, positionY + speed)==1)
             {
-                positionY += 5;
+                positionY += speed;
                 movementTimer =0;
             }
             else if (movementDirection == 4 &&
-                    level.checkFishLiquidAmmoniaBordersCollisions(positionX + 5, positionY + 5, sizeX, sizeY) == 0
-                && checkIfFishGoingOutsideTheBox(positionX + 5, positionY + 5)==1)
+                    level.checkFishLiquidAmmoniaBordersCollisions(positionX + speed, positionY + speed, sizeX, sizeY) == 0
+                && checkIfFishGoingOutsideTheBox(positionX + speed, positionY + speed)==1)
             {
-                positionX += 5;
-                positionY += 5;
+                positionX += speed;
+                positionY += speed;
                 movementTimer =0;
             }
             else if (movementDirection == 5 &&
-                    level.checkFishLiquidAmmoniaBordersCollisions(positionX + 5, positionY, sizeX, sizeY) == 0
-                && checkIfFishGoingOutsideTheBox(positionX + 5, positionY)==1)
+                    level.checkFishLiquidAmmoniaBordersCollisions(positionX + speed, positionY, sizeX, sizeY) == 0
+                && checkIfFishGoingOutsideTheBox(positionX + speed, positionY)==1)
             {
-                positionX += 5;
+                positionX += speed;
                 movementTimer =0;
             }
             else if (movementDirection == 6 &&
-                    level.checkFishLiquidAmmoniaBordersCollisions(positionX + 5, positionY - 5, sizeX, sizeY) == 0
-                && checkIfFishGoingOutsideTheBox(positionX + 5, positionY - 5)==1)
+                    level.checkFishLiquidAmmoniaBordersCollisions(positionX + speed, positionY - speed, sizeX, sizeY) == 0
+                && checkIfFishGoingOutsideTheBox(positionX + speed, positionY - speed)==1)
             {
-                positionX += 5;
-                positionY -= 5;
+                positionX += speed;
+                positionY -= speed;
                 movementTimer =0;
             }
             else if (movementDirection == 7 &&
-                    level.checkFishLiquidAmmoniaBordersCollisions(positionX, positionY - 5, sizeX, sizeY) == 0
-                && checkIfFishGoingOutsideTheBox(positionX, positionY - 5)==1)
+                    level.checkFishLiquidAmmoniaBordersCollisions(positionX, positionY - speed, sizeX, sizeY) == 0
+                && checkIfFishGoingOutsideTheBox(positionX, positionY - speed)==1)
             {
-                positionY -= 5;
+                positionY -= speed;
                 movementTimer =0;
             }
             else
@@ -97,8 +102,14 @@ public:
         if(hook.placed ==1)
         {
             int codeNumber = 0;
-            if(GRRLIB_RectOnRect(hook.positionX-hook.secondMagnetSizeX/2,hook.positionY-hook.secondMagnetSizeY/2,hook.secondMagnetSizeX,hook.secondMagnetSizeY,positionX,positionY,sizeX,sizeY))
+            if(GRRLIB_RectOnRect(positionX + sizeX / 4,positionY + sizeY / 4,sizeX / 2,sizeY / 2,hook.positionX,hook.positionY,hook.sizeX,hook.sizeY)&& attracted == 1)
             {
+                lured = 1;
+                return 8;
+            }
+            if(GRRLIB_RectOnRect(hook.positionX-hook.secondMagnetSize/2,hook.positionY-hook.secondMagnetSize/2,hook.secondMagnetSize,hook.secondMagnetSize,positionX,positionY,sizeX,sizeY))
+            {
+                testAttraction(1);
                 if(attracted == 1)
                 {
                     if(positionX > hook.positionX) 
@@ -126,9 +137,14 @@ public:
                         codeNumber +=30;
                     }
                 }
+                else
+                {
+                    return std::rand() % 9;
+                }
             }
-            else if(GRRLIB_RectOnRect(hook.positionX-hook.firstMagnetSizeX/2,hook.positionY-hook.firstMagnetSizeY/2,hook.firstMagnetSizeX,hook.firstMagnetSizeY,positionX,positionY,sizeX,sizeY))
+            else if(GRRLIB_RectOnRect(hook.positionX-hook.firstMagnetSize/2,hook.positionY-hook.firstMagnetSize/2,hook.firstMagnetSize,hook.firstMagnetSize,positionX,positionY,sizeX,sizeY))
             {
+                testAttraction(2);
                 if(attracted == 1)
                 {
                     if(positionX > hook.positionX) 
@@ -155,6 +171,10 @@ public:
                     {
                         codeNumber +=30;
                     }
+                }
+                else
+                {
+                    return std::rand() % 9;
                 }
             }
             else
@@ -199,7 +219,17 @@ public:
             }
             
         }
+        attracted = 0;
         return std::rand() % 9;
+    }
+
+    void testAttraction(int modifier)
+    {
+        int chance = std::rand() % attractionChance * modifier;
+        if(chance == 0)
+        {
+            attracted =1;
+        }
     }
 
     int checkIfFishGoingOutsideTheBox(int positionX,int positionY)
