@@ -12,12 +12,13 @@
 #include "HydroArcha2_png.h"
 #include "AvaliRod_png.h"
 #include "Bobber_png.h"
+#include "FishMarker_png.h"
 
 
 Level HydroArcha;
 Rod avaliRod;
 Hook hookStorage[1];
-int debug = 1;
+int debug = 0;
 
 void Load()
 {
@@ -33,6 +34,7 @@ void Load()
     hookStorage[0].active = 0;
     avaliRod.rodTexture = GRRLIB_LoadTexture(AvaliRod_png);
     hookStorage[0].hookTexture = GRRLIB_LoadTexture(Bobber_png);
+    HydroArcha.fishMarker = GRRLIB_LoadTexture(FishMarker_png);
     HydroArcha.mapAnimations[0] = GRRLIB_LoadTexture(HydroArcha_png);
     HydroArcha.mapAnimations[1] = GRRLIB_LoadTexture(HydroArcha2_png);
 
@@ -117,6 +119,10 @@ int main(int argc, char **argv)
                 if(debug==1)
                 {
                 GRRLIB_Rectangle(HydroArcha.fishStorage[i].positionX,HydroArcha.fishStorage[i].positionY,HydroArcha.fishStorage[i].sizeX,HydroArcha.fishStorage[i].sizeY,0x000000FF,true);
+                }
+                else
+                {
+                GRRLIB_DrawImg(HydroArcha.fishStorage[i].positionX,HydroArcha.fishStorage[i].positionY,HydroArcha.fishMarker,0, 1, 1, 0xFFFFFFFF);
                 }
             }
         }

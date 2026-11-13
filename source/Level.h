@@ -10,6 +10,7 @@
 class Level {
 public:
     GRRLIB_texImg* mapAnimations[10];
+    GRRLIB_texImg* fishMarker;
     LiquidAmmoniaSpot liquidAmmoniaSpots[50];
     LiquidAmmoniaBorder liquidAmmoniaBorder[35];
     Fish fishStorage[20];
