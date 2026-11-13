@@ -84,6 +84,10 @@ public:
                 positionY -= 5;
                 movementTimer =0;
             }
+            else
+            {
+                movementTimer = 0;
+            }
         }
         movementTimer++;
     }
@@ -91,107 +95,111 @@ public:
     int checkFishAndHookDistance(Hook& hook)
     {
         if(hook.placed ==1)
-        {   int codeNumber = 0;
-            if(GRRLIB_RectOnRect(hook.positionX,hook.positionY,hook.secondMagnetSizeX,hook.secondMagnetSizeY,positionX,positionY,sizeX,sizeY))
-            {   
-                if(attracted == 1)
-                {
-                    if(positionX > hook.positionX + hook.secondMagnetSizeX)
-                    {
-                        codeNumber +=1;
-                    }
-                    else if(positionX < hook.positionX + hook.secondMagnetSizeX)
-                    {
-                        codeNumber +=2; 
-                    }
-                    else
-                    {
-                        codeNumber +=3; 
-                    }
-                    if(positionY > hook.positionY + hook.secondMagnetSizeY)
-                    {
-                        codeNumber +=4;
-                    }
-                    else if(positionY < hook.positionY + hook.secondMagnetSizeY)
-                    {
-                        codeNumber +=5;
-                    }
-                    else
-                    {
-                        codeNumber +=6; 
-                    }
-                }
-            }
-            else if(GRRLIB_RectOnRect(hook.positionX,hook.positionY,hook.firstMagnetSizeX,hook.firstMagnetSizeY,positionX,positionY,sizeX,sizeY))
+        {
+            int codeNumber = 0;
+            if(GRRLIB_RectOnRect(hook.positionX-hook.secondMagnetSizeX/2,hook.positionY-hook.secondMagnetSizeY/2,hook.secondMagnetSizeX,hook.secondMagnetSizeY,positionX,positionY,sizeX,sizeY))
             {
                 if(attracted == 1)
                 {
-                    if(positionX > hook.positionX + hook.firstMagnetSizeX)
+                    if(positionX > hook.positionX) 
                     {
                         codeNumber +=1;
                     }
-                    else if(positionX < hook.positionX + hook.firstMagnetSizeX)
+                    else if(positionX < hook.positionX) 
                     {
                         codeNumber +=2;
                     }
-                    else
+                    else 
                     {
                         codeNumber +=3;
                     }
-                    if(positionY > hook.positionY + hook.firstMagnetSizeY)
+                    if(positionY > hook.positionY) 
                     {
-                        codeNumber +=4;
+                        codeNumber +=10;
                     }
-                    else if(positionY < hook.positionY + hook.firstMagnetSizeY)
+                    else if(positionY < hook.positionY) 
                     {
-                        codeNumber +=5;
+                        codeNumber +=20;
                     }
-                    else
+                    else 
                     {
-                        codeNumber +=6;
+                        codeNumber +=30;
                     }
                 }
             }
+            else if(GRRLIB_RectOnRect(hook.positionX-hook.firstMagnetSizeX/2,hook.positionY-hook.firstMagnetSizeY/2,hook.firstMagnetSizeX,hook.firstMagnetSizeY,positionX,positionY,sizeX,sizeY))
+            {
+                if(attracted == 1)
+                {
+                    if(positionX > hook.positionX) 
+                    {
+                        codeNumber +=1;
+                    }
+                    else if(positionX < hook.positionX) 
+                    {
+                        codeNumber +=2;
+                    }
+                    else 
+                    {
+                        codeNumber +=3;
+                    }
+                    if(positionY > hook.positionY) 
+                    {
+                        codeNumber +=10;
+                    }
+                    else if(positionY < hook.positionY) 
+                    {
+                        codeNumber +=20;
+                    }
+                    else 
+                    {
+                        codeNumber +=30;
+                    }
+                }
+            }
+            else
+            {
+                return std::rand() % 9;
+            }
+
             switch(codeNumber)
             {
-                int randomNumber = std::rand() % 3;
-                case 1:
-
+                case 11:
+                    return 0;
                 break;
-                case 2:
-                
+                case 12:
+                    return 6;
                 break;
-                case 3:
-                
+                case 13:
+                    return 7;
                 break;
-                case 4:
-                
+                case 21:
+                    return 2;
                 break;
-                case 5:
-                
+                case 22:
+                    return 4;
                 break;
-                case 6:
-                
+                case 23:
+                    return 3;
                 break;
-                case 7:
-                
+                case 31:
+                    return 1;
                 break;
-                case 8:
-                
+                case 32:
+                    return 5;
                 break;
-                case 9:
-                
+                case 33:
+                    return 8;
                 break;
                 default:
                     return std::rand() % 9;
                 break;
+                
+                
             }
+            
         }
-        else
-        {
-            return std::rand() % 9;
-        }
-
+        return std::rand() % 9;
     }
 
     int checkIfFishGoingOutsideTheBox(int positionX,int positionY)
