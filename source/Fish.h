@@ -13,16 +13,76 @@ public:
     int sizeY = 20;
     int speed = 5;
     int movementTimer = 0;
-    int active;
+    int active = 0;
     int attractionChance = 20;
     int attracted = 0;
     int lured = 0;
-    int luredTimer = std::rand() % 20;
+    int luredTimer = std::rand() % 20 + 120;
+    int catchable = 0;
     int catchTimer = 60;
+    int fighting = 0;
     GRRLIB_texImg* fishTexture;
 
     //make better movement
+    
+    void initialise()
+    {
+        movementTimer = 0;
+        attracted = 0;
+        lured = 0;
+        luredTimer = std::rand() % 20 + 120;
+        catchable = 0;
+        catchTimer = 60;
+        fighting = 0;
+    }
     template <typename Level>
+    void Act(Level& level, Hook& hook)
+    {
+        if(catchable == 1 && fighting == 0)
+        {
+            if(catchTimer ==0)
+            {
+                active =0;
+                initialise();
+                hook.reset();
+            }
+            catchTimer--;
+        }
+        else if(lured == 1)
+        {
+            //could cause an error in the futur?
+            if(luredTimer == 0)
+            {
+                if(OnlyCatchableFish(level)==1)
+                {
+                    catchable =1;
+                    lured =0;
+                }
+            }
+            else
+            {
+                luredTimer--;
+            }
+        }
+        else if(fighting ==0)
+        {
+            Move(level,hook);
+        }
+    }
+    template <typename Level>
+    int OnlyCatchableFish(Level& level)
+    {
+        for(int i = 0;i<level.maxFish;i++)
+        {
+            if(level.fishStorage[i].catchable ==1)
+            {
+                return 0;
+            }
+        }
+        return 1;
+
+    }
+    template <typename Level>   
     void Move(Level& level, Hook& hook)
     {   
         if(movementTimer >= 10)
@@ -225,7 +285,7 @@ public:
 
     void testAttraction(int modifier)
     {
-        int chance = std::rand() % attractionChance * modifier;
+        int chance = std::rand() % (attractionChance * modifier);
         if(chance == 0)
         {
             attracted =1;

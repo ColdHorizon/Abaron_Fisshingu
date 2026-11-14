@@ -95,7 +95,7 @@ int main(int argc, char **argv)
         {
             if(HydroArcha.fishStorage[i].active ==1)
             {
-                HydroArcha.fishStorage[i].Move(HydroArcha,hookStorage[0]);
+                HydroArcha.fishStorage[i].Act(HydroArcha,hookStorage[0]);
             }
         }
 
@@ -140,7 +140,18 @@ int main(int argc, char **argv)
             {
                 hookStorage[0].IsCollidingWithLiquidAmmoniaSpots(HydroArcha.liquidAmmoniaSpots, HydroArcha.maxLiquidAmmoniaSpots);
             }
-            GRRLIB_DrawImg(hookStorage[0].positionX, hookStorage[0].positionY, hookStorage[0].hookTexture, 0,hookStorage[0].sizeX/20.0f,hookStorage[0].sizeY/20.0f, 0xFFFFFFFF);
+            int visibleHook =1;
+            for(int i=0;i<HydroArcha.maxFish;i++)
+            {
+                if(HydroArcha.fishStorage[i].catchable==1)
+                {
+                    visibleHook =0;
+                }
+            }
+            if(visibleHook ==1)
+            {
+                GRRLIB_DrawImg(hookStorage[0].positionX, hookStorage[0].positionY, hookStorage[0].hookTexture, 0,hookStorage[0].sizeX/20.0f,hookStorage[0].sizeY/20.0f, 0xFFFFFFFF);
+            }
         }
         GRRLIB_DrawImg(avaliRod.positionX, avaliRod.positionY, avaliRod.rodTexture, 0, 1.5, 1.5, 0xFFFFFFFF);
         GRRLIB_Render();
