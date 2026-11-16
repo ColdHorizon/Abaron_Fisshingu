@@ -29,8 +29,6 @@ void Load()
     HydroArcha.maxLiquidAmmoniaBorders = 35;
     HydroArcha.fishTimer = 0;
     HydroArcha.maxFish = 10;
-    avaliRod.positionX = 420;
-    avaliRod.positionY = 350;
     hookStorage[0].active = 0;
     avaliRod.rodTexture = GRRLIB_LoadTexture(AvaliRod_png);
     hookStorage[0].hookTexture = GRRLIB_LoadTexture(Bobber_png);

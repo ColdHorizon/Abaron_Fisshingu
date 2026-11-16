@@ -48,21 +48,22 @@ public:
             }
             catchTimer--;
         }
-        else if(lured == 1)
+        else if(lured == 1 && hook.active ==1)
         {
-            //could cause an error in the futur?
             if(luredTimer == 0)
             {
-                if(OnlyCatchableFish(level)==1)
-                {
-                    catchable =1;
-                    lured =0;
-                }
+                catchable =1;
+                lured =0;
             }
             else
             {
                 luredTimer--;
             }
+        }
+        else if(lured == 1 && hook.active ==0)
+        {
+            lured = 0;
+            luredTimer = std::rand() % 20 + 120;
         }
         else if(fighting ==0)
         {
@@ -74,7 +75,7 @@ public:
     {
         for(int i = 0;i<level.maxFish;i++)
         {
-            if(level.fishStorage[i].catchable ==1)
+            if(level.fishStorage[i].lured ==1 || level.fishStorage[i].catchable ==1)
             {
                 return 0;
             }
@@ -87,7 +88,7 @@ public:
     {   
         if(movementTimer >= 10)
         {
-            int movementDirection = checkFishAndHookDistance(hook);
+            int movementDirection = checkFishAndHookDistance(level,hook);
 
             if (movementDirection == 0 &&
                 level.checkFishLiquidAmmoniaBordersCollisions(positionX - speed, positionY - speed, sizeX, sizeY) == 0
@@ -156,13 +157,13 @@ public:
         }
         movementTimer++;
     }
-
-    int checkFishAndHookDistance(Hook& hook)
+    template <typename Level>
+    int checkFishAndHookDistance(Level& level,Hook& hook)
     {
         if(hook.placed ==1)
         {
             int codeNumber = 0;
-            if(GRRLIB_RectOnRect(positionX + sizeX / 4,positionY + sizeY / 4,sizeX / 2,sizeY / 2,hook.positionX,hook.positionY,hook.sizeX,hook.sizeY)&& attracted == 1)
+            if(GRRLIB_RectOnRect(positionX + sizeX / 4,positionY + sizeY / 4,sizeX / 2,sizeY / 2,hook.positionX,hook.positionY,hook.sizeX,hook.sizeY)&& attracted == 1 && OnlyCatchableFish(level)==1)
             {
                 lured = 1;
                 return 8;
