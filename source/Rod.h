@@ -11,21 +11,21 @@ public:
 
     void ChangePosition(int change)
     {
-        if (change == 1 && positionX < 560)
+        if (change == 1 && positionY > 350)
         {
-            positionX+=2;
+            positionY-=2;
         }
-        else if (change == 2 && positionX > 0)
-        {
-            positionX-=2;
-        }
-        else if (change == 3 && positionY < 420)
+        else if (change == 2 && positionY < 400)
         {
             positionY+=2;
         }
-        else if (change == 4 && positionY > 325)
+        else if (change == 3 && positionX < 560)
         {
-            positionY-=2;
+            positionX+=2;
+        }
+        else if (change == 4 && positionX > -50)
+        {
+            positionX-=2;
         }
     }
 
