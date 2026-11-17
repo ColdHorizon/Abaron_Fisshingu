@@ -88,11 +88,14 @@ main.o: \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/LiquidAmmoniaSpots.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/LiquidAmmoniaBorders.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Rod.h \
+ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/GameState.h \
+ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/GameScene.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/HydroArcha_png.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/HydroArcha2_png.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/AvaliRod_png.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/Bobber_png.h \
- C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/FishMarker_png.h
+ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/FishMarker_png.h \
+ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/FreeMonoBold_ttf.h
 C:/devkitPro/portlibs/wii/include/grrlib.h:
 C:/devkitPro/libogc/include/gccore.h:
 C:/devkitPro/libogc/include/ogc/dsp.h:
@@ -181,8 +184,11 @@ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Hook.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/LiquidAmmoniaSpots.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/LiquidAmmoniaBorders.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Rod.h:
+C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/GameState.h:
+C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/GameScene.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/HydroArcha_png.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/HydroArcha2_png.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/AvaliRod_png.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/Bobber_png.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/FishMarker_png.h:
+C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/FreeMonoBold_ttf.h:

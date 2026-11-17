@@ -3,9 +3,12 @@
 #include <grrmod.h>
 #include <wiiuse/wpad.h>
 #include <ogc/lwp_watchdog.h>
+#include <cstdio>
 #include "Level.h"
 #include "Rod.h"
 #include "Hook.h"
+#include "GameState.h"
+#include "GameScene.h"
 #include "LiquidAmmoniaSpots.h"
 #include "LiquidAmmoniaBorders.h"
 #include "HydroArcha_png.h"
@@ -13,15 +16,24 @@
 #include "AvaliRod_png.h"
 #include "Bobber_png.h"
 #include "FishMarker_png.h"
+#include "FreeMonoBold_ttf.h"
 
 
 Level HydroArcha;
 Rod avaliRod;
 Hook hookStorage[1];
+GameState gameState;
+GameScene gameScene;
 int debug = 0;
-
+GRRLIB_ttfFont *debugFont;
 void Load()
 {
+    gameState.playing = 1;
+    gameState.pause = 0;
+    gameState.caught = 0;
+    gameScene.topOfWater = 1;
+    gameScene.underWater = 0;
+
     HydroArcha.animationTimer = 0;
     HydroArcha.currentAnimation = 0;
     HydroArcha.maxAnimations = 1;
@@ -35,6 +47,8 @@ void Load()
     HydroArcha.fishMarker = GRRLIB_LoadTexture(FishMarker_png);
     HydroArcha.mapAnimations[0] = GRRLIB_LoadTexture(HydroArcha_png);
     HydroArcha.mapAnimations[1] = GRRLIB_LoadTexture(HydroArcha2_png);
+    debugFont = GRRLIB_LoadTTF(FreeMonoBold_ttf,FreeMonoBold_ttf_size);
+    
 
     LiquidAmmoniaSpot liquidAmmoniaSpotsRec[50] = {
         { 0, 318, 12, 43 }, { 12, 318, 13, 43 }, { 25, 318, 13, 43 }, { 38, 318, 13, 49 }, { 51, 318, 13, 49 },
@@ -85,19 +99,47 @@ int main(int argc, char **argv)
     WPAD_Init();
     WPAD_SetDataFormat(WPAD_CHAN_0, WPAD_FMT_BTNS_ACC_IR);
     WPAD_SetVRes(WPAD_CHAN_0, 640, 480);
+    WPADData* wiiMote = WPAD_Data(WPAD_CHAN_0);
+    char wiiMoteAccelerationYReadings[16];
+    int catchingStage1=0;
+    
     while(true)
     {
+        WPAD_ScanPads();
+        uword wiiMoteAccelerationY = wiiMote->accel.y;
+        int wiiMoteAccelerationYInt = static_cast<int>(wiiMoteAccelerationY)-512;
+        sprintf(wiiMoteAccelerationYReadings,"%d",wiiMoteAccelerationYInt);
         HydroArcha.animationChange();
-        HydroArcha.timer();
-        for(int i=0;i<HydroArcha.maxFish;i++)
+        if(gameState.playing==1)
         {
-            if(HydroArcha.fishStorage[i].active ==1)
+            HydroArcha.timer();
+        }
+        if(gameState.playing ==1)
+        {
+            for(int i=0;i<HydroArcha.maxFish;i++)
             {
-                HydroArcha.fishStorage[i].Act(HydroArcha,hookStorage[0]);
+                if(HydroArcha.fishStorage[i].catchable ==1)
+                {
+                    //upgrade system in future
+                    if(wiiMoteAccelerationYInt <= -70 && catchingStage1 ==1)
+                    {
+                        catchingStage1 =0;
+                        gameState.playing =0;
+                        gameState.caught =1;
+                        HydroArcha.fishStorage[i].catchable = 0;
+                        HydroArcha.fishStorage[i].fighting = 1;
+                    }
+                    else if(wiiMoteAccelerationYInt >= -30)
+                    {
+                        catchingStage1 =1;
+                    }
+                }
+                if(HydroArcha.fishStorage[i].active ==1)
+                {
+                    HydroArcha.fishStorage[i].Act(HydroArcha,hookStorage[0]);
+                }
             }
         }
-
-        WPAD_ScanPads();
         GRRLIB_DrawImg(0, 0, HydroArcha.mapAnimations[HydroArcha.currentAnimation], 0, 1, 1, 0xFFFFFFFF);
         if (debug == 1)
         {
@@ -125,26 +167,32 @@ int main(int argc, char **argv)
             }
         }
         if (hookStorage[0].active == 1)
-        {
-            if((WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_1)&& hookStorage[0].placed==1)
+        {   int visibleHook =1;
+            if(gameState.playing ==1)
             {
-                hookStorage[0].reset();
-            }
-            if (hookStorage[0].positionZ >= 0)
-            {
-                hookStorage[0].LaunchingHook();
-            }
-            else
-            {
-                hookStorage[0].IsCollidingWithLiquidAmmoniaSpots(HydroArcha.liquidAmmoniaSpots, HydroArcha.maxLiquidAmmoniaSpots);
-            }
-            int visibleHook =1;
-            for(int i=0;i<HydroArcha.maxFish;i++)
-            {
-                if(HydroArcha.fishStorage[i].catchable==1)
+                if((WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_1)&& hookStorage[0].placed==1)
                 {
-                    visibleHook =0;
+                    hookStorage[0].reset();
                 }
+                if (hookStorage[0].positionZ >= 0)
+                {
+                    hookStorage[0].LaunchingHook();
+                }
+                else
+                {
+                    hookStorage[0].IsCollidingWithLiquidAmmoniaSpots(HydroArcha.liquidAmmoniaSpots, HydroArcha.maxLiquidAmmoniaSpots);
+                }     
+                for(int i=0;i<HydroArcha.maxFish;i++)
+                {
+                    if(HydroArcha.fishStorage[i].catchable==1)
+                    {
+                        visibleHook =0;
+                    }
+                }
+            }
+            else if(gameState.caught ==1)
+            {
+                visibleHook =0;
             }
             if(visibleHook ==1)
             {
@@ -152,33 +200,64 @@ int main(int argc, char **argv)
             }
         }
         GRRLIB_DrawImg(avaliRod.positionX, avaliRod.positionY, avaliRod.rodTexture, 0, 1.5, 1.5, 0xFFFFFFFF);
+        if(debug==1)
+        {
+            GRRLIB_PrintfTTF(50, 50, debugFont, wiiMoteAccelerationYReadings , 22, 0xFFFFFFFF);
+        }
+        if(gameState.caught==1)
+        {
+            GRRLIB_PrintfTTF(300,200,debugFont,"Hit",26, 0xFFFFFFFF);
+        }
+        if(gameState.pause ==1)
+        {
+            GRRLIB_PrintfTTF(300,200,debugFont,"Paused",26, 0xFFFFFFFF);
+        }
         GRRLIB_Render();
-
+        
         if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_HOME)
         {
             break;
         }
-        if (WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_UP)
+        if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_PLUS || WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_MINUS)
         {
-            avaliRod.ChangePosition(1);
+            if(gameState.caught ==0)
+            {
+                if(gameState.pause ==1)
+                {
+                    gameState.pause =0;
+                    gameState.playing =1;
+                }
+                else
+                {
+                    gameState.pause =1;
+                    gameState.playing =0;
+                }
+            }
         }
-        else if (WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_DOWN)
+        if(gameState.playing ==1)
         {
-            avaliRod.ChangePosition(2);
-        }
-        if (WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_LEFT)
-        {
-            avaliRod.ChangePosition(4);
-        }
-        else if (WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_RIGHT)
-        {
-            avaliRod.ChangePosition(3);
-        }
-        if ((WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_A) && hookStorage[0].active == 0)
-        {
-            hookStorage[0].positionX = avaliRod.positionX+65;
-            hookStorage[0].positionY = avaliRod.positionY;
-            hookStorage[0].active = 1;
+            if (WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_UP)
+            {
+                avaliRod.ChangePosition(1);
+            }
+            else if (WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_DOWN)
+            {
+                avaliRod.ChangePosition(2);
+            }
+            if (WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_LEFT)
+            {
+                avaliRod.ChangePosition(4);
+            }
+            else if (WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_RIGHT)
+            {
+                avaliRod.ChangePosition(3);
+            }
+            if ((WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_A) && hookStorage[0].active == 0)
+            {
+                hookStorage[0].positionX = avaliRod.positionX+65;
+                hookStorage[0].positionY = avaliRod.positionY;
+                hookStorage[0].active = 1;
+            }
         }
     }
 
