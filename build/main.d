@@ -96,6 +96,7 @@ main.o: \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/AvaliRod_png.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/Bobber_png.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/FishMarker_png.h \
+ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/Filtrazalo_png.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/FreeMonoBold_ttf.h
 C:/devkitPro/portlibs/wii/include/grrlib.h:
 C:/devkitPro/libogc/include/gccore.h:
@@ -193,4 +194,5 @@ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/HydroArchaUnderwater
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/AvaliRod_png.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/Bobber_png.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/FishMarker_png.h:
+C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/Filtrazalo_png.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/FreeMonoBold_ttf.h:

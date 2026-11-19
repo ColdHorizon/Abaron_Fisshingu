@@ -17,6 +17,7 @@
 #include "AvaliRod_png.h"
 #include "Bobber_png.h"
 #include "FishMarker_png.h"
+#include "Filtrazalo_png.h"
 #include "FreeMonoBold_ttf.h"
 
 
@@ -48,7 +49,12 @@ void Load()
     HydroArcha.fishMarker = GRRLIB_LoadTexture(FishMarker_png);
     HydroArcha.mapAnimations[0] = GRRLIB_LoadTexture(HydroArcha_png);
     HydroArcha.mapAnimations[1] = GRRLIB_LoadTexture(HydroArcha2_png);
-    HydroArcha.underwaterTexture = GRRLIB_LoadTexture(HydroArchaUnderwater_png);
+    HydroArcha.underwaterTexture = GRRLIB_LoadTexture(HydroArchaUnderwater_png); 
+    GRRLIB_texImg* filtrazaloTexture = GRRLIB_LoadTexture(Filtrazalo_png);
+    for (int i = 0; i < HydroArcha.maxFish; i++)
+    {
+        HydroArcha.fishStorage[i].fishTexture = filtrazaloTexture;
+    }
     debugFont = GRRLIB_LoadTTF(FreeMonoBold_ttf,FreeMonoBold_ttf_size);
     
 
@@ -104,6 +110,8 @@ int main(int argc, char **argv)
     WPADData* wiiMote = WPAD_Data(WPAD_CHAN_0);
     char wiiMoteAccelerationYReadings[16];
     int catchingStage1=0;
+    //can cause errors?
+    int fishInBattle = 0;
     
     while(true)
     {
@@ -132,6 +140,7 @@ int main(int argc, char **argv)
                             gameState.caught =1;
                             HydroArcha.fishStorage[i].catchable = 0;
                             HydroArcha.fishStorage[i].fighting = 1;
+                            fishInBattle = i;
                         }
                         else if(wiiMoteAccelerationYInt >= -30)
                         {
@@ -268,7 +277,12 @@ int main(int argc, char **argv)
         else if(gameScene.underWater ==1)
         {
             GRRLIB_DrawImg(0, 0, HydroArcha.underwaterTexture, 0, 1, 1, 0xFFFFFFFF);
+            GRRLIB_DrawImg(320, 240, HydroArcha.fishStorage[fishInBattle].fishTexture, 0, 1, 1, 0xFFFFFFFF);
             GRRLIB_Render();
+            if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_HOME)
+            {
+                break;
+            }
         }
     }
 

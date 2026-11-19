@@ -6,7 +6,7 @@
 extern const uint8_t Bobber_png[];
 extern const uint8_t Bobber_png_end[];
 #if __cplusplus >= 201103L
-static constexpr size_t Bobber_png_size=129;
+static constexpr size_t Bobber_png_size=191;
 #else
-static const size_t Bobber_png_size=129;
+static const size_t Bobber_png_size=191;
 #endif
