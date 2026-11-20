@@ -9,6 +9,8 @@ class Fish {
 public:
     int positionX;
     int positionY;
+    int flipX = 0;
+    int flipSizeX;
     int sizeX = 20;
     int sizeY = 20;
     int speed = 5;
@@ -21,6 +23,10 @@ public:
     int catchable = 0;
     int catchTimer = 60;
     int fighting = 0;
+    int fightingActTime = 0;
+    int swimmingPosition =0;
+    int underwaterSizeX;
+    int underwaterSizeY;
     GRRLIB_texImg* fishTexture;
 
     //make better movement
@@ -292,6 +298,57 @@ public:
             attracted =1;
         }
     }
+    void actInBattle()
+    {
+
+        if(fightingActTime <= 0)
+        {
+            int typeOfAct = std::rand() % 6;
+            switch(typeOfAct)
+            {
+                case 1:
+                    fightingActTime = 5;
+                    flipX = -1;
+                    swimmingPosition = 2;
+                break;
+                case 2:
+                    fightingActTime = 5;
+                    flipX = 1;
+                    swimmingPosition = -2;
+                break;
+                case 3:
+                    fightingActTime = 10;
+                    flipX = -1;
+                    swimmingPosition = 2;
+                break;
+                case 4:
+                    fightingActTime = 10;
+                    flipX = 1;
+                    swimmingPosition = -2;
+                break;
+                case 5:
+                    fightingActTime = 15;
+                    flipX = -1;
+                    swimmingPosition = 2;
+                break;
+                default:
+                    fightingActTime = 15;
+                    flipX = 1;
+                    swimmingPosition = -2;
+                break;
+            }
+
+        }
+        else
+        {
+            if((positionX>0 && swimmingPosition<0) || (positionX<640-underwaterSizeX && swimmingPosition>0))
+            {
+                positionX += swimmingPosition;
+            }
+        fightingActTime--;
+        }
+    }
+    
 
     int checkIfFishGoingOutsideTheBox(int positionX,int positionY)
     {

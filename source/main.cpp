@@ -51,9 +51,13 @@ void Load()
     HydroArcha.mapAnimations[1] = GRRLIB_LoadTexture(HydroArcha2_png);
     HydroArcha.underwaterTexture = GRRLIB_LoadTexture(HydroArchaUnderwater_png); 
     GRRLIB_texImg* filtrazaloTexture = GRRLIB_LoadTexture(Filtrazalo_png);
+    GRRLIB_SetHandle(filtrazaloTexture,filtrazaloTexture->w / 2,filtrazaloTexture->h / 2);
     for (int i = 0; i < HydroArcha.maxFish; i++)
     {
         HydroArcha.fishStorage[i].fishTexture = filtrazaloTexture;
+        HydroArcha.fishStorage[i].underwaterSizeX = filtrazaloTexture->w;
+        HydroArcha.fishStorage[i].underwaterSizeY = filtrazaloTexture->h;
+        HydroArcha.fishStorage[i].flipSizeX = filtrazaloTexture->w;
     }
     debugFont = GRRLIB_LoadTTF(FreeMonoBold_ttf,FreeMonoBold_ttf_size);
     
@@ -276,8 +280,18 @@ int main(int argc, char **argv)
         }
         else if(gameScene.underWater ==1)
         {
+            HydroArcha.fishStorage[fishInBattle].actInBattle();
             GRRLIB_DrawImg(0, 0, HydroArcha.underwaterTexture, 0, 1, 1, 0xFFFFFFFF);
-            GRRLIB_DrawImg(320, 240, HydroArcha.fishStorage[fishInBattle].fishTexture, 0, 1, 1, 0xFFFFFFFF);
+            //the line is not perfect(gonna have to make it more quality in the future)
+            if(HydroArcha.fishStorage[fishInBattle].flipX == -1)
+            {
+                GRRLIB_Rectangle(HydroArcha.fishStorage[fishInBattle].positionX+HydroArcha.fishStorage[fishInBattle].flipSizeX-5,0,5,240+HydroArcha.fishStorage[fishInBattle].underwaterSizeY/2,0xFFFFFFFF,true);
+            }
+            else
+            {
+                GRRLIB_Rectangle(HydroArcha.fishStorage[fishInBattle].positionX+5,0,5,240+HydroArcha.fishStorage[fishInBattle].underwaterSizeY/2,0xFFFFFFFF,true);
+            }
+            GRRLIB_DrawImg(HydroArcha.fishStorage[fishInBattle].positionX, 240, HydroArcha.fishStorage[fishInBattle].fishTexture, 0, HydroArcha.fishStorage[fishInBattle].flipX, 1, 0xFFFFFFFF);
             GRRLIB_Render();
             if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_HOME)
             {
