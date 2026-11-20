@@ -23,10 +23,21 @@ public:
     int catchable = 0;
     int catchTimer = 60;
     int fighting = 0;
+
     int fightingActTime = 0;
     int swimmingPosition =0;
     int underwaterSizeX;
     int underwaterSizeY;
+    float fishPowerAction1 = -0.25;
+    float fishPowerAction2 = 0.70;
+    float fishPowerAction3 = 0.82;
+    float fishPowerAction4 = -0.49;
+    float fishPowerAction5 = 0.80;
+    float fishPowerAction6 = -0.20;
+    float fishPowerActionDecrease = 0.20;
+    float currentResistance =std::rand() % 25 + 25;
+    float maxResistance = 100;
+    int linerBreakTimer = 20;
     GRRLIB_texImg* fishTexture;
 
     //make better movement
@@ -300,8 +311,12 @@ public:
     }
     void actInBattle()
     {
-
-        if(fightingActTime <= 0)
+        actInBattleMovement();
+        actInBattleResistance();
+    }
+    void actInBattleMovement()
+    {
+               if(fightingActTime <= 0)
         {
             int typeOfAct = std::rand() % 6;
             switch(typeOfAct)
@@ -348,7 +363,31 @@ public:
         fightingActTime--;
         }
     }
-    
+    void actInBattleResistance()
+    {
+        int action = std::rand() % 6;
+        switch(action)
+        {
+            case 1:
+                currentResistance += fishPowerAction1 - fishPowerActionDecrease;
+            break;
+            case 2:
+                currentResistance += fishPowerAction2 - fishPowerActionDecrease;
+            break;
+            case 3:
+                currentResistance += fishPowerAction3 - fishPowerActionDecrease;
+            break;
+            case 4:
+                currentResistance += fishPowerAction4 - fishPowerActionDecrease;
+            break;
+            case 5:
+                currentResistance += fishPowerAction5 - fishPowerActionDecrease;
+            break;
+            default:
+                currentResistance += fishPowerAction6 - fishPowerActionDecrease;
+            break;
+         }  
+    }
 
     int checkIfFishGoingOutsideTheBox(int positionX,int positionY)
     {

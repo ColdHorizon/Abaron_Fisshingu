@@ -14,6 +14,7 @@
 #include "HydroArcha_png.h"
 #include "HydroArcha2_png.h"
 #include "HydroArchaUnderwater_png.h"
+#include "FishingMeter_png.h"
 #include "AvaliRod_png.h"
 #include "Bobber_png.h"
 #include "FishMarker_png.h"
@@ -28,6 +29,7 @@ GameState gameState;
 GameScene gameScene;
 int debug = 0;
 GRRLIB_ttfFont *debugFont;
+GRRLIB_texImg* fishingMeter;
 void Load()
 {
     gameState.playing = 1;
@@ -50,6 +52,7 @@ void Load()
     HydroArcha.mapAnimations[0] = GRRLIB_LoadTexture(HydroArcha_png);
     HydroArcha.mapAnimations[1] = GRRLIB_LoadTexture(HydroArcha2_png);
     HydroArcha.underwaterTexture = GRRLIB_LoadTexture(HydroArchaUnderwater_png); 
+    fishingMeter = GRRLIB_LoadTexture(FishingMeter_png);
     GRRLIB_texImg* filtrazaloTexture = GRRLIB_LoadTexture(Filtrazalo_png);
     GRRLIB_SetHandle(filtrazaloTexture,filtrazaloTexture->w / 2,filtrazaloTexture->h / 2);
     for (int i = 0; i < HydroArcha.maxFish; i++)
@@ -285,13 +288,15 @@ int main(int argc, char **argv)
             //the line is not perfect(gonna have to make it more quality in the future)
             if(HydroArcha.fishStorage[fishInBattle].flipX == -1)
             {
-                GRRLIB_Rectangle(HydroArcha.fishStorage[fishInBattle].positionX+HydroArcha.fishStorage[fishInBattle].flipSizeX-5,0,5,240+HydroArcha.fishStorage[fishInBattle].underwaterSizeY/2,0xFFFFFFFF,true);
+                GRRLIB_Rectangle(HydroArcha.fishStorage[fishInBattle].positionX+HydroArcha.fishStorage[fishInBattle].flipSizeX-5,0,5,240+HydroArcha.fishStorage[fishInBattle].underwaterSizeY/2,0xFFFFFFBB,true);
             }
             else
             {
-                GRRLIB_Rectangle(HydroArcha.fishStorage[fishInBattle].positionX+5,0,5,240+HydroArcha.fishStorage[fishInBattle].underwaterSizeY/2,0xFFFFFFFF,true);
+                GRRLIB_Rectangle(HydroArcha.fishStorage[fishInBattle].positionX+5,0,5,240+HydroArcha.fishStorage[fishInBattle].underwaterSizeY/2,0xFFFFFFBB,true);
             }
             GRRLIB_DrawImg(HydroArcha.fishStorage[fishInBattle].positionX, 240, HydroArcha.fishStorage[fishInBattle].fishTexture, 0, HydroArcha.fishStorage[fishInBattle].flipX, 1, 0xFFFFFFFF);
+            GRRLIB_DrawImg(160,400,fishingMeter,0, 1, 1, 0xFFFFFFFF);
+            GRRLIB_Rectangle(219,406,202*(float)HydroArcha.fishStorage[fishInBattle].currentResistance/HydroArcha.fishStorage[fishInBattle].maxResistance,40,0x00FF00FF,true);
             GRRLIB_Render();
             if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_HOME)
             {
