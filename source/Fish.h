@@ -28,12 +28,30 @@ public:
     int swimmingPosition =0;
     int underwaterSizeX;
     int underwaterSizeY;
-    float fishPowerAction1 = -0.25;
-    float fishPowerAction2 = 0.70;
-    float fishPowerAction3 = 0.82;
-    float fishPowerAction4 = -0.49;
-    float fishPowerAction5 = 0.80;
-    float fishPowerAction6 = -0.20;
+    int currentMode = std::rand() % 3;
+    int fishPowerActionTimer = 60;
+
+    float fishPowerActionPassive1 = -4.05;
+    float fishPowerActionPassive2 = -4.00;
+    float fishPowerActionPassive3 = -2.90;
+    float fishPowerActionPassive4 = -1.10;
+    float fishPowerActionPassive5 = 2.00;
+    float fishPowerActionPassive6 = 1.00;
+
+    float fishPowerActionNeutral1 = -3.75;
+    float fishPowerActionNeutral2 = -2.40;
+    float fishPowerActionNeutral3 = 2.00;
+    float fishPowerActionNeutral4 = -2.00;
+    float fishPowerActionNeutral5 = 1.00;
+    float fishPowerActionNeutral6 = -2.20;
+
+    float fishPowerActionAgressive1 = 0.00;
+    float fishPowerActionAgressive2 = -4.30;
+    float fishPowerActionAgressive3 = 1.90;
+    float fishPowerActionAgressive4 = -2.00;
+    float fishPowerActionAgressive5 = 4.10;
+    float fishPowerActionAgressive6 = 3.00;
+
     float fishPowerActionDecrease = 0.20;
     float currentResistance =std::rand() % 25 + 25;
     float maxResistance = 100;
@@ -316,7 +334,7 @@ public:
     }
     void actInBattleMovement()
     {
-               if(fightingActTime <= 0)
+        if(fightingActTime <= 0)
         {
             int typeOfAct = std::rand() % 6;
             switch(typeOfAct)
@@ -366,27 +384,83 @@ public:
     void actInBattleResistance()
     {
         int action = std::rand() % 6;
-        switch(action)
+        if(fishPowerActionTimer <= 0){
+            currentMode = std::rand() % 3;
+        }
+        switch(currentMode)
         {
             case 1:
-                currentResistance += fishPowerAction1 - fishPowerActionDecrease;
+                switch(action)
+                {
+                    case 1:
+                        currentResistance += fishPowerActionPassive1 - fishPowerActionDecrease;
+                    break;
+                    case 2:
+                        currentResistance += fishPowerActionPassive2 - fishPowerActionDecrease;
+                    break;
+                    case 3:
+                        currentResistance += fishPowerActionPassive3 - fishPowerActionDecrease;
+                    break;
+                    case 4:
+                        currentResistance += fishPowerActionPassive4 - fishPowerActionDecrease;
+                    break;
+                    case 5:
+                        currentResistance += fishPowerActionPassive5 - fishPowerActionDecrease;
+                    break;
+                    default:
+                        currentResistance += fishPowerActionPassive6 - fishPowerActionDecrease;
+                    break;
+                }  
             break;
             case 2:
-                currentResistance += fishPowerAction2 - fishPowerActionDecrease;
-            break;
-            case 3:
-                currentResistance += fishPowerAction3 - fishPowerActionDecrease;
-            break;
-            case 4:
-                currentResistance += fishPowerAction4 - fishPowerActionDecrease;
-            break;
-            case 5:
-                currentResistance += fishPowerAction5 - fishPowerActionDecrease;
+                switch(action)
+                {
+                    case 1:
+                        currentResistance += fishPowerActionNeutral1 - fishPowerActionDecrease;
+                    break;
+                    case 2:
+                        currentResistance += fishPowerActionNeutral2 - fishPowerActionDecrease;
+                    break;
+                    case 3:
+                        currentResistance += fishPowerActionNeutral3 - fishPowerActionDecrease;
+                    break;
+                    case 4:
+                        currentResistance += fishPowerActionNeutral4 - fishPowerActionDecrease;
+                    break;
+                    case 5:
+                        currentResistance += fishPowerActionNeutral5 - fishPowerActionDecrease;
+                    break;
+                    default:
+                        currentResistance += fishPowerActionNeutral6 - fishPowerActionDecrease;
+                    break;
+                }  
             break;
             default:
-                currentResistance += fishPowerAction6 - fishPowerActionDecrease;
+                switch(action)
+                {
+                    case 1:
+                        currentResistance += fishPowerActionAgressive1 - fishPowerActionDecrease;
+                    break;
+                    case 2:
+                        currentResistance += fishPowerActionAgressive2 - fishPowerActionDecrease;
+                    break;
+                    case 3:
+                        currentResistance += fishPowerActionAgressive3 - fishPowerActionDecrease;
+                    break;
+                    case 4:
+                        currentResistance += fishPowerActionAgressive4 - fishPowerActionDecrease;
+                    break;
+                    case 5:
+                        currentResistance += fishPowerActionAgressive5 - fishPowerActionDecrease;
+                    break;
+                    default:
+                        currentResistance += fishPowerActionAgressive6 - fishPowerActionDecrease;
+                    break;
+                }  
             break;
-         }  
+        }
+    
+        fishPowerActionTimer--;
     }
 
     int checkIfFishGoingOutsideTheBox(int positionX,int positionY)

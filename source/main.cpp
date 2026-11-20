@@ -298,6 +298,10 @@ int main(int argc, char **argv)
             GRRLIB_DrawImg(160,400,fishingMeter,0, 1, 1, 0xFFFFFFFF);
             GRRLIB_Rectangle(219,406,202*(float)HydroArcha.fishStorage[fishInBattle].currentResistance/HydroArcha.fishStorage[fishInBattle].maxResistance,40,0x00FF00FF,true);
             GRRLIB_Render();
+            if (WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_A)
+            {
+                HydroArcha.fishStorage[fishInBattle].currentResistance+=3;
+            }
             if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_HOME)
             {
                 break;
