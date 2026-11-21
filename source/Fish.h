@@ -4,6 +4,9 @@
 #include <grrlib.h>
 #include <cstdlib>
 #include "Hook.h"
+#include "GameScene.h"
+#include "GameState.h"
+#include "Rod.h"
 
 class Fish {
 public:
@@ -53,9 +56,21 @@ public:
     float fishPowerActionAgressive6 = 3.00;
 
     float fishPowerActionDecrease = 0.20;
+
     float currentResistance =std::rand() % 25 + 25;
     float maxResistance = 100;
-    int linerBreakTimer = 20;
+
+    //change values?
+    int CurrentlineBreakTimerReseter =0;
+    int lineBreakTimerReseter = 20;
+    int lineBreakCurrentTimer =0;
+    int lineBreakTimer = 20;
+    int currentReflexTimer = 120;
+    int reflexTimer = 120;
+    int lineConsequence = 10;
+
+    int currentFishHealth = 500;
+
     GRRLIB_texImg* fishTexture;
 
     //make better movement
@@ -69,6 +84,14 @@ public:
         catchable = 0;
         catchTimer = 60;
         fighting = 0;
+        fightingActTime = 0;
+        lineBreakCurrentTimer =0;
+        CurrentlineBreakTimerReseter =0;
+        currentResistance =std::rand() % 25 + 25;
+        currentMode = std::rand() % 3;
+        fishPowerActionTimer = 60;
+        reflexTimer = 120;
+        currentFishHealth = 500;
     }
     template <typename Level>
     void Act(Level& level, Hook& hook)
@@ -77,9 +100,7 @@ public:
         {
             if(catchTimer ==0)
             {
-                active =0;
-                initialise();
-                hook.reset();
+                reset(hook);
             }
             catchTimer--;
         }
@@ -327,10 +348,11 @@ public:
             attracted =1;
         }
     }
-    void actInBattle()
+    void actInBattle(Hook& hook,GameScene& gameScene,Rod& rod)
     {
         actInBattleMovement();
         actInBattleResistance();
+        testResistance(hook,gameScene,rod);
     }
     void actInBattleMovement()
     {
@@ -462,7 +484,37 @@ public:
     
         fishPowerActionTimer--;
     }
-
+    void testResistance(Hook& hook,GameScene& gameScene,Rod& rod)
+    {
+        if((currentResistance > maxResistance && rod.reeling ==1) || (currentResistance < 0 && rod.reeling ==0))
+        {
+            lineBreakCurrentTimer++;
+        }
+        if(lineBreakCurrentTimer >= lineBreakTimer)
+        {
+            gameScene.underWater =0;
+            gameScene.topOfWater =1;
+            reset(hook);
+        }
+        if(CurrentlineBreakTimerReseter>= lineBreakTimerReseter)
+        {
+            lineBreakCurrentTimer--;
+            CurrentlineBreakTimerReseter =0;
+        }
+        else
+        {
+            CurrentlineBreakTimerReseter++;
+        }
+    }
+    void checkFishHealth(Hook& hook,GameState& gameState)
+    {
+        if(currentFishHealth <= 0)
+        {   
+            gameState.playing =0;
+            gameState.caught =1;
+            reset(hook);
+        }
+    }
     int checkIfFishGoingOutsideTheBox(int positionX,int positionY)
     {
         if(positionX > 0 && positionX < 640 && positionY > 0 && positionY < 480)
@@ -470,6 +522,12 @@ public:
             return 1;
         }
         return 0;
+    }
+    void reset(Hook& hook)
+    {
+        active =0;
+        initialise();
+        hook.reset();
     }
 };
 

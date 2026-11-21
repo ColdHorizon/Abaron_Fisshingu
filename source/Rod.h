@@ -7,6 +7,7 @@ class Rod {
 public:
     int positionX = 320;
     int positionY = 375;
+    int reeling;
     GRRLIB_texImg* rodTexture;
 
     void ChangePosition(int change)

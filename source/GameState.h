@@ -5,6 +5,7 @@ class GameState {
 public:
     int playing;
     int pause;
+    int hooked;
     int caught;
 };
 
