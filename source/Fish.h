@@ -3,6 +3,7 @@
 
 #include <grrlib.h>
 #include <cstdlib>
+#include <string>
 #include "Hook.h"
 #include "GameScene.h"
 #include "GameState.h"
@@ -10,6 +11,7 @@
 
 class Fish {
 public:
+    std::string fishName;
     int positionX;
     int positionY;
     int flipX = 0;

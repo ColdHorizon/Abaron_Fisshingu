@@ -7,6 +7,17 @@ public:
     int pause;
     int hooked;
     int caught;
+
+    void currentStateCaught()
+    {
+        caught =0;
+        playing =1;
+    }
+    void currentStateHooked()
+    {
+        hooked =0;
+        playing =1;
+    }
 };
 
 #endif // GAME_STATE_H

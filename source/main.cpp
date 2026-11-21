@@ -4,6 +4,7 @@
 #include <wiiuse/wpad.h>
 #include <ogc/lwp_watchdog.h>
 #include <cstdio>
+#include <string>
 #include "Level.h"
 #include "Rod.h"
 #include "Hook.h"
@@ -15,6 +16,7 @@
 #include "HydroArcha2_png.h"
 #include "HydroArchaUnderwater_png.h"
 #include "FishingMeter_png.h"
+#include "CaughtFishScene_png.h"
 #include "AvaliRod_png.h"
 #include "Bobber_png.h"
 #include "FishMarker_png.h"
@@ -30,6 +32,7 @@ GameScene gameScene;
 int debug = 0;
 GRRLIB_ttfFont *debugFont;
 GRRLIB_texImg* fishingMeter;
+GRRLIB_texImg* caughtFishSceneTexture;
 void Load()
 {
     gameState.playing = 1;
@@ -37,6 +40,7 @@ void Load()
     gameState.hooked = 0;
     gameScene.topOfWater = 1;
     gameScene.underWater = 0;
+    gameScene.caughtFish = 0;
 
     HydroArcha.animationTimer = 0;
     HydroArcha.currentAnimation = 0;
@@ -53,10 +57,12 @@ void Load()
     HydroArcha.mapAnimations[1] = GRRLIB_LoadTexture(HydroArcha2_png);
     HydroArcha.underwaterTexture = GRRLIB_LoadTexture(HydroArchaUnderwater_png); 
     fishingMeter = GRRLIB_LoadTexture(FishingMeter_png);
+    caughtFishSceneTexture = GRRLIB_LoadTexture(CaughtFishScene_png);
     GRRLIB_texImg* filtrazaloTexture = GRRLIB_LoadTexture(Filtrazalo_png);
     GRRLIB_SetHandle(filtrazaloTexture,filtrazaloTexture->w / 2,filtrazaloTexture->h / 2);
     for (int i = 0; i < HydroArcha.maxFish; i++)
     {
+        HydroArcha.fishStorage[i].fishName = "Filtrazalo";
         HydroArcha.fishStorage[i].fishTexture = filtrazaloTexture;
         HydroArcha.fishStorage[i].underwaterSizeX = filtrazaloTexture->w;
         HydroArcha.fishStorage[i].underwaterSizeY = filtrazaloTexture->h;
@@ -129,8 +135,7 @@ int main(int argc, char **argv)
         {
             if(gameState.caught ==1)
             {
-                gameState.caught =0;
-                gameState.playing =1;
+                gameState.currentStateCaught();
             }
             sprintf(wiiMoteAccelerationYReadings,"%d",wiiMoteAccelerationYInt);
             HydroArcha.animationChange();
@@ -232,18 +237,12 @@ int main(int argc, char **argv)
             }
             if(gameState.hooked==1)
             {
-                GRRLIB_PrintfTTF(300,200,debugFont,"Hit!!!",26, 0xFFFFFFFF);
-                gameScene.changeScene();
+                GRRLIB_PrintfTTF(300-26,200,debugFont,"Hit!!!",26, 0xFFFFFFFF);
+                gameScene.changeSceneWater();
             }
             if(gameState.pause ==1)
             {
-                GRRLIB_PrintfTTF(300,200,debugFont,"Paused",26, 0xFFFFFFFF);
-            }
-            GRRLIB_Render();
-            
-            if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_HOME)
-            {
-                break;
+                GRRLIB_PrintfTTF(300-26,200,debugFont,"Paused",26, 0xFFFFFFFF);
             }
             if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_PLUS || WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_MINUS)
             {
@@ -291,8 +290,7 @@ int main(int argc, char **argv)
         {
             if(gameState.hooked ==1)
             {
-                gameState.hooked =0;
-                gameState.playing =1;
+                gameState.currentStateHooked();
             }
             if(gameState.playing ==1)
             {
@@ -324,14 +322,13 @@ int main(int argc, char **argv)
             }
             if(gameState.pause ==1)
             {
-                GRRLIB_PrintfTTF(300,200,debugFont,"Paused",26, 0xFFFFFFFF);
+                GRRLIB_PrintfTTF(300-26,200,debugFont,"Paused",26, 0xFFFFFFFF);
             }
             if(gameState.caught==1)
             {
-                GRRLIB_PrintfTTF(300,200,debugFont,"Caught!!!",26, 0xFFFFFFFF);
-                gameScene.changeScene();
+                GRRLIB_PrintfTTF(300-26,200,debugFont,"Caught!!!",26, 0xFFFFFFFF);
+                gameScene.changeSceneCaught();
             }
-            GRRLIB_Render();
             if(gameState.playing==1)
             {
                 if (WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_A)
@@ -362,10 +359,24 @@ int main(int argc, char **argv)
                     }
                 }
             }
-            if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_HOME)
+        }
+        else if(gameScene.caughtFish == 1)
+        {
+            GRRLIB_DrawImg(0, 0, caughtFishSceneTexture, 0, 1, 1, 0xFFFFFFFF);
+            GRRLIB_DrawImg(320-(HydroArcha.fishStorage[fishInBattle].underwaterSizeX/2), 240, HydroArcha.fishStorage[fishInBattle].fishTexture, 0, 1, 1, 0xFFFFFFFF);
+            GRRLIB_PrintfTTF(265, 70, debugFont, HydroArcha.fishStorage[fishInBattle].fishName.c_str(), 20, 0xFFFFFFFF);
+            GRRLIB_PrintfTTF(265, 30, debugFont, "Caught", 32, 0xFFFFFFFF);
+            GRRLIB_PrintfTTF(190, 430, debugFont, "Press A to continue", 22, 0xFFFFFFFF);
+            if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_A)
             {
-                break;
-            }
+                gameScene.timer = 120;
+                gameScene.changeSceneCaught();
+            }      
+        }
+        GRRLIB_Render();
+        if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_HOME)
+        {
+            break;
         }
     }
 
