@@ -17,6 +17,7 @@
 #include "HydroArchaUnderwater_png.h"
 #include "FishingMeter_png.h"
 #include "CaughtFishScene_png.h"
+#include "ArrowMarker_png.h"
 #include "AvaliRod_png.h"
 #include "Bobber_png.h"
 #include "FishMarker_png.h"
@@ -33,6 +34,7 @@ int debug = 0;
 GRRLIB_ttfFont *debugFont;
 GRRLIB_texImg* fishingMeter;
 GRRLIB_texImg* caughtFishSceneTexture;
+GRRLIB_texImg* arrowMarker;
 void Load()
 {
     gameState.playing = 1;
@@ -58,6 +60,7 @@ void Load()
     HydroArcha.underwaterTexture = GRRLIB_LoadTexture(HydroArchaUnderwater_png); 
     fishingMeter = GRRLIB_LoadTexture(FishingMeter_png);
     caughtFishSceneTexture = GRRLIB_LoadTexture(CaughtFishScene_png);
+    arrowMarker = GRRLIB_LoadTexture(ArrowMarker_png);
     GRRLIB_texImg* filtrazaloTexture = GRRLIB_LoadTexture(Filtrazalo_png);
     GRRLIB_SetHandle(filtrazaloTexture,filtrazaloTexture->w / 2,filtrazaloTexture->h / 2);
     for (int i = 0; i < HydroArcha.maxFish; i++)
@@ -122,7 +125,9 @@ int main(int argc, char **argv)
     WPAD_SetVRes(WPAD_CHAN_0, 640, 480);
     WPADData* wiiMote = WPAD_Data(WPAD_CHAN_0);
     char wiiMoteAccelerationYReadings[16];
+    char wiiMoteAccelerationXReadings[16];
     int catchingStage1=0;
+    int reflexStage1 =0;
     //can cause errors?
     int fishInBattle = 0;
     
@@ -130,7 +135,9 @@ int main(int argc, char **argv)
     {
         WPAD_ScanPads();
         uword wiiMoteAccelerationY = wiiMote->accel.y;
+        uword wiiMoteAccelerationX = wiiMote->accel.x;
         int wiiMoteAccelerationYInt = static_cast<int>(wiiMoteAccelerationY)-512;
+        int wiiMoteAccelerationXInt = static_cast<int>(wiiMoteAccelerationX)-512;
         if(gameScene.topOfWater ==1)
         {
             if(gameState.caught ==1)
@@ -138,6 +145,7 @@ int main(int argc, char **argv)
                 gameState.currentStateCaught();
             }
             sprintf(wiiMoteAccelerationYReadings,"%d",wiiMoteAccelerationYInt);
+            sprintf(wiiMoteAccelerationXReadings,"%d",wiiMoteAccelerationXInt);
             HydroArcha.animationChange();
             if(gameState.playing==1)
             {
@@ -234,6 +242,7 @@ int main(int argc, char **argv)
             if(debug==1)
             {
                 GRRLIB_PrintfTTF(50, 50, debugFont, wiiMoteAccelerationYReadings , 22, 0xFFFFFFFF);
+                GRRLIB_PrintfTTF(50, 100, debugFont, wiiMoteAccelerationXReadings , 22, 0xFFFFFFFF);
             }
             if(gameState.hooked==1)
             {
@@ -319,6 +328,33 @@ int main(int argc, char **argv)
             else
             {
                 GRRLIB_Rectangle(219,406,202*(float)HydroArcha.fishStorage[fishInBattle].currentResistance/HydroArcha.fishStorage[fishInBattle].maxResistance,40,0x00FF00FF,true);
+            }
+            if(HydroArcha.fishStorage[fishInBattle].reflexActive ==1)
+            {
+                if(HydroArcha.fishStorage[fishInBattle].reflexSide == 0)
+                {
+                    if(wiiMoteAccelerationXInt <= -70 && reflexStage1 ==1)
+                    {
+                        HydroArcha.fishStorage[fishInBattle].resetReflex();
+                    }
+                    else if(wiiMoteAccelerationXInt >= -50)
+                    {
+                        reflexStage1 =1;
+                    }
+                    GRRLIB_DrawImg(40, 240, arrowMarker, 0, 1, 1, 0xFFFFFFFF);
+                }
+                else
+                {
+                    if(wiiMoteAccelerationXInt >= 70 && reflexStage1 ==1)
+                    {
+                        HydroArcha.fishStorage[fishInBattle].resetReflex();
+                    }
+                    else if(wiiMoteAccelerationXInt <= 50)
+                    {
+                        reflexStage1 =1;
+                    }        
+                    GRRLIB_DrawImg(600, 240, arrowMarker, 0, -1, 1, 0xFFFFFFFF);
+                }
             }
             if(gameState.pause ==1)
             {

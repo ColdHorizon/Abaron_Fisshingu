@@ -28,6 +28,7 @@ public:
     int catchable = 0;
     int catchTimer = 60;
     int fighting = 0;
+    int activeTime = 7260;
 
     int fightingActTime = 0;
     int swimmingPosition =0;
@@ -68,7 +69,10 @@ public:
     int lineBreakCurrentTimer =0;
     int lineBreakTimer = 20;
     int currentReflexTimer = 120;
-    int reflexTimer = 120;
+    int maxReflexTimer = 120;
+    int reflexChance = std::rand() % 1940 + 60;
+    int reflexSide = std::rand() % 2;
+    int reflexActive = 0;
     int lineConsequence = 10;
 
     int currentFishHealth = 500;
@@ -87,24 +91,41 @@ public:
         catchTimer = 60;
         fighting = 0;
         fightingActTime = 0;
+        activeTime = 7260;
         lineBreakCurrentTimer =0;
         CurrentlineBreakTimerReseter =0;
         currentResistance =std::rand() % 25 + 25;
         currentMode = std::rand() % 3;
         fishPowerActionTimer = 60;
-        reflexTimer = 120;
+        reflexChance = std::rand() % 1940 + 60;
+        reflexSide = std::rand() % 2;
+        currentReflexTimer = maxReflexTimer;
+        reflexActive = 0;
         currentFishHealth = 500;
     }
     template <typename Level>
     void Act(Level& level, Hook& hook)
     {
+        if(activeTime <= 0)
+        {
+            resetOnlyFish();
+            return;
+        }
+        decreaseActiveTimer();
         if(catchable == 1 && fighting == 0)
         {
-            if(catchTimer ==0)
+            if(hook.active==1)
             {
-                reset(hook);
+                if(catchTimer ==0)
+                {
+                    reset(hook);
+                }
+                catchTimer--;
             }
-            catchTimer--;
+            else
+            {
+                resetOnlyFish();
+            }
         }
         else if(lured == 1 && hook.active ==1)
         {
@@ -126,6 +147,13 @@ public:
         else if(fighting ==0)
         {
             Move(level,hook);
+        }
+    }
+    void decreaseActiveTimer()
+    {
+        if(attracted ==0)
+        {
+            activeTime--;
         }
     }
     template <typename Level>
@@ -341,7 +369,6 @@ public:
         attracted = 0;
         return std::rand() % 9;
     }
-
     void testAttraction(int modifier)
     {
         int chance = std::rand() % (attractionChance * modifier);
@@ -354,6 +381,7 @@ public:
     {
         actInBattleMovement();
         actInBattleResistance();
+        reflex();
         testResistance(hook,gameScene,rod);
     }
     void actInBattleMovement()
@@ -525,12 +553,52 @@ public:
         }
         return 0;
     }
+    void reflex()
+    {
+        if(reflexActive ==1)
+        {
+            if(currentReflexTimer <= 0)
+            {
+                lineBreakCurrentTimer+=lineConsequence;
+                resetReflex();
+            }
+            else
+            {
+                currentReflexTimer--;
+            }
+            
+        }
+        else
+        {
+            if(reflexChance <= 0)
+            {
+                reflexActive=1;
+            }
+            else
+            {
+                reflexChance--;
+            }
+        }
+
+    }
+    void resetReflex()
+    {
+        reflexChance = std::rand() % 1940 + 60;
+        reflexSide = std::rand() % 2;
+        currentReflexTimer = maxReflexTimer;
+        reflexActive = 0;
+    }
     void reset(Hook& hook)
     {
         active =0;
         initialise();
         hook.reset();
     }
+    void resetOnlyFish()
+    {
+        active =0;
+        initialise();
+    }   
 };
 
 #endif // FISH_H
