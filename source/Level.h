@@ -4,12 +4,14 @@
 #include <grrlib.h>
 #include <cstdlib>
 #include "Fish.h"
+#include "Bubble.h"
 #include "LiquidAmmoniaBorders.h"
 #include "LiquidAmmoniaSpots.h"
 
 class Level {
 public:
     GRRLIB_texImg* mapAnimations[10];
+    Bubble bubbles[2];
     GRRLIB_texImg* fishMarker;
     GRRLIB_texImg* underwaterTexture;
     LiquidAmmoniaSpot liquidAmmoniaSpots[50];
@@ -113,6 +115,20 @@ public:
         }
         return 0;
         
+    }
+    void moveBubbles()
+    {
+        for(int i=0;i < 2;i++)
+        {
+            if(bubbles[i].positionX<640)
+            {
+                bubbles[i].positionX+=2;
+            }
+            else
+            {
+                bubbles[i].positionX = -640;
+            }
+        }
     }
 };
 

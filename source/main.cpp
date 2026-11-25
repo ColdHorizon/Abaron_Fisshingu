@@ -15,6 +15,7 @@
 #include "HydroArcha_png.h"
 #include "HydroArcha2_png.h"
 #include "HydroArchaUnderwater_png.h"
+#include "Bubbles_png.h"
 #include "FishingMeter_png.h"
 #include "CaughtFishScene_png.h"
 #include "ArrowMarker_png.h"
@@ -58,6 +59,11 @@ void Load()
     HydroArcha.mapAnimations[0] = GRRLIB_LoadTexture(HydroArcha_png);
     HydroArcha.mapAnimations[1] = GRRLIB_LoadTexture(HydroArcha2_png);
     HydroArcha.underwaterTexture = GRRLIB_LoadTexture(HydroArchaUnderwater_png); 
+    GRRLIB_texImg* bubblesTexture = GRRLIB_LoadTexture(Bubbles_png);
+    HydroArcha.bubbles[0].bubbleTexture = bubblesTexture;
+    HydroArcha.bubbles[0].positionX = 0;
+    HydroArcha.bubbles[1].bubbleTexture = bubblesTexture;
+    HydroArcha.bubbles[1].positionX = -640;
     fishingMeter = GRRLIB_LoadTexture(FishingMeter_png);
     caughtFishSceneTexture = GRRLIB_LoadTexture(CaughtFishScene_png);
     arrowMarker = GRRLIB_LoadTexture(ArrowMarker_png);
@@ -355,6 +361,12 @@ int main(int argc, char **argv)
                     }        
                     GRRLIB_DrawImg(600, 240, arrowMarker, 0, -1, 1, 0xFFFFFFFF);
                 }
+            }
+            GRRLIB_DrawImg(HydroArcha.bubbles[0].positionX,0,HydroArcha.bubbles[0].bubbleTexture,0,1,1,0xFFFFFFFF);
+            GRRLIB_DrawImg(HydroArcha.bubbles[1].positionX,0,HydroArcha.bubbles[1].bubbleTexture,0,1,1,0xFFFFFFFF);
+            if(gameState.playing==1)
+            {
+                HydroArcha.moveBubbles();
             }
             if(gameState.pause ==1)
             {

@@ -12,7 +12,7 @@ public:
 
     void ChangePosition(int change)
     {
-        if (change == 1 && positionY > 350)
+        if (change == 1 && positionY > 310)
         {
             positionY-=2;
         }
