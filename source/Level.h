@@ -14,6 +14,7 @@ public:
     Bubble bubbles[2];
     GRRLIB_texImg* fishMarker;
     GRRLIB_texImg* underwaterTexture;
+    GRRLIB_texImg* levelDecorationTexture;
     LiquidAmmoniaSpot liquidAmmoniaSpots[50];
     LiquidAmmoniaBorder liquidAmmoniaBorder[35];
     Fish fishStorage[20];

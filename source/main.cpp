@@ -15,6 +15,7 @@
 #include "HydroArcha_png.h"
 #include "HydroArcha2_png.h"
 #include "HydroArchaUnderwater_png.h"
+#include "HydroArchaDec_png.h"
 #include "Bubbles_png.h"
 #include "FishingMeter_png.h"
 #include "CaughtFishScene_png.h"
@@ -59,6 +60,7 @@ void Load()
     HydroArcha.mapAnimations[0] = GRRLIB_LoadTexture(HydroArcha_png);
     HydroArcha.mapAnimations[1] = GRRLIB_LoadTexture(HydroArcha2_png);
     HydroArcha.underwaterTexture = GRRLIB_LoadTexture(HydroArchaUnderwater_png); 
+    HydroArcha.levelDecorationTexture = GRRLIB_LoadTexture(HydroArchaDec_png);
     GRRLIB_texImg* bubblesTexture = GRRLIB_LoadTexture(Bubbles_png);
     HydroArcha.bubbles[0].bubbleTexture = bubblesTexture;
     HydroArcha.bubbles[0].positionX = 0;
@@ -312,6 +314,7 @@ int main(int argc, char **argv)
                 HydroArcha.fishStorage[fishInBattle].actInBattle(hookStorage[0],gameScene,avaliRod);
             }
             GRRLIB_DrawImg(0, 0, HydroArcha.underwaterTexture, 0, 1, 1, 0xFFFFFFFF);
+            GRRLIB_DrawImg(0, 380, HydroArcha.levelDecorationTexture, 0, 1, 1, 0xFFFFFFFF);
             //the line is not perfect(gonna have to make it more quality in the future)
             if(HydroArcha.fishStorage[fishInBattle].flipX == -1)
             {
@@ -322,18 +325,18 @@ int main(int argc, char **argv)
                 GRRLIB_Rectangle(HydroArcha.fishStorage[fishInBattle].positionX+5,0,5,240+HydroArcha.fishStorage[fishInBattle].underwaterSizeY/2,0xFFFFFFBB,true);
             }
             GRRLIB_DrawImg(HydroArcha.fishStorage[fishInBattle].positionX, 240, HydroArcha.fishStorage[fishInBattle].fishTexture, 0, HydroArcha.fishStorage[fishInBattle].flipX, 1, 0xFFFFFFFF);
-            GRRLIB_DrawImg(160,400,fishingMeter,0, 1, 1, 0xFFFFFFFF);
+            GRRLIB_DrawImg(160,330,fishingMeter,0, 1, 1, 0xFFFFFFFF);
             if(HydroArcha.fishStorage[fishInBattle].currentResistance>=HydroArcha.fishStorage[fishInBattle].maxResistance)
             {
-                GRRLIB_Rectangle(219,406,202,40,0xFF0000FF,true);
+                GRRLIB_Rectangle(219,336,202,40,0xFF0000FF,true);
             }
             else if(HydroArcha.fishStorage[fishInBattle].currentResistance<=0)
             {
-                GRRLIB_Rectangle(219,406,0,40,0x00FF00FF,true);
+                GRRLIB_Rectangle(219,336,0,40,0x00FF00FF,true);
             }
             else
             {
-                GRRLIB_Rectangle(219,406,202*(float)HydroArcha.fishStorage[fishInBattle].currentResistance/HydroArcha.fishStorage[fishInBattle].maxResistance,40,0x00FF00FF,true);
+                GRRLIB_Rectangle(219,336,202*(float)HydroArcha.fishStorage[fishInBattle].currentResistance/HydroArcha.fishStorage[fishInBattle].maxResistance,40,0x00FF00FF,true);
             }
             if(HydroArcha.fishStorage[fishInBattle].reflexActive ==1)
             {
