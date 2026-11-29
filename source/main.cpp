@@ -6,6 +6,7 @@
 #include <cstdio>
 #include <string>
 #include "Level.h"
+#include "FishIndex.h"
 #include "Rod.h"
 #include "Hook.h"
 #include "GameState.h"
@@ -23,10 +24,9 @@
 #include "AvaliRod_png.h"
 #include "Bobber_png.h"
 #include "FishMarker_png.h"
-#include "Filtrazalo_png.h"
 #include "FreeMonoBold_ttf.h"
 
-
+FishIndex fishIndex;
 Level HydroArcha;
 Rod avaliRod;
 Hook hookStorage[1];
@@ -39,6 +39,7 @@ GRRLIB_texImg* caughtFishSceneTexture;
 GRRLIB_texImg* arrowMarker;
 void Load()
 {
+    fishIndex.loadImages();
     gameState.playing = 1;
     gameState.pause = 0;
     gameState.hooked = 0;
@@ -46,6 +47,7 @@ void Load()
     gameScene.underWater = 0;
     gameScene.caughtFish = 0;
 
+    HydroArcha.levelIndex = 2;
     HydroArcha.animationTimer = 0;
     HydroArcha.currentAnimation = 0;
     HydroArcha.maxAnimations = 1;
@@ -69,15 +71,9 @@ void Load()
     fishingMeter = GRRLIB_LoadTexture(FishingMeter_png);
     caughtFishSceneTexture = GRRLIB_LoadTexture(CaughtFishScene_png);
     arrowMarker = GRRLIB_LoadTexture(ArrowMarker_png);
-    GRRLIB_texImg* filtrazaloTexture = GRRLIB_LoadTexture(Filtrazalo_png);
-    GRRLIB_SetHandle(filtrazaloTexture,filtrazaloTexture->w / 2,filtrazaloTexture->h / 2);
     for (int i = 0; i < HydroArcha.maxFish; i++)
     {
-        HydroArcha.fishStorage[i].fishName = "Filtrazalo";
-        HydroArcha.fishStorage[i].fishTexture = filtrazaloTexture;
-        HydroArcha.fishStorage[i].underwaterSizeX = filtrazaloTexture->w;
-        HydroArcha.fishStorage[i].underwaterSizeY = filtrazaloTexture->h;
-        HydroArcha.fishStorage[i].flipSizeX = filtrazaloTexture->w;
+        HydroArcha.fishStorage[i].initialise(fishIndex,HydroArcha.levelIndex);
     }
     debugFont = GRRLIB_LoadTTF(FreeMonoBold_ttf,FreeMonoBold_ttf_size);
     

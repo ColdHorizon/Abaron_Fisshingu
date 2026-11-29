@@ -80,9 +80,10 @@ public:
     GRRLIB_texImg* fishTexture;
 
     //make better movement
-    
-    void initialise()
+    template <typename FishIndex>
+    void initialise(FishIndex& fishIndex,int levelIndex)
     {
+        fishIndex.addFishStats(*this,levelIndex);
         movementTimer = 0;
         attracted = 0;
         lured = 0;

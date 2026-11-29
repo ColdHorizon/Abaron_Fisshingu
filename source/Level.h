@@ -25,6 +25,7 @@ public:
     int animationTimer;
     int currentAnimation;
     int maxAnimations;
+    int levelIndex;
 
     void animationChange()
     {
