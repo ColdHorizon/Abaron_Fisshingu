@@ -18,38 +18,176 @@ public:
     GRRLIB_texImg* tiricatlisTexture;
     void addFishStats(Fish& fish,int levelIndex)
     {
-        int randomFish = std::rand() % 501;
+        int randomFish = std::rand() % 101;
         if(levelIndex==2)
         {
-            if(randomFish == 500)
+            if(randomFish == 100)
             {
-                fish.fishName = "MiningGoliathYellowEyes";
+                fish.fishName = "Mining Goliath Yellow Eyes";
                 fish.fishTexture = miningGoliathYellowEyesTexture;
+                fish.underwaterSizeMulti =2;
+                fish.attractionChance = 100;
+                fish.activeTime = 27260;
+                fish.reflexChance = std::rand() % 500 + 60;
+                fish.fishPowerActionTimer = 20;
+                fish.fishPowerActionPassive1 = -4.05;
+                fish.fishPowerActionPassive2 = -4.00;
+                fish.fishPowerActionPassive3 = -2.90;
+                fish.fishPowerActionPassive4 = -1.10;
+                fish.fishPowerActionPassive5 = 2.00;
+                fish.fishPowerActionPassive6 = 1.00;
+                fish.fishPowerActionNeutral1 = -3.75;
+                fish.fishPowerActionNeutral2 = -2.40;
+                fish.fishPowerActionNeutral3 = 2.00;
+                fish.fishPowerActionNeutral4 = -2.00;
+                fish.fishPowerActionNeutral5 = 1.00;
+                fish.fishPowerActionNeutral6 = -2.20;
+                fish.fishPowerActionAgressive1 = 0.00;
+                fish.fishPowerActionAgressive2 = -4.30;
+                fish.fishPowerActionAgressive3 = 1.90;
+                fish.fishPowerActionAgressive4 = -2.00;
+                fish.fishPowerActionAgressive5 = 4.10;
+                fish.fishPowerActionAgressive6 = 3.00;
             }
-            else if(randomFish > 480)
+            else if(randomFish >= 80)
             {
                 fish.fishName = "Terefactua";
                 fish.fishTexture = terefactuaTexture;
+                fish.underwaterSizeMulti =1;
+                fish.attractionChance = 50;
+                fish.activeTime = 7260;
+                fish.reflexChance = std::rand() % 800 + 60;
+                fish.fishPowerActionTimer = 40;
+                fish.fishPowerActionPassive1 = -4.05;
+                fish.fishPowerActionPassive2 = -4.00;
+                fish.fishPowerActionPassive3 = -2.90;
+                fish.fishPowerActionPassive4 = -1.10;
+                fish.fishPowerActionPassive5 = 2.00;
+                fish.fishPowerActionPassive6 = 1.00;
+                fish.fishPowerActionNeutral1 = -3.75;
+                fish.fishPowerActionNeutral2 = -2.40;
+                fish.fishPowerActionNeutral3 = 2.00;
+                fish.fishPowerActionNeutral4 = -2.00;
+                fish.fishPowerActionNeutral5 = 1.00;
+                fish.fishPowerActionNeutral6 = -2.20;
+                fish.fishPowerActionAgressive1 = 0.00;
+                fish.fishPowerActionAgressive2 = -4.30;
+                fish.fishPowerActionAgressive3 = 1.90;
+                fish.fishPowerActionAgressive4 = -2.00;
+                fish.fishPowerActionAgressive5 = 4.10;
+                fish.fishPowerActionAgressive6 = 3.00;
             }
-            else if(randomFish > 350)
+            else if(randomFish >= 50)
             {
                 fish.fishName = "Drazus";
                 fish.fishTexture = drazusTexture;
+                fish.underwaterSizeMulti =1;
+                fish.attractionChance = 30;
+                fish.activeTime = 7260;
+                fish.reflexChance = std::rand() % 1000 + 60;
+                fish.fishPowerActionTimer = 50;
+                fish.fishPowerActionPassive1 = -4.05;
+                fish.fishPowerActionPassive2 = -4.00;
+                fish.fishPowerActionPassive3 = -2.90;
+                fish.fishPowerActionPassive4 = -1.10;
+                fish.fishPowerActionPassive5 = 2.00;
+                fish.fishPowerActionPassive6 = 1.00;
+                fish.fishPowerActionNeutral1 = -3.75;
+                fish.fishPowerActionNeutral2 = -2.40;
+                fish.fishPowerActionNeutral3 = 2.00;
+                fish.fishPowerActionNeutral4 = -2.00;
+                fish.fishPowerActionNeutral5 = 1.00;
+                fish.fishPowerActionNeutral6 = -2.20;
+                fish.fishPowerActionAgressive1 = 0.00;
+                fish.fishPowerActionAgressive2 = -4.30;
+                fish.fishPowerActionAgressive3 = 1.90;
+                fish.fishPowerActionAgressive4 = -2.00;
+                fish.fishPowerActionAgressive5 = 4.10;
+                fish.fishPowerActionAgressive6 = 3.00;
             }
-            else if(randomFish > 220)
+            else if(randomFish >= 35)
             {
                 fish.fishName = "Radus";
                 fish.fishTexture = radusTexture;
+                fish.underwaterSizeMulti =1;
+                fish.attractionChance = 25;
+                fish.activeTime = 7260;
+                fish.reflexChance = std::rand() % 1500 + 60;
+                fish.fishPowerActionTimer = 60;
+                fish.fishPowerActionPassive1 = -4.05;
+                fish.fishPowerActionPassive2 = -4.00;
+                fish.fishPowerActionPassive3 = -2.90;
+                fish.fishPowerActionPassive4 = -1.10;
+                fish.fishPowerActionPassive5 = 2.00;
+                fish.fishPowerActionPassive6 = 1.00;
+                fish.fishPowerActionNeutral1 = -3.75;
+                fish.fishPowerActionNeutral2 = -2.40;
+                fish.fishPowerActionNeutral3 = 2.00;
+                fish.fishPowerActionNeutral4 = -2.00;
+                fish.fishPowerActionNeutral5 = 1.00;
+                fish.fishPowerActionNeutral6 = -2.20;
+                fish.fishPowerActionAgressive1 = 0.00;
+                fish.fishPowerActionAgressive2 = -4.30;
+                fish.fishPowerActionAgressive3 = 1.90;
+                fish.fishPowerActionAgressive4 = -2.00;
+                fish.fishPowerActionAgressive5 = 4.10;
+                fish.fishPowerActionAgressive6 = 3.00;
             }
-            else if(randomFish >= 100)
+            else if(randomFish >= 20)
             {
                 fish.fishName = "Filtrazalo";
                 fish.fishTexture = filtrazaloTexture;
+                fish.underwaterSizeMulti =1;
+                fish.attractionChance = 20;
+                fish.activeTime = 7260;
+                fish.reflexChance = std::rand() % 1800 + 60;
+                fish.fishPowerActionTimer = 60;
+                fish.fishPowerActionPassive1 = -4.05;
+                fish.fishPowerActionPassive2 = -4.00;
+                fish.fishPowerActionPassive3 = -2.90;
+                fish.fishPowerActionPassive4 = -1.10;
+                fish.fishPowerActionPassive5 = 2.00;
+                fish.fishPowerActionPassive6 = 1.00;
+                fish.fishPowerActionNeutral1 = -3.75;
+                fish.fishPowerActionNeutral2 = -2.40;
+                fish.fishPowerActionNeutral3 = 2.00;
+                fish.fishPowerActionNeutral4 = -2.00;
+                fish.fishPowerActionNeutral5 = 1.00;
+                fish.fishPowerActionNeutral6 = -2.20;
+                fish.fishPowerActionAgressive1 = 0.00;
+                fish.fishPowerActionAgressive2 = -4.30;
+                fish.fishPowerActionAgressive3 = 1.90;
+                fish.fishPowerActionAgressive4 = -2.00;
+                fish.fishPowerActionAgressive5 = 4.10;
+                fish.fishPowerActionAgressive6 = 3.00;
             }
             else
             {
                 fish.fishName = "Tiricatlis";
                 fish.fishTexture = tiricatlisTexture;
+                fish.underwaterSizeMulti =1;
+                fish.attractionChance = 10;
+                fish.activeTime = 7260;
+                fish.reflexChance = std::rand() % 2000 + 60;
+                fish.fishPowerActionTimer = 60;
+                fish.fishPowerActionPassive1 = -4.05;
+                fish.fishPowerActionPassive2 = -4.00;
+                fish.fishPowerActionPassive3 = -2.90;
+                fish.fishPowerActionPassive4 = -1.10;
+                fish.fishPowerActionPassive5 = 2.00;
+                fish.fishPowerActionPassive6 = 1.00;
+                fish.fishPowerActionNeutral1 = -3.75;
+                fish.fishPowerActionNeutral2 = -2.40;
+                fish.fishPowerActionNeutral3 = 2.00;
+                fish.fishPowerActionNeutral4 = -2.00;
+                fish.fishPowerActionNeutral5 = 1.00;
+                fish.fishPowerActionNeutral6 = -2.20;
+                fish.fishPowerActionAgressive1 = 0.00;
+                fish.fishPowerActionAgressive2 = -4.30;
+                fish.fishPowerActionAgressive3 = 1.90;
+                fish.fishPowerActionAgressive4 = -2.00;
+                fish.fishPowerActionAgressive5 = 4.10;
+                fish.fishPowerActionAgressive6 = 3.00;
             }
 
             fish.underwaterSizeX = fish.fishTexture->w;

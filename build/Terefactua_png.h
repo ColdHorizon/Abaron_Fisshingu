@@ -6,7 +6,7 @@
 extern const uint8_t Terefactua_png[];
 extern const uint8_t Terefactua_png_end[];
 #if __cplusplus >= 201103L
-static constexpr size_t Terefactua_png_size=2224;
+static constexpr size_t Terefactua_png_size=2177;
 #else
-static const size_t Terefactua_png_size=2224;
+static const size_t Terefactua_png_size=2177;
 #endif

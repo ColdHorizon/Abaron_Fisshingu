@@ -179,7 +179,7 @@ int main(int argc, char **argv)
                     }
                     if(HydroArcha.fishStorage[i].active ==1)
                     {
-                        HydroArcha.fishStorage[i].Act(HydroArcha,hookStorage[0]);
+                        HydroArcha.fishStorage[i].Act(HydroArcha,hookStorage[0],fishIndex);
                     }
                 }
             }
@@ -307,7 +307,7 @@ int main(int argc, char **argv)
             }
             if(gameState.playing ==1)
             {
-                HydroArcha.fishStorage[fishInBattle].actInBattle(hookStorage[0],gameScene,avaliRod);
+                HydroArcha.fishStorage[fishInBattle].actInBattle(hookStorage[0],gameScene,avaliRod,fishIndex,HydroArcha.levelIndex);
             }
             GRRLIB_DrawImg(0, 0, HydroArcha.underwaterTexture, 0, 1, 1, 0xFFFFFFFF);
             GRRLIB_DrawImg(0, 380, HydroArcha.levelDecorationTexture, 0, 1, 1, 0xFFFFFFFF);
@@ -320,7 +320,7 @@ int main(int argc, char **argv)
             {
                 GRRLIB_Rectangle(HydroArcha.fishStorage[fishInBattle].positionX+5,0,5,240+HydroArcha.fishStorage[fishInBattle].underwaterSizeY/2,0xFFFFFFBB,true);
             }
-            GRRLIB_DrawImg(HydroArcha.fishStorage[fishInBattle].positionX, 240, HydroArcha.fishStorage[fishInBattle].fishTexture, 0, HydroArcha.fishStorage[fishInBattle].flipX, 1, 0xFFFFFFFF);
+            GRRLIB_DrawImg(HydroArcha.fishStorage[fishInBattle].positionX, 240, HydroArcha.fishStorage[fishInBattle].fishTexture, 0, HydroArcha.fishStorage[fishInBattle].flipX, HydroArcha.fishStorage[fishInBattle].underwaterSizeMulti, 0xFFFFFFFF);
             GRRLIB_DrawImg(160,330,fishingMeter,0, 1, 1, 0xFFFFFFFF);
             if(HydroArcha.fishStorage[fishInBattle].currentResistance>=HydroArcha.fishStorage[fishInBattle].maxResistance)
             {
@@ -383,7 +383,7 @@ int main(int argc, char **argv)
                     HydroArcha.fishStorage[fishInBattle].currentResistance+=3;
                     avaliRod.reeling =1;
                     HydroArcha.fishStorage[fishInBattle].currentFishHealth--;
-                    HydroArcha.fishStorage[fishInBattle].checkFishHealth(hookStorage[0],gameState);
+                    HydroArcha.fishStorage[fishInBattle].checkFishHealth(hookStorage[0],gameState,fishIndex,HydroArcha.levelIndex);
                 }
                 else
                 {
@@ -418,6 +418,7 @@ int main(int argc, char **argv)
             {
                 gameScene.timer = 120;
                 gameScene.changeSceneCaught();
+                HydroArcha.fishStorage[fishInBattle].reset(hookStorage[0],fishIndex,HydroArcha.levelIndex);
             }      
         }
         GRRLIB_Render();

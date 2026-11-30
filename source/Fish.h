@@ -21,42 +21,43 @@ public:
     int speed = 5;
     int movementTimer = 0;
     int active = 0;
-    int attractionChance = 20;
+    int attractionChance;
     int attracted = 0;
     int lured = 0;
     int luredTimer = std::rand() % 20 + 120;
     int catchable = 0;
     int catchTimer = 60;
     int fighting = 0;
-    int activeTime = 7260;
+    int activeTime;
 
     int fightingActTime = 0;
     int swimmingPosition =0;
+    int underwaterSizeMulti;
     int underwaterSizeX;
     int underwaterSizeY;
     int currentMode = std::rand() % 3;
-    int fishPowerActionTimer = 60;
+    int fishPowerActionTimer;
 
-    float fishPowerActionPassive1 = -4.05;
-    float fishPowerActionPassive2 = -4.00;
-    float fishPowerActionPassive3 = -2.90;
-    float fishPowerActionPassive4 = -1.10;
-    float fishPowerActionPassive5 = 2.00;
-    float fishPowerActionPassive6 = 1.00;
+    float fishPowerActionPassive1;
+    float fishPowerActionPassive2;
+    float fishPowerActionPassive3;
+    float fishPowerActionPassive4;
+    float fishPowerActionPassive5;
+    float fishPowerActionPassive6;
 
-    float fishPowerActionNeutral1 = -3.75;
-    float fishPowerActionNeutral2 = -2.40;
-    float fishPowerActionNeutral3 = 2.00;
-    float fishPowerActionNeutral4 = -2.00;
-    float fishPowerActionNeutral5 = 1.00;
-    float fishPowerActionNeutral6 = -2.20;
+    float fishPowerActionNeutral1;
+    float fishPowerActionNeutral2;
+    float fishPowerActionNeutral3;
+    float fishPowerActionNeutral4;
+    float fishPowerActionNeutral5;
+    float fishPowerActionNeutral6;
 
-    float fishPowerActionAgressive1 = 0.00;
-    float fishPowerActionAgressive2 = -4.30;
-    float fishPowerActionAgressive3 = 1.90;
-    float fishPowerActionAgressive4 = -2.00;
-    float fishPowerActionAgressive5 = 4.10;
-    float fishPowerActionAgressive6 = 3.00;
+    float fishPowerActionAgressive1;
+    float fishPowerActionAgressive2;
+    float fishPowerActionAgressive3;
+    float fishPowerActionAgressive4;
+    float fishPowerActionAgressive5;
+    float fishPowerActionAgressive6;
 
     float fishPowerActionDecrease = 0.20;
 
@@ -70,7 +71,7 @@ public:
     int lineBreakTimer = 20;
     int currentReflexTimer = 120;
     int maxReflexTimer = 120;
-    int reflexChance = std::rand() % 1940 + 60;
+    int reflexChance;
     int reflexSide = std::rand() % 2;
     int reflexActive = 0;
     int lineConsequence = 10;
@@ -92,24 +93,22 @@ public:
         catchTimer = 60;
         fighting = 0;
         fightingActTime = 0;
-        activeTime = 7260;
         lineBreakCurrentTimer =0;
         CurrentlineBreakTimerReseter =0;
         currentResistance =std::rand() % 25 + 25;
         currentMode = std::rand() % 3;
         fishPowerActionTimer = 60;
-        reflexChance = std::rand() % 1940 + 60;
         reflexSide = std::rand() % 2;
         currentReflexTimer = maxReflexTimer;
         reflexActive = 0;
         currentFishHealth = 500;
     }
-    template <typename Level>
-    void Act(Level& level, Hook& hook)
+    template <typename Level, typename FishIndexType>
+    void Act(Level& level, Hook& hook, FishIndexType& fishIndex)
     {
         if(activeTime <= 0)
         {
-            resetOnlyFish();
+            resetOnlyFish(fishIndex, level.levelIndex);
             return;
         }
         decreaseActiveTimer();
@@ -119,13 +118,13 @@ public:
             {
                 if(catchTimer ==0)
                 {
-                    reset(hook);
+                    reset(hook, fishIndex, level.levelIndex);
                 }
                 catchTimer--;
             }
             else
             {
-                resetOnlyFish();
+                resetOnlyFish(fishIndex, level.levelIndex);
             }
         }
         else if(lured == 1 && hook.active ==1)
@@ -378,12 +377,13 @@ public:
             attracted =1;
         }
     }
-    void actInBattle(Hook& hook,GameScene& gameScene,Rod& rod)
+    template <typename FishIndexType>
+    void actInBattle(Hook& hook,GameScene& gameScene,Rod& rod,FishIndexType& fishIndex,int levelIndex)
     {
         actInBattleMovement();
         actInBattleResistance();
         reflex();
-        testResistance(hook,gameScene,rod);
+        testResistance(hook,gameScene,rod,fishIndex,levelIndex);
     }
     void actInBattleMovement()
     {
@@ -394,32 +394,32 @@ public:
             {
                 case 1:
                     fightingActTime = 5;
-                    flipX = -1;
+                    flipX = -underwaterSizeMulti;
                     swimmingPosition = 2;
                 break;
                 case 2:
                     fightingActTime = 5;
-                    flipX = 1;
+                    flipX = underwaterSizeMulti;
                     swimmingPosition = -2;
                 break;
                 case 3:
                     fightingActTime = 10;
-                    flipX = -1;
+                    flipX = -underwaterSizeMulti;
                     swimmingPosition = 2;
                 break;
                 case 4:
                     fightingActTime = 10;
-                    flipX = 1;
+                    flipX = underwaterSizeMulti;
                     swimmingPosition = -2;
                 break;
                 case 5:
                     fightingActTime = 15;
-                    flipX = -1;
+                    flipX = -underwaterSizeMulti;
                     swimmingPosition = 2;
                 break;
                 default:
                     fightingActTime = 15;
-                    flipX = 1;
+                    flipX = underwaterSizeMulti;
                     swimmingPosition = -2;
                 break;
             }
@@ -515,7 +515,8 @@ public:
     
         fishPowerActionTimer--;
     }
-    void testResistance(Hook& hook,GameScene& gameScene,Rod& rod)
+    template <typename FishIndexType>
+    void testResistance(Hook& hook,GameScene& gameScene,Rod& rod,FishIndexType& fishIndex,int levelIndex)
     {
         if((currentResistance > maxResistance && rod.reeling ==1) || (currentResistance < 0 && rod.reeling ==0))
         {
@@ -525,7 +526,7 @@ public:
         {
             gameScene.underWater =0;
             gameScene.topOfWater =1;
-            reset(hook);
+            reset(hook,fishIndex,levelIndex);
         }
         if(CurrentlineBreakTimerReseter>= lineBreakTimerReseter)
         {
@@ -537,13 +538,13 @@ public:
             CurrentlineBreakTimerReseter++;
         }
     }
-    void checkFishHealth(Hook& hook,GameState& gameState)
+    template <typename FishIndexType>
+    void checkFishHealth(Hook& hook,GameState& gameState,FishIndexType& fishIndex,int levelIndex)
     {
         if(currentFishHealth <= 0)
         {   
             gameState.playing =0;
             gameState.caught =1;
-            reset(hook);
         }
     }
     int checkIfFishGoingOutsideTheBox(int positionX,int positionY)
@@ -589,16 +590,18 @@ public:
         currentReflexTimer = maxReflexTimer;
         reflexActive = 0;
     }
-    void reset(Hook& hook)
+    template <typename FishIndexType>
+    void reset(Hook& hook,FishIndexType& fishIndex,int levelIndex)
     {
         active =0;
-        initialise();
+        initialise(fishIndex,levelIndex);
         hook.reset();
     }
-    void resetOnlyFish()
+    template <typename FishIndexType>
+    void resetOnlyFish(FishIndexType& fishIndex,int levelIndex)
     {
         active =0;
-        initialise();
+        initialise(fishIndex,levelIndex);
     }   
 };
 
