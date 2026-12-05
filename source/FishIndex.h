@@ -18,36 +18,36 @@ public:
     GRRLIB_texImg* tiricatlisTexture;
     void addFishStats(Fish& fish,int levelIndex)
     {
-        int randomFish = std::rand() % 101;
+        int randomFish = std::rand() % 100;
         if(levelIndex==2)
         {
-            if(randomFish == 100)
+            if(randomFish == 99)
             {
                 fish.fishName = "Mining Goliath Yellow Eyes";
                 fish.fishTexture = miningGoliathYellowEyesTexture;
-                fish.underwaterSizeMulti =2;
+                fish.underwaterSizeMulti =3;
                 fish.attractionChance = 100;
                 fish.activeTime = 27260;
                 fish.reflexChance = std::rand() % 500 + 60;
                 fish.fishPowerActionTimer = 20;
-                fish.fishPowerActionPassive1 = -4.05;
-                fish.fishPowerActionPassive2 = -4.00;
-                fish.fishPowerActionPassive3 = -2.90;
-                fish.fishPowerActionPassive4 = -1.10;
-                fish.fishPowerActionPassive5 = 2.00;
-                fish.fishPowerActionPassive6 = 1.00;
-                fish.fishPowerActionNeutral1 = -3.75;
-                fish.fishPowerActionNeutral2 = -2.40;
-                fish.fishPowerActionNeutral3 = 2.00;
-                fish.fishPowerActionNeutral4 = -2.00;
-                fish.fishPowerActionNeutral5 = 1.00;
-                fish.fishPowerActionNeutral6 = -2.20;
-                fish.fishPowerActionAgressive1 = 0.00;
-                fish.fishPowerActionAgressive2 = -4.30;
-                fish.fishPowerActionAgressive3 = 1.90;
-                fish.fishPowerActionAgressive4 = -2.00;
-                fish.fishPowerActionAgressive5 = 4.10;
-                fish.fishPowerActionAgressive6 = 3.00;
+                fish.fishPowerActionPassive1 = -10.05;
+                fish.fishPowerActionPassive2 = -10.00;
+                fish.fishPowerActionPassive3 = -6.50;
+                fish.fishPowerActionPassive4 = -6.10;
+                fish.fishPowerActionPassive5 = 10.50;
+                fish.fishPowerActionPassive6 = 10.20;
+                fish.fishPowerActionNeutral1 = -10.75;
+                fish.fishPowerActionNeutral2 = -10.40;
+                fish.fishPowerActionNeutral3 = 15.00;
+                fish.fishPowerActionNeutral4 = -5.00;
+                fish.fishPowerActionNeutral5 = 10.00;
+                fish.fishPowerActionNeutral6 = -8.20;
+                fish.fishPowerActionAgressive1 = 16.00;
+                fish.fishPowerActionAgressive2 = -15.30;
+                fish.fishPowerActionAgressive3 = 12.90;
+                fish.fishPowerActionAgressive4 = -17.00;
+                fish.fishPowerActionAgressive5 = 16.50;
+                fish.fishPowerActionAgressive6 = 12.00;
             }
             else if(randomFish >= 80)
             {
@@ -58,24 +58,24 @@ public:
                 fish.activeTime = 7260;
                 fish.reflexChance = std::rand() % 800 + 60;
                 fish.fishPowerActionTimer = 40;
-                fish.fishPowerActionPassive1 = -4.05;
-                fish.fishPowerActionPassive2 = -4.00;
-                fish.fishPowerActionPassive3 = -2.90;
+                fish.fishPowerActionPassive1 = -7.05;
+                fish.fishPowerActionPassive2 = -7.00;
+                fish.fishPowerActionPassive3 = -1.50;
                 fish.fishPowerActionPassive4 = -1.10;
-                fish.fishPowerActionPassive5 = 2.00;
-                fish.fishPowerActionPassive6 = 1.00;
-                fish.fishPowerActionNeutral1 = -3.75;
-                fish.fishPowerActionNeutral2 = -2.40;
-                fish.fishPowerActionNeutral3 = 2.00;
-                fish.fishPowerActionNeutral4 = -2.00;
-                fish.fishPowerActionNeutral5 = 1.00;
-                fish.fishPowerActionNeutral6 = -2.20;
-                fish.fishPowerActionAgressive1 = 0.00;
-                fish.fishPowerActionAgressive2 = -4.30;
-                fish.fishPowerActionAgressive3 = 1.90;
-                fish.fishPowerActionAgressive4 = -2.00;
-                fish.fishPowerActionAgressive5 = 4.10;
-                fish.fishPowerActionAgressive6 = 3.00;
+                fish.fishPowerActionPassive5 = 5.50;
+                fish.fishPowerActionPassive6 = 5.20;
+                fish.fishPowerActionNeutral1 = -6.75;
+                fish.fishPowerActionNeutral2 = -5.40;
+                fish.fishPowerActionNeutral3 = 7.00;
+                fish.fishPowerActionNeutral4 = -5.00;
+                fish.fishPowerActionNeutral5 = 2.00;
+                fish.fishPowerActionNeutral6 = -4.20;
+                fish.fishPowerActionAgressive1 = 6.00;
+                fish.fishPowerActionAgressive2 = -5.30;
+                fish.fishPowerActionAgressive3 = 2.90;
+                fish.fishPowerActionAgressive4 = -7.00;
+                fish.fishPowerActionAgressive5 = 6.50;
+                fish.fishPowerActionAgressive6 = 2.00;
             }
             else if(randomFish >= 50)
             {
@@ -86,23 +86,23 @@ public:
                 fish.activeTime = 7260;
                 fish.reflexChance = std::rand() % 1000 + 60;
                 fish.fishPowerActionTimer = 50;
-                fish.fishPowerActionPassive1 = -4.05;
+                fish.fishPowerActionPassive1 = -5.05;
                 fish.fishPowerActionPassive2 = -4.00;
-                fish.fishPowerActionPassive3 = -2.90;
-                fish.fishPowerActionPassive4 = -1.10;
-                fish.fishPowerActionPassive5 = 2.00;
-                fish.fishPowerActionPassive6 = 1.00;
-                fish.fishPowerActionNeutral1 = -3.75;
-                fish.fishPowerActionNeutral2 = -2.40;
-                fish.fishPowerActionNeutral3 = 2.00;
-                fish.fishPowerActionNeutral4 = -2.00;
-                fish.fishPowerActionNeutral5 = 1.00;
+                fish.fishPowerActionPassive3 = -2.50;
+                fish.fishPowerActionPassive4 = -2.10;
+                fish.fishPowerActionPassive5 = 3.50;
+                fish.fishPowerActionPassive6 = 2.20;
+                fish.fishPowerActionNeutral1 = -4.75;
+                fish.fishPowerActionNeutral2 = -3.40;
+                fish.fishPowerActionNeutral3 = 5.00;
+                fish.fishPowerActionNeutral4 = -3.00;
+                fish.fishPowerActionNeutral5 = 0.00;
                 fish.fishPowerActionNeutral6 = -2.20;
-                fish.fishPowerActionAgressive1 = 0.00;
-                fish.fishPowerActionAgressive2 = -4.30;
-                fish.fishPowerActionAgressive3 = 1.90;
-                fish.fishPowerActionAgressive4 = -2.00;
-                fish.fishPowerActionAgressive5 = 4.10;
+                fish.fishPowerActionAgressive1 = 2.00;
+                fish.fishPowerActionAgressive2 = -5.30;
+                fish.fishPowerActionAgressive3 = 2.90;
+                fish.fishPowerActionAgressive4 = -4.00;
+                fish.fishPowerActionAgressive5 = 5.10;
                 fish.fishPowerActionAgressive6 = 3.00;
             }
             else if(randomFish >= 35)
@@ -116,20 +116,20 @@ public:
                 fish.fishPowerActionTimer = 60;
                 fish.fishPowerActionPassive1 = -4.05;
                 fish.fishPowerActionPassive2 = -4.00;
-                fish.fishPowerActionPassive3 = -2.90;
+                fish.fishPowerActionPassive3 = -2.50;
                 fish.fishPowerActionPassive4 = -1.10;
-                fish.fishPowerActionPassive5 = 2.00;
-                fish.fishPowerActionPassive6 = 1.00;
-                fish.fishPowerActionNeutral1 = -3.75;
-                fish.fishPowerActionNeutral2 = -2.40;
-                fish.fishPowerActionNeutral3 = 2.00;
+                fish.fishPowerActionPassive5 = 2.50;
+                fish.fishPowerActionPassive6 = 1.20;
+                fish.fishPowerActionNeutral1 = -4.75;
+                fish.fishPowerActionNeutral2 = -3.40;
+                fish.fishPowerActionNeutral3 = 4.00;
                 fish.fishPowerActionNeutral4 = -2.00;
                 fish.fishPowerActionNeutral5 = 1.00;
                 fish.fishPowerActionNeutral6 = -2.20;
                 fish.fishPowerActionAgressive1 = 0.00;
                 fish.fishPowerActionAgressive2 = -4.30;
-                fish.fishPowerActionAgressive3 = 1.90;
-                fish.fishPowerActionAgressive4 = -2.00;
+                fish.fishPowerActionAgressive3 = 2.90;
+                fish.fishPowerActionAgressive4 = -3.00;
                 fish.fishPowerActionAgressive5 = 4.10;
                 fish.fishPowerActionAgressive6 = 3.00;
             }
@@ -174,20 +174,20 @@ public:
                 fish.fishPowerActionPassive2 = -4.00;
                 fish.fishPowerActionPassive3 = -2.90;
                 fish.fishPowerActionPassive4 = -1.10;
-                fish.fishPowerActionPassive5 = 2.00;
+                fish.fishPowerActionPassive5 = 1.20;
                 fish.fishPowerActionPassive6 = 1.00;
                 fish.fishPowerActionNeutral1 = -3.75;
                 fish.fishPowerActionNeutral2 = -2.40;
-                fish.fishPowerActionNeutral3 = 2.00;
+                fish.fishPowerActionNeutral3 = 1.20;
                 fish.fishPowerActionNeutral4 = -2.00;
                 fish.fishPowerActionNeutral5 = 1.00;
-                fish.fishPowerActionNeutral6 = -2.20;
+                fish.fishPowerActionNeutral6 = -2.50;
                 fish.fishPowerActionAgressive1 = 0.00;
                 fish.fishPowerActionAgressive2 = -4.30;
-                fish.fishPowerActionAgressive3 = 1.90;
+                fish.fishPowerActionAgressive3 = 1.40;
                 fish.fishPowerActionAgressive4 = -2.00;
-                fish.fishPowerActionAgressive5 = 4.10;
-                fish.fishPowerActionAgressive6 = 3.00;
+                fish.fishPowerActionAgressive5 = 3.10;
+                fish.fishPowerActionAgressive6 = 2.50;
             }
 
             fish.underwaterSizeX = fish.fishTexture->w;

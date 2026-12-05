@@ -7,6 +7,7 @@
 #include "Bubble.h"
 #include "LiquidAmmoniaBorders.h"
 #include "LiquidAmmoniaSpots.h"
+#include "Button.h"
 
 class Level {
 public:
@@ -18,6 +19,7 @@ public:
     LiquidAmmoniaSpot liquidAmmoniaSpots[50];
     LiquidAmmoniaBorder liquidAmmoniaBorder[35];
     Fish fishStorage[20];
+    Button pauseButtons[2];
     int maxFish;
     int fishTimer;
     int maxLiquidAmmoniaSpots;

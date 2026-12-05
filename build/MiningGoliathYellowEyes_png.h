@@ -6,7 +6,7 @@
 extern const uint8_t MiningGoliathYellowEyes_png[];
 extern const uint8_t MiningGoliathYellowEyes_png_end[];
 #if __cplusplus >= 201103L
-static constexpr size_t MiningGoliathYellowEyes_png_size=8506;
+static constexpr size_t MiningGoliathYellowEyes_png_size=16589;
 #else
-static const size_t MiningGoliathYellowEyes_png_size=8506;
+static const size_t MiningGoliathYellowEyes_png_size=16589;
 #endif

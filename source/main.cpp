@@ -9,12 +9,16 @@
 #include "FishIndex.h"
 #include "Rod.h"
 #include "Hook.h"
+#include "Menu.h"
 #include "GameState.h"
 #include "GameScene.h"
+#include "GameMenu.h"
 #include "LiquidAmmoniaSpots.h"
 #include "LiquidAmmoniaBorders.h"
+#include "Button.h"
 #include "HydroArcha_png.h"
 #include "HydroArcha2_png.h"
+#include "Uresk_png.h"
 #include "HydroArchaUnderwater_png.h"
 #include "HydroArchaDec_png.h"
 #include "Bubbles_png.h"
@@ -24,20 +28,29 @@
 #include "AvaliRod_png.h"
 #include "Bobber_png.h"
 #include "FishMarker_png.h"
+#include "Button_png.h"
+#include "ButtonInCheck_png.h"
 #include "FreeMonoBold_ttf.h"
-
+int debug = 0;
+int idChoice =0;
+int pauseControls =0;
+Menu menu;
+GameMenu gameMenu;
 FishIndex fishIndex;
 Level HydroArcha;
 Rod avaliRod;
 Hook hookStorage[1];
 GameState gameState;
 GameScene gameScene;
-int debug = 0;
 GRRLIB_ttfFont *debugFont;
 GRRLIB_texImg* fishingMeter;
 GRRLIB_texImg* caughtFishSceneTexture;
 GRRLIB_texImg* arrowMarker;
-void Load()
+void LoadMenuObjects()
+{
+    menu.menuScreen = GRRLIB_LoadTexture(Uresk_png);
+}
+void LoadLevelObjects()
 {
     fishIndex.loadImages();
     gameState.playing = 1;
@@ -63,11 +76,30 @@ void Load()
     HydroArcha.mapAnimations[1] = GRRLIB_LoadTexture(HydroArcha2_png);
     HydroArcha.underwaterTexture = GRRLIB_LoadTexture(HydroArchaUnderwater_png); 
     HydroArcha.levelDecorationTexture = GRRLIB_LoadTexture(HydroArchaDec_png);
+    GRRLIB_texImg* buttonTexturePause = GRRLIB_LoadTexture(Button_png);
+    GRRLIB_texImg* buttonTexturePauseCheck = GRRLIB_LoadTexture(ButtonInCheck_png);
     GRRLIB_texImg* bubblesTexture = GRRLIB_LoadTexture(Bubbles_png);
     HydroArcha.bubbles[0].bubbleTexture = bubblesTexture;
     HydroArcha.bubbles[0].positionX = 0;
     HydroArcha.bubbles[1].bubbleTexture = bubblesTexture;
     HydroArcha.bubbles[1].positionX = -640;
+    HydroArcha.pauseButtons[0].id = 0;
+    HydroArcha.pauseButtons[0].positionX = 320;
+    HydroArcha.pauseButtons[0].positionY = 200;
+    HydroArcha.pauseButtons[0].sizeX = 100;
+    HydroArcha.pauseButtons[0].sizeY = 100;
+    HydroArcha.pauseButtons[0].text = "Resume";
+    HydroArcha.pauseButtons[0].buttonTexture =  buttonTexturePause;
+    HydroArcha.pauseButtons[0].buttonTextureCheck =  buttonTexturePauseCheck;
+    HydroArcha.pauseButtons[1].id = 1;
+    HydroArcha.pauseButtons[1].positionX = 320;
+    HydroArcha.pauseButtons[1].positionY = 300;
+    HydroArcha.pauseButtons[1].sizeX = 100;
+    HydroArcha.pauseButtons[1].sizeY = 100;
+    HydroArcha.pauseButtons[1].text = "Quit";
+    HydroArcha.pauseButtons[1].buttonTexture =  buttonTexturePause;
+    HydroArcha.pauseButtons[1].buttonTextureCheck =  buttonTexturePauseCheck;
+    
     fishingMeter = GRRLIB_LoadTexture(FishingMeter_png);
     caughtFishSceneTexture = GRRLIB_LoadTexture(CaughtFishScene_png);
     arrowMarker = GRRLIB_LoadTexture(ArrowMarker_png);
@@ -122,7 +154,6 @@ int main(int argc, char **argv)
     //add to level loading instead?
     srand(time(NULL));
     GRRLIB_Init();
-    Load();
 
     WPAD_Init();
     WPAD_SetDataFormat(WPAD_CHAN_0, WPAD_FMT_BTNS_ACC_IR);
@@ -135,6 +166,7 @@ int main(int argc, char **argv)
     //can cause errors?
     int fishInBattle = 0;
     
+    
     while(true)
     {
         WPAD_ScanPads();
@@ -142,291 +174,372 @@ int main(int argc, char **argv)
         uword wiiMoteAccelerationX = wiiMote->accel.x;
         int wiiMoteAccelerationYInt = static_cast<int>(wiiMoteAccelerationY)-512;
         int wiiMoteAccelerationXInt = static_cast<int>(wiiMoteAccelerationX)-512;
-        if(gameScene.topOfWater ==1)
+        if(gameMenu.startMenu ==1)
         {
-            if(gameState.caught ==1)
+            if(gameMenu.startMenuCleaner==1)
             {
-                gameState.currentStateCaught();
+                idChoice =0;
+                gameMenu.startMenuCleaner= 0;
             }
-            sprintf(wiiMoteAccelerationYReadings,"%d",wiiMoteAccelerationYInt);
-            sprintf(wiiMoteAccelerationXReadings,"%d",wiiMoteAccelerationXInt);
-            HydroArcha.animationChange();
-            if(gameState.playing==1)
+            if(gameMenu.startMenuValueSystem ==1)
             {
-                HydroArcha.timer();
+                LoadMenuObjects();
+                gameMenu.startMenuValueSystem = 0;
             }
-            if(gameState.playing ==1)
-            {
-                for(int i=0;i<HydroArcha.maxFish;i++)
-                {
-                    if(HydroArcha.fishStorage[i].catchable ==1)
-                    {
-                        //upgrade system in future
-                        if(wiiMoteAccelerationYInt <= -70 && catchingStage1 ==1 && WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_B)
-                        {
-                            catchingStage1 =0;
-                            gameState.playing =0;
-                            gameState.hooked =1;
-                            HydroArcha.fishStorage[i].catchable = 0;
-                            HydroArcha.fishStorage[i].fighting = 1;
-                            //should you reset it after a catch
-                            fishInBattle = i;
-                        }
-                        else if(wiiMoteAccelerationYInt >= -30)
-                        {
-                            catchingStage1 =1;
-                        }
-                    }
-                    if(HydroArcha.fishStorage[i].active ==1)
-                    {
-                        HydroArcha.fishStorage[i].Act(HydroArcha,hookStorage[0],fishIndex);
-                    }
-                }
-            }
-            GRRLIB_DrawImg(0, 0, HydroArcha.mapAnimations[HydroArcha.currentAnimation], 0, 1, 1, 0xFFFFFFFF);
-            if (debug == 1)
-            {
-                for (int i = 0; i < HydroArcha.maxLiquidAmmoniaSpots; i++)
-                {
-                    GRRLIB_Rectangle(HydroArcha.liquidAmmoniaSpots[i].positionX, HydroArcha.liquidAmmoniaSpots[i].positionY, HydroArcha.liquidAmmoniaSpots[i].sizeX, HydroArcha.liquidAmmoniaSpots[i].sizeY, 0x0000FFFF, true);
-                }
-                for(int i=0; i < HydroArcha.maxLiquidAmmoniaBorders;i++)
-                {
-                    GRRLIB_Rectangle(HydroArcha.liquidAmmoniaBorder[i].positionX,HydroArcha.liquidAmmoniaBorder[i].positionY,HydroArcha.liquidAmmoniaBorder[i].sizeX,HydroArcha.liquidAmmoniaBorder[i].sizeY,0xFF0000FF,true);
-                }
-            }
-            for(int i=0;i<HydroArcha.maxFish;i++)
-            {
-                if(HydroArcha.fishStorage[i].active==1)
-                {
-                    if(debug==1)
-                    {
-                    GRRLIB_Rectangle(HydroArcha.fishStorage[i].positionX,HydroArcha.fishStorage[i].positionY,HydroArcha.fishStorage[i].sizeX,HydroArcha.fishStorage[i].sizeY,0x000000FF,true);
-                    }
-                    else
-                    {
-                    GRRLIB_DrawImg(HydroArcha.fishStorage[i].positionX,HydroArcha.fishStorage[i].positionY,HydroArcha.fishMarker,0, 1, 1, 0xFFFFFFFF);
-                    }
-                }
-            }
-            if (hookStorage[0].active == 1)
-            {   int visibleHook =1;
-                if(gameState.playing ==1)
-                {
-                    if((WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_1)&& hookStorage[0].placed==1)
-                    {
-                        hookStorage[0].reset();
-                    }
-                    if (hookStorage[0].positionZ >= 0)
-                    {
-                        hookStorage[0].LaunchingHook();
-                    }
-                    else
-                    {
-                        hookStorage[0].IsCollidingWithLiquidAmmoniaSpots(HydroArcha.liquidAmmoniaSpots, HydroArcha.maxLiquidAmmoniaSpots);
-                    }     
-                    for(int i=0;i<HydroArcha.maxFish;i++)
-                    {
-                        if(HydroArcha.fishStorage[i].catchable==1)
-                        {
-                            visibleHook =0;
-                        }
-                    }
-                }
-                else if(gameState.hooked ==1)
-                {
-                    visibleHook =0;
-                }
-                if(visibleHook ==1)
-                {
-                    GRRLIB_DrawImg(hookStorage[0].positionX, hookStorage[0].positionY, hookStorage[0].hookTexture, 0,hookStorage[0].sizeX/20.0f,hookStorage[0].sizeY/20.0f, 0xFFFFFFFF);
-                }
-            }
-            GRRLIB_DrawImg(avaliRod.positionX, avaliRod.positionY, avaliRod.rodTexture, 0, 1.5, 1.5, 0xFFFFFFFF);
-            if(debug==1)
-            {
-                GRRLIB_PrintfTTF(50, 50, debugFont, wiiMoteAccelerationYReadings , 22, 0xFFFFFFFF);
-                GRRLIB_PrintfTTF(50, 100, debugFont, wiiMoteAccelerationXReadings , 22, 0xFFFFFFFF);
-            }
-            if(gameState.hooked==1)
-            {
-                GRRLIB_PrintfTTF(300-26,200,debugFont,"Hit!!!",26, 0xFFFFFFFF);
-                gameScene.changeSceneWater();
-            }
-            if(gameState.pause ==1)
-            {
-                GRRLIB_PrintfTTF(300-26,200,debugFont,"Paused",26, 0xFFFFFFFF);
-            }
-            if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_PLUS || WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_MINUS)
-            {
-                if(gameState.hooked ==0)
-                {
-                    if(gameState.pause ==1)
-                    {
-                        gameState.pause =0;
-                        gameState.playing =1;
-                    }
-                    else
-                    {
-                        gameState.pause =1;
-                        gameState.playing =0;
-                    }
-                }
-            }
-            if(gameState.playing ==1)
-            {
-                if (WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_UP)
-                {
-                    avaliRod.ChangePosition(1);
-                }
-                else if (WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_DOWN)
-                {
-                    avaliRod.ChangePosition(2);
-                }
-                if (WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_LEFT)
-                {
-                    avaliRod.ChangePosition(4);
-                }
-                else if (WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_RIGHT)
-                {
-                    avaliRod.ChangePosition(3);
-                }
-                if ((WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_A) && hookStorage[0].active == 0)
-                {
-                    hookStorage[0].positionX = avaliRod.positionX+65;
-                    hookStorage[0].positionY = avaliRod.positionY;
-                    hookStorage[0].active = 1;
-                }
-            }
-        }
-        else if(gameScene.underWater ==1)
-        {
-            if(gameState.hooked ==1)
-            {
-                gameState.currentStateHooked();
-            }
-            if(gameState.playing ==1)
-            {
-                HydroArcha.fishStorage[fishInBattle].actInBattle(hookStorage[0],gameScene,avaliRod,fishIndex,HydroArcha.levelIndex);
-            }
-            GRRLIB_DrawImg(0, 0, HydroArcha.underwaterTexture, 0, 1, 1, 0xFFFFFFFF);
-            GRRLIB_DrawImg(0, 380, HydroArcha.levelDecorationTexture, 0, 1, 1, 0xFFFFFFFF);
-            //the line is not perfect(gonna have to make it more quality in the future)
-            if(HydroArcha.fishStorage[fishInBattle].flipX == -1)
-            {
-                GRRLIB_Rectangle(HydroArcha.fishStorage[fishInBattle].positionX+HydroArcha.fishStorage[fishInBattle].flipSizeX-5,0,5,240+HydroArcha.fishStorage[fishInBattle].underwaterSizeY/2,0xFFFFFFBB,true);
-            }
-            else
-            {
-                GRRLIB_Rectangle(HydroArcha.fishStorage[fishInBattle].positionX+5,0,5,240+HydroArcha.fishStorage[fishInBattle].underwaterSizeY/2,0xFFFFFFBB,true);
-            }
-            GRRLIB_DrawImg(HydroArcha.fishStorage[fishInBattle].positionX, 240, HydroArcha.fishStorage[fishInBattle].fishTexture, 0, HydroArcha.fishStorage[fishInBattle].flipX, HydroArcha.fishStorage[fishInBattle].underwaterSizeMulti, 0xFFFFFFFF);
-            GRRLIB_DrawImg(160,330,fishingMeter,0, 1, 1, 0xFFFFFFFF);
-            if(HydroArcha.fishStorage[fishInBattle].currentResistance>=HydroArcha.fishStorage[fishInBattle].maxResistance)
-            {
-                GRRLIB_Rectangle(219,336,202,40,0xFF0000FF,true);
-            }
-            else if(HydroArcha.fishStorage[fishInBattle].currentResistance<=0)
-            {
-                GRRLIB_Rectangle(219,336,0,40,0x00FF00FF,true);
-            }
-            else
-            {
-                GRRLIB_Rectangle(219,336,202*(float)HydroArcha.fishStorage[fishInBattle].currentResistance/HydroArcha.fishStorage[fishInBattle].maxResistance,40,0x00FF00FF,true);
-            }
-            if(HydroArcha.fishStorage[fishInBattle].reflexActive ==1)
-            {
-                if(HydroArcha.fishStorage[fishInBattle].reflexSide == 0)
-                {
-                    if(wiiMoteAccelerationXInt <= -70 && reflexStage1 ==1)
-                    {
-                        HydroArcha.fishStorage[fishInBattle].resetReflex();
-                    }
-                    else if(wiiMoteAccelerationXInt >= -50)
-                    {
-                        reflexStage1 =1;
-                    }
-                    GRRLIB_DrawImg(40, 240, arrowMarker, 0, 1, 1, 0xFFFFFFFF);
-                }
-                else
-                {
-                    if(wiiMoteAccelerationXInt >= 70 && reflexStage1 ==1)
-                    {
-                        HydroArcha.fishStorage[fishInBattle].resetReflex();
-                    }
-                    else if(wiiMoteAccelerationXInt <= 50)
-                    {
-                        reflexStage1 =1;
-                    }        
-                    GRRLIB_DrawImg(600, 240, arrowMarker, 0, -1, 1, 0xFFFFFFFF);
-                }
-            }
-            GRRLIB_DrawImg(HydroArcha.bubbles[0].positionX,0,HydroArcha.bubbles[0].bubbleTexture,0,1,1,0xFFFFFFFF);
-            GRRLIB_DrawImg(HydroArcha.bubbles[1].positionX,0,HydroArcha.bubbles[1].bubbleTexture,0,1,1,0xFFFFFFFF);
-            if(gameState.playing==1)
-            {
-                HydroArcha.moveBubbles();
-            }
-            if(gameState.pause ==1)
-            {
-                GRRLIB_PrintfTTF(300-26,200,debugFont,"Paused",26, 0xFFFFFFFF);
-            }
-            if(gameState.caught==1)
-            {
-                GRRLIB_PrintfTTF(300-26,200,debugFont,"Caught!!!",26, 0xFFFFFFFF);
-                gameScene.changeSceneCaught();
-            }
-            if(gameState.playing==1)
-            {
-                if (WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_A)
-                {
-                    HydroArcha.fishStorage[fishInBattle].currentResistance+=3;
-                    avaliRod.reeling =1;
-                    HydroArcha.fishStorage[fishInBattle].currentFishHealth--;
-                    HydroArcha.fishStorage[fishInBattle].checkFishHealth(hookStorage[0],gameState,fishIndex,HydroArcha.levelIndex);
-                }
-                else
-                {
-                    avaliRod.reeling =0;
-                }
-            }
-            if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_PLUS || WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_MINUS)
-            {
-                if(gameState.caught ==0)
-                {
-                    if(gameState.pause ==1)
-                    {
-                        gameState.pause =0;
-                        gameState.playing =1;
-                    }
-                    else
-                    {
-                        gameState.pause =1;
-                        gameState.playing =0;
-                    }
-                }
-            }
-        }
-        else if(gameScene.caughtFish == 1)
-        {
-            GRRLIB_DrawImg(0, 0, caughtFishSceneTexture, 0, 1, 1, 0xFFFFFFFF);
-            GRRLIB_DrawImg(320-(HydroArcha.fishStorage[fishInBattle].underwaterSizeX/2), 240, HydroArcha.fishStorage[fishInBattle].fishTexture, 0, 1, 1, 0xFFFFFFFF);
-            GRRLIB_PrintfTTF(265, 70, debugFont, HydroArcha.fishStorage[fishInBattle].fishName.c_str(), 20, 0xFFFFFFFF);
-            GRRLIB_PrintfTTF(265, 30, debugFont, "Caught", 32, 0xFFFFFFFF);
-            GRRLIB_PrintfTTF(190, 430, debugFont, "Press A to continue", 22, 0xFFFFFFFF);
+            GRRLIB_DrawImg(0,0,menu.menuScreen,0,1,1,0xFFFFFFFF);
             if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_A)
             {
-                gameScene.timer = 120;
-                gameScene.changeSceneCaught();
-                HydroArcha.fishStorage[fishInBattle].reset(hookStorage[0],fishIndex,HydroArcha.levelIndex);
-            }      
+                    pauseControls =1;
+                    gameMenu.startGame();
+            }
+        }
+        if(gameMenu.inGame ==1)
+        {
+            if(gameMenu.inGameCleaner ==1)
+            {   
+                idChoice =0;
+                gameMenu.inGameCleaner =0;
+            }
+            if(gameMenu.inGameValueSystem ==1)
+            {
+                LoadLevelObjects();
+                gameMenu.inGameValueSystem = 0;
+            }
+            if(gameScene.topOfWater ==1)
+            {
+                if(gameState.caught ==1)
+                {
+                    gameState.currentStateCaught();
+                }
+                sprintf(wiiMoteAccelerationYReadings,"%d",wiiMoteAccelerationYInt);
+                sprintf(wiiMoteAccelerationXReadings,"%d",wiiMoteAccelerationXInt);
+                HydroArcha.animationChange();
+                if(gameState.playing==1)
+                {
+                    HydroArcha.timer();
+                }
+                if(gameState.playing ==1)
+                {
+                    for(int i=0;i<HydroArcha.maxFish;i++)
+                    {
+                        if(HydroArcha.fishStorage[i].catchable ==1)
+                        {
+                            //upgrade system in future
+                            if(wiiMoteAccelerationYInt <= -70 && catchingStage1 ==1 && WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_B)
+                            {
+                                catchingStage1 =0;
+                                gameState.playing =0;
+                                gameState.hooked =1;
+                                HydroArcha.fishStorage[i].catchable = 0;
+                                HydroArcha.fishStorage[i].fighting = 1;
+                                //should you reset it after a catch
+                                fishInBattle = i;
+                            }
+                            else if(wiiMoteAccelerationYInt >= -30)
+                            {
+                                catchingStage1 =1;
+                            }
+                        }
+                        if(HydroArcha.fishStorage[i].active ==1)
+                        {
+                            HydroArcha.fishStorage[i].Act(HydroArcha,hookStorage[0],fishIndex);
+                        }
+                    }
+                }
+                GRRLIB_DrawImg(0, 0, HydroArcha.mapAnimations[HydroArcha.currentAnimation], 0, 1, 1, 0xFFFFFFFF);
+                if (debug == 1)
+                {
+                    for (int i = 0; i < HydroArcha.maxLiquidAmmoniaSpots; i++)
+                    {
+                        GRRLIB_Rectangle(HydroArcha.liquidAmmoniaSpots[i].positionX, HydroArcha.liquidAmmoniaSpots[i].positionY, HydroArcha.liquidAmmoniaSpots[i].sizeX, HydroArcha.liquidAmmoniaSpots[i].sizeY, 0x0000FFFF, true);
+                    }
+                    for(int i=0; i < HydroArcha.maxLiquidAmmoniaBorders;i++)
+                    {
+                        GRRLIB_Rectangle(HydroArcha.liquidAmmoniaBorder[i].positionX,HydroArcha.liquidAmmoniaBorder[i].positionY,HydroArcha.liquidAmmoniaBorder[i].sizeX,HydroArcha.liquidAmmoniaBorder[i].sizeY,0xFF0000FF,true);
+                    }
+                }
+                for(int i=0;i<HydroArcha.maxFish;i++)
+                {
+                    if(HydroArcha.fishStorage[i].active==1)
+                    {
+                        if(debug==1)
+                        {
+                        GRRLIB_Rectangle(HydroArcha.fishStorage[i].positionX,HydroArcha.fishStorage[i].positionY,HydroArcha.fishStorage[i].sizeX,HydroArcha.fishStorage[i].sizeY,0x000000FF,true);
+                        }
+                        else
+                        {
+                        GRRLIB_DrawImg(HydroArcha.fishStorage[i].positionX,HydroArcha.fishStorage[i].positionY,HydroArcha.fishMarker,0, 1, 1, 0xFFFFFFFF);
+                        }
+                    }
+                }
+                if (hookStorage[0].active == 1)
+                {   int visibleHook =1;
+                    if(gameState.playing ==1)
+                    {
+                        if((WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_1)&& hookStorage[0].placed==1)
+                        {
+                            hookStorage[0].reset();
+                        }
+                        if (hookStorage[0].positionZ >= 0)
+                        {
+                            hookStorage[0].LaunchingHook();
+                        }
+                        else
+                        {
+                            hookStorage[0].IsCollidingWithLiquidAmmoniaSpots(HydroArcha.liquidAmmoniaSpots, HydroArcha.maxLiquidAmmoniaSpots);
+                        }     
+                        for(int i=0;i<HydroArcha.maxFish;i++)
+                        {
+                            if(HydroArcha.fishStorage[i].catchable==1)
+                            {
+                                visibleHook =0;
+                            }
+                        }
+                    }
+                    else if(gameState.hooked ==1)
+                    {
+                        visibleHook =0;
+                    }
+                    if(visibleHook ==1)
+                    {
+                        GRRLIB_DrawImg(hookStorage[0].positionX, hookStorage[0].positionY, hookStorage[0].hookTexture, 0,hookStorage[0].sizeX/20.0f,hookStorage[0].sizeY/20.0f, 0xFFFFFFFF);
+                    }
+                }
+                GRRLIB_DrawImg(avaliRod.positionX, avaliRod.positionY, avaliRod.rodTexture, 0, 1.5, 1.5, 0xFFFFFFFF);
+                if(debug==1)
+                {
+                    GRRLIB_PrintfTTF(50, 50, debugFont, wiiMoteAccelerationYReadings , 22, 0xFFFFFFFF);
+                    GRRLIB_PrintfTTF(50, 100, debugFont, wiiMoteAccelerationXReadings , 22, 0xFFFFFFFF);
+                }
+                if(gameState.hooked==1)
+                {
+                    GRRLIB_PrintfTTF(300-26,200,debugFont,"Hit!!!",26, 0xFFFFFFFF);
+                    gameScene.changeSceneWater();
+                }
+                if(gameState.pause ==1)
+                {
+                    
+                    GRRLIB_PrintfTTF(300-26,100,debugFont,"Paused",26, 0xFFFFFFFF);
+                    for(int i=0;i < 2;i++)
+                    {
+                        if(idChoice == i)
+                        {
+                            GRRLIB_DrawImg(HydroArcha.pauseButtons[i].positionX-HydroArcha.pauseButtons[i].sizeX/2,HydroArcha.pauseButtons[i].positionY,HydroArcha.pauseButtons[i].buttonTextureCheck,0,1,1,0xFFFFFFFF);
+                        }
+                        else
+                        {
+                            GRRLIB_DrawImg(HydroArcha.pauseButtons[i].positionX-HydroArcha.pauseButtons[i].sizeX/2,HydroArcha.pauseButtons[i].positionY,HydroArcha.pauseButtons[i].buttonTexture,0,1,1,0xFFFFFFFF);
+                        }
+                        GRRLIB_PrintfTTF((HydroArcha.pauseButtons[i].positionX+HydroArcha.pauseButtons[i].sizeX/6)-7*HydroArcha.pauseButtons[i].text.length(),
+                        HydroArcha.pauseButtons[i].positionY+HydroArcha.pauseButtons[i].sizeY/8,debugFont,HydroArcha.pauseButtons[i].text.c_str(),14, 0xFFFFFFFF);
+                    }                
+                    if(WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_DOWN)
+                    {
+                        if(idChoice < 1)
+                        {
+                            idChoice +=1;
+                        }
+                    }
+                    if(WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_UP)
+                    {
+                        if(idChoice > 0)
+                        {
+                            idChoice -=1;
+                        }
+                    }
+                    if(WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_A)
+                    {
+                        switch(idChoice)
+                        {
+                            case 0:
+                                pauseControls =1;
+                                gameState.pause =0;
+                                gameState.playing =1;
+                            break;
+                            case 1:
+                                gameMenu.quitGame();
+                            break;
+                        }
+                    }
+                }
+                if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_PLUS || WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_MINUS)
+                {
+                    if(gameState.hooked ==0)
+                    {
+                        if(gameState.pause ==1)
+                        {
+                            gameState.pause =0;
+                            gameState.playing =1;
+                        }
+                        else
+                        {
+                            gameState.pause =1;
+                            gameState.playing =0;
+                        }
+                    }
+                }
+                if(gameState.playing ==1)
+                {
+                    if (WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_UP)
+                    {
+                        avaliRod.ChangePosition(1);
+                    }
+                    else if (WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_DOWN)
+                    {
+                        avaliRod.ChangePosition(2);
+                    }
+                    if (WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_LEFT)
+                    {
+                        avaliRod.ChangePosition(4);
+                    }
+                    else if (WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_RIGHT)
+                    {
+                        avaliRod.ChangePosition(3);
+                    }
+                    if ((WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_A) && hookStorage[0].active == 0)
+                    {
+                        if(pauseControls ==0)
+                        {
+                            hookStorage[0].positionX = avaliRod.positionX+65;
+                            hookStorage[0].positionY = avaliRod.positionY;
+                            hookStorage[0].active = 1;
+                        }
+                    }
+                }
+            }
+            else if(gameScene.underWater ==1)
+            {
+                if(gameState.hooked ==1)
+                {
+                    gameState.currentStateHooked();
+                }
+                if(gameState.playing ==1)
+                {
+                    HydroArcha.fishStorage[fishInBattle].actInBattle(hookStorage[0],gameScene,avaliRod,fishIndex,HydroArcha.levelIndex);
+                }
+                GRRLIB_DrawImg(0, 0, HydroArcha.underwaterTexture, 0, 1, 1, 0xFFFFFFFF);
+                //the line is not perfect(gonna have to make it more quality in the future)
+                if(HydroArcha.fishStorage[fishInBattle].flipX == -1)
+                {
+                    GRRLIB_Rectangle(HydroArcha.fishStorage[fishInBattle].positionX+HydroArcha.fishStorage[fishInBattle].flipSizeX-5,0,5,240+HydroArcha.fishStorage[fishInBattle].underwaterSizeY/2,0xFFFFFFBB,true);
+                }
+                else
+                {
+                    GRRLIB_Rectangle(HydroArcha.fishStorage[fishInBattle].positionX+5,0,5,240+HydroArcha.fishStorage[fishInBattle].underwaterSizeY/2,0xFFFFFFBB,true);
+                }
+                GRRLIB_DrawImg(HydroArcha.fishStorage[fishInBattle].positionX, 240, HydroArcha.fishStorage[fishInBattle].fishTexture, 0, HydroArcha.fishStorage[fishInBattle].flipX, HydroArcha.fishStorage[fishInBattle].underwaterSizeMulti, 0xFFFFFFFF);
+                GRRLIB_DrawImg(0, 380, HydroArcha.levelDecorationTexture, 0, 1, 1, 0xFFFFFFFF);
+                GRRLIB_DrawImg(160,330,fishingMeter,0, 1, 1, 0xFFFFFFFF);
+                if(HydroArcha.fishStorage[fishInBattle].currentResistance>=HydroArcha.fishStorage[fishInBattle].maxResistance)
+                {
+                    GRRLIB_Rectangle(219,336,202,40,0xFF0000FF,true);
+                }
+                else if(HydroArcha.fishStorage[fishInBattle].currentResistance<=0)
+                {
+                    GRRLIB_Rectangle(219,336,0,40,0x00FF00FF,true);
+                }
+                else
+                {
+                    GRRLIB_Rectangle(219,336,202*(float)HydroArcha.fishStorage[fishInBattle].currentResistance/HydroArcha.fishStorage[fishInBattle].maxResistance,40,0x00FF00FF,true);
+                }
+                if(HydroArcha.fishStorage[fishInBattle].reflexActive ==1)
+                {
+                    if(HydroArcha.fishStorage[fishInBattle].reflexSide == 0)
+                    {
+                        if(wiiMoteAccelerationXInt <= -70 && reflexStage1 ==1)
+                        {
+                            HydroArcha.fishStorage[fishInBattle].resetReflex();
+                        }
+                        else if(wiiMoteAccelerationXInt >= -50)
+                        {
+                            reflexStage1 =1;
+                        }
+                        GRRLIB_DrawImg(40, 240, arrowMarker, 0, 1, 1, 0xFFFFFFFF);
+                    }
+                    else
+                    {
+                        if(wiiMoteAccelerationXInt >= 70 && reflexStage1 ==1)
+                        {
+                            HydroArcha.fishStorage[fishInBattle].resetReflex();
+                        }
+                        else if(wiiMoteAccelerationXInt <= 50)
+                        {
+                            reflexStage1 =1;
+                        }        
+                        GRRLIB_DrawImg(600, 240, arrowMarker, 0, -1, 1, 0xFFFFFFFF);
+                    }
+                }
+                GRRLIB_DrawImg(HydroArcha.bubbles[0].positionX,0,HydroArcha.bubbles[0].bubbleTexture,0,1,1,0xFFFFFFFF);
+                GRRLIB_DrawImg(HydroArcha.bubbles[1].positionX,0,HydroArcha.bubbles[1].bubbleTexture,0,1,1,0xFFFFFFFF);
+                if(gameState.playing==1)
+                {
+                    HydroArcha.moveBubbles();
+                }
+                if(gameState.pause ==1)
+                {
+                    GRRLIB_PrintfTTF(300-26,200,debugFont,"Paused",26, 0xFFFFFFFF);
+                }
+                if(gameState.caught==1)
+                {
+                    GRRLIB_PrintfTTF(300-26,200,debugFont,"Caught!!!",26, 0xFFFFFFFF);
+                    gameScene.changeSceneCaught();
+                }
+                if(gameState.playing==1)
+                {
+                    if (WPAD_ButtonsHeld(WPAD_CHAN_0) & WPAD_BUTTON_A)
+                    {
+                        HydroArcha.fishStorage[fishInBattle].currentResistance+=3;
+                        avaliRod.reeling =1;
+                        HydroArcha.fishStorage[fishInBattle].currentFishHealth--;
+                        HydroArcha.fishStorage[fishInBattle].checkFishHealth(hookStorage[0],gameState,fishIndex,HydroArcha.levelIndex);
+                    }
+                    else
+                    {
+                        avaliRod.reeling =0;
+                    }
+                }
+                if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_PLUS || WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_MINUS)
+                {
+                    if(gameState.caught ==0)
+                    {
+                        if(gameState.pause ==1)
+                        {
+                            gameState.pause =0;
+                            gameState.playing =1;
+                        }
+                        else
+                        {
+                            gameState.pause =1;
+                            gameState.playing =0;
+                        }
+                    }
+                }
+            }
+            else if(gameScene.caughtFish == 1)
+            {
+                GRRLIB_DrawImg(0, 0, caughtFishSceneTexture, 0, 1, 1, 0xFFFFFFFF);
+                GRRLIB_DrawImg(320-(HydroArcha.fishStorage[fishInBattle].underwaterSizeX/2), 240, HydroArcha.fishStorage[fishInBattle].fishTexture, 0, HydroArcha.fishStorage[fishInBattle].underwaterSizeMulti, HydroArcha.fishStorage[fishInBattle].underwaterSizeMulti, 0xFFFFFFFF);
+                GRRLIB_PrintfTTF(265, 70, debugFont, HydroArcha.fishStorage[fishInBattle].fishName.c_str(), 20, 0xFFFFFFFF);
+                GRRLIB_PrintfTTF(265, 30, debugFont, "Caught", 32, 0xFFFFFFFF);
+                GRRLIB_PrintfTTF(190, 430, debugFont, "Press A to continue", 22, 0xFFFFFFFF);
+                if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_A)
+                {
+                    gameScene.timer = 120;
+                    gameScene.changeSceneCaught();
+                    HydroArcha.fishStorage[fishInBattle].reset(hookStorage[0],fishIndex,HydroArcha.levelIndex);
+                }      
+            }
+            
+            
         }
         GRRLIB_Render();
         if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_HOME)
         {
             break;
         }
+        pauseControls =0;
     }
+        
 
     return 0;
 }

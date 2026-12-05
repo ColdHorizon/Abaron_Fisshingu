@@ -175,71 +175,114 @@ public:
         if(movementTimer >= 10)
         {
             int movementDirection = checkFishAndHookDistance(level,hook);
-
-            if (movementDirection == 0 &&
+            for(int i =0;i < 3;i++)
+            {
+                if (movementDirection == 0 &&
                 level.checkFishLiquidAmmoniaBordersCollisions(positionX - speed, positionY - speed, sizeX, sizeY) == 0
-            && checkIfFishGoingOutsideTheBox(positionX - speed, positionY - speed)==1)
-            {
-                positionX -= speed;
-                positionY -= speed;
-                movementTimer =0;
-            }
-            else if (movementDirection == 1 &&
-                    level.checkFishLiquidAmmoniaBordersCollisions(positionX - speed, positionY, sizeX, sizeY) == 0
+                && checkIfFishGoingOutsideTheBox(positionX - speed, positionY - speed)==1)
+                {
+                    positionX -= speed;
+                    positionY -= speed;
+                    movementTimer =0;
+                    break;
+                }
+                else if (movementDirection == 1 &&
+                level.checkFishLiquidAmmoniaBordersCollisions(positionX - speed, positionY, sizeX, sizeY) == 0
                 && checkIfFishGoingOutsideTheBox(positionX - speed, positionY)==1)
-            {
-                positionX -= speed;
-                movementTimer =0;
-            }
-            else if (movementDirection == 2 &&
-                    level.checkFishLiquidAmmoniaBordersCollisions(positionX - speed, positionY + speed, sizeX, sizeY) == 0
+                {
+                    positionX -= speed;
+                    movementTimer =0;
+                    break;
+                }
+                else if (movementDirection == 2 &&
+                level.checkFishLiquidAmmoniaBordersCollisions(positionX - speed, positionY + speed, sizeX, sizeY) == 0
                 && checkIfFishGoingOutsideTheBox(positionX - speed, positionY + speed)==1)
-            {
-                positionX -= speed;
-                positionY += speed;
-                movementTimer =0;
-            }
-            else if (movementDirection == 3 &&
-                    level.checkFishLiquidAmmoniaBordersCollisions(positionX, positionY + speed, sizeX, sizeY) == 0
-                && checkIfFishGoingOutsideTheBox(positionX, positionY + speed)==1)
-            {
-                positionY += speed;
-                movementTimer =0;
-            }
-            else if (movementDirection == 4 &&
-                    level.checkFishLiquidAmmoniaBordersCollisions(positionX + speed, positionY + speed, sizeX, sizeY) == 0
-                && checkIfFishGoingOutsideTheBox(positionX + speed, positionY + speed)==1)
-            {
-                positionX += speed;
-                positionY += speed;
-                movementTimer =0;
-            }
-            else if (movementDirection == 5 &&
-                    level.checkFishLiquidAmmoniaBordersCollisions(positionX + speed, positionY, sizeX, sizeY) == 0
-                && checkIfFishGoingOutsideTheBox(positionX + speed, positionY)==1)
-            {
-                positionX += speed;
-                movementTimer =0;
-            }
-            else if (movementDirection == 6 &&
-                    level.checkFishLiquidAmmoniaBordersCollisions(positionX + speed, positionY - speed, sizeX, sizeY) == 0
+                {
+                    positionX -= speed;
+                    positionY += speed;
+                    movementTimer =0;
+                    break;
+                }
+                else if (movementDirection == 3 &&
+                        level.checkFishLiquidAmmoniaBordersCollisions(positionX, positionY + speed, sizeX, sizeY) == 0
+                    && checkIfFishGoingOutsideTheBox(positionX, positionY + speed)==1)
+                {
+                    positionY += speed;
+                    movementTimer =0;
+                    break;
+                }
+                else if (movementDirection == 4 &&
+                        level.checkFishLiquidAmmoniaBordersCollisions(positionX + speed, positionY + speed, sizeX, sizeY) == 0
+                    && checkIfFishGoingOutsideTheBox(positionX + speed, positionY + speed)==1)
+                {
+                    positionX += speed;
+                    positionY += speed;
+                    movementTimer =0;
+                    break;
+                }
+                else if (movementDirection == 5 &&
+                        level.checkFishLiquidAmmoniaBordersCollisions(positionX + speed, positionY, sizeX, sizeY) == 0
+                    && checkIfFishGoingOutsideTheBox(positionX + speed, positionY)==1)
+                {
+                    positionX += speed;
+                    movementTimer =0;
+                    break;
+                }
+                else if (movementDirection == 6 &&
+                level.checkFishLiquidAmmoniaBordersCollisions(positionX + speed, positionY - speed, sizeX, sizeY) == 0
                 && checkIfFishGoingOutsideTheBox(positionX + speed, positionY - speed)==1)
-            {
-                positionX += speed;
-                positionY -= speed;
-                movementTimer =0;
-            }
-            else if (movementDirection == 7 &&
-                    level.checkFishLiquidAmmoniaBordersCollisions(positionX, positionY - speed, sizeX, sizeY) == 0
+                {
+                    positionX += speed;
+                    positionY -= speed;
+                    movementTimer =0;
+                    break;
+                }
+                else if (movementDirection == 7 &&
+                level.checkFishLiquidAmmoniaBordersCollisions(positionX, positionY - speed, sizeX, sizeY) == 0
                 && checkIfFishGoingOutsideTheBox(positionX, positionY - speed)==1)
-            {
-                positionY -= speed;
-                movementTimer =0;
+                {
+                    positionY -= speed;
+                    movementTimer =0;
+                    break;
+                }
+                else if(movementDirection == 8)
+                {
+                    movementTimer = 0;
+                    break;
+                }
+                switch(movementDirection)
+                {
+                    case 0:
+                    movementDirection =1;
+                break;
+                case 1:
+                    movementDirection =2;
+                break;
+                case 2:
+                    movementDirection =0;
+                break;
+                case 3:
+                    movementDirection =8;
+                break;
+                case 4:
+                    movementDirection =5;
+                break;
+                case 5:
+                    movementDirection =6;
+                break;
+                case 6:
+                    movementDirection =4;
+                break;
+                case 7:
+                    movementDirection =8;
+                break;
+                default:
+                    movementDirection =8;
+                break;
+                }
+                
             }
-            else
-            {
-                movementTimer = 0;
-            }
+            
         }
         movementTimer++;
     }
