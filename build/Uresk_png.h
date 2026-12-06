@@ -6,7 +6,7 @@
 extern const uint8_t Uresk_png[];
 extern const uint8_t Uresk_png_end[];
 #if __cplusplus >= 201103L
-static constexpr size_t Uresk_png_size=11965;
+static constexpr size_t Uresk_png_size=13378;
 #else
-static const size_t Uresk_png_size=11965;
+static const size_t Uresk_png_size=13378;
 #endif

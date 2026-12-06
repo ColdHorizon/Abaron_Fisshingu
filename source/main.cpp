@@ -13,12 +13,14 @@
 #include "GameState.h"
 #include "GameScene.h"
 #include "GameMenu.h"
+#include "MenuState.h"
 #include "LiquidAmmoniaSpots.h"
 #include "LiquidAmmoniaBorders.h"
 #include "Button.h"
 #include "HydroArcha_png.h"
 #include "HydroArcha2_png.h"
 #include "Uresk_png.h"
+#include "YellowEyes_png.h"
 #include "HydroArchaUnderwater_png.h"
 #include "HydroArchaDec_png.h"
 #include "Bubbles_png.h"
@@ -31,28 +33,43 @@
 #include "Button_png.h"
 #include "ButtonInCheck_png.h"
 #include "FreeMonoBold_ttf.h"
+#include "beyond__ambient_it.h"
 int debug = 0;
 int idChoice =0;
 int pauseControls =0;
 Menu menu;
 GameMenu gameMenu;
+MenuState menuState;
 FishIndex fishIndex;
 Level HydroArcha;
 Rod avaliRod;
 Hook hookStorage[1];
 GameState gameState;
 GameScene gameScene;
+//load issues here
 GRRLIB_ttfFont *debugFont;
 GRRLIB_texImg* fishingMeter;
 GRRLIB_texImg* caughtFishSceneTexture;
 GRRLIB_texImg* arrowMarker;
 void LoadMenuObjects()
 {
+    menuState.start =1;
+    menuState.planetSelection =0;
     menu.menuScreen = GRRLIB_LoadTexture(Uresk_png);
+    menu.planetStorage[0].id = 0;
+    menu.planetStorage[0].positionX = 300;
+    menu.planetStorage[0].positionY = 100;
+    menu.planetStorage[0].sizeX = 44;
+    menu.planetStorage[0].sizeY = 44;
+    menu.planetStorage[0].text = "Yellow Eyes";
+    menu.planetStorage[0].planetTexture = GRRLIB_LoadTexture(YellowEyes_png);
+    menu.planetStorage[0].planetOverworld = GRRLIB_LoadTexture(HydroArcha_png);
 }
 void UnloadMenuObjects()
 {
   GRRLIB_FreeTexture(menu.menuScreen);
+  GRRLIB_FreeTexture(menu.planetStorage[0].planetTexture);
+  GRRLIB_FreeTexture(menu.planetStorage[0].planetOverworld);
 }
 void UnloadLevelObjects()
 {
@@ -70,7 +87,6 @@ void UnloadLevelObjects()
     GRRLIB_FreeTexture(fishingMeter);
     GRRLIB_FreeTexture(caughtFishSceneTexture);
     GRRLIB_FreeTexture(arrowMarker);
-    GRRLIB_FreeTTF(debugFont);
     for (int i = 0; i < HydroArcha.maxFish; i++)
     {
         HydroArcha.fishStorage[i].active = 0;
@@ -134,7 +150,6 @@ void LoadLevelObjects()
     {
         HydroArcha.fishStorage[i].initialise(fishIndex,HydroArcha.levelIndex);
     }
-    debugFont = GRRLIB_LoadTTF(FreeMonoBold_ttf,FreeMonoBold_ttf_size);
     
 
     LiquidAmmoniaSpot liquidAmmoniaSpotsRec[50] = {
@@ -181,7 +196,12 @@ int main(int argc, char **argv)
     //add to level loading instead?
     srand(time(NULL));
     GRRLIB_Init();
-
+    //sound start
+    GRRMOD_Init(true);
+    GRRMOD_SetMOD(beyond__ambient_it, beyond__ambient_it_size);
+    GRRMOD_SetVolume(64, 64);
+    GRRMOD_Start();
+    //sound end
     WPAD_Init();
     WPAD_SetDataFormat(WPAD_CHAN_0, WPAD_FMT_BTNS_ACC_IR);
     WPAD_SetVRes(WPAD_CHAN_0, 640, 480);
@@ -192,6 +212,7 @@ int main(int argc, char **argv)
     int reflexStage1 =0;
     //can cause errors?
     int fishInBattle = 0;
+    debugFont = GRRLIB_LoadTTF(FreeMonoBold_ttf,FreeMonoBold_ttf_size);
     
     
     while(true)
@@ -222,11 +243,28 @@ int main(int argc, char **argv)
                 LoadMenuObjects();
                 gameMenu.startMenuValueSystem = 0;
             }
-            GRRLIB_DrawImg(0,0,menu.menuScreen,0,1,1,0xFFFFFFFF);
-            if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_A)
+            if(menuState.start ==1)
             {
+                GRRLIB_DrawImg(0,0,menu.menuScreen,0,1,1,0xFFFFFFFF);
+                GRRLIB_PrintfTTF(300-26,100,debugFont,"Abaron Fisshingu",26, 0xFFFFFFFF);
+                GRRLIB_PrintfTTF(300-26,300,debugFont,"Press A to Start",26, 0xFFFFFFFF);
+                if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_A)
+                {
+                    menuState.start =0;
+                    menuState.planetSelection =1;
+                }
+            }
+            else if(menuState.planetSelection ==1)
+            {
+                GRRLIB_DrawImg(0,0,menu.menuScreen,0,1,1,0xFFFFFFFF);
+                GRRLIB_DrawImg(menu.planetStorage[0].positionX,menu.planetStorage[0].positionY,menu.planetStorage[0].planetTexture,0,1,1,0xFFFFFFFF);
+                GRRLIB_DrawImg(450,50,menu.planetStorage[0].planetOverworld,0,0.2,0.2,0xFFFFFFFF);
+                GRRLIB_PrintfTTF(476-26,150,debugFont,menu.planetStorage[0].text.c_str(),16, 0xFFFFFFFF);
+                if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_A)
+                {
                     pauseControls =1;
                     gameMenu.startGame();
+                }
             }
         }
         if(gameMenu.inGame ==1)
