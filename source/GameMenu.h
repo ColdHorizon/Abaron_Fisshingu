@@ -3,12 +3,13 @@
 
 class GameMenu {
 public:
+    int firstTime =1;
     int inGame =0;
     int inGameValueSystem =0;
     int inGameCleaner =0;
     int startMenu =1;
     int startMenuValueSystem =1;
-    int startMenuCleaner =0;
+    int startMenuCleaner =1;
     void startGame()
     {
         startMenu =0;

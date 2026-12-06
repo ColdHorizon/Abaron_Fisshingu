@@ -215,6 +215,15 @@ public:
         tiricatlisTexture = GRRLIB_LoadTexture(Tiricatlis_png);
         GRRLIB_SetHandle(tiricatlisTexture, tiricatlisTexture->w / 2, tiricatlisTexture->h / 2);
     }
+    void unloadImages()
+    {
+        GRRLIB_FreeTexture(filtrazaloTexture);
+        GRRLIB_FreeTexture(miningGoliathYellowEyesTexture);
+        GRRLIB_FreeTexture(terefactuaTexture);
+        GRRLIB_FreeTexture(drazusTexture);
+        GRRLIB_FreeTexture(radusTexture);
+        GRRLIB_FreeTexture(tiricatlisTexture);
+    }
 };
 
 #endif // FISH_INDEX_H

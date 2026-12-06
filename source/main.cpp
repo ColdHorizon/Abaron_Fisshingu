@@ -50,6 +50,33 @@ void LoadMenuObjects()
 {
     menu.menuScreen = GRRLIB_LoadTexture(Uresk_png);
 }
+void UnloadMenuObjects()
+{
+  GRRLIB_FreeTexture(menu.menuScreen);
+}
+void UnloadLevelObjects()
+{
+    fishIndex.unloadImages();
+    GRRLIB_FreeTexture(avaliRod.rodTexture);
+    GRRLIB_FreeTexture(hookStorage[0].hookTexture);
+    GRRLIB_FreeTexture(HydroArcha.fishMarker);
+    GRRLIB_FreeTexture(HydroArcha.mapAnimations[0]);
+    GRRLIB_FreeTexture(HydroArcha.mapAnimations[1]);
+    GRRLIB_FreeTexture(HydroArcha.underwaterTexture);
+    GRRLIB_FreeTexture(HydroArcha.levelDecorationTexture);
+    //GRRLIB_FreeTexture(buttonTexturePause);
+    //GRRLIB_FreeTexture(buttonTexturePauseCheck);
+    //GRRLIB_FreeTexture(bubblesTexture);
+    GRRLIB_FreeTexture(fishingMeter);
+    GRRLIB_FreeTexture(caughtFishSceneTexture);
+    GRRLIB_FreeTexture(arrowMarker);
+    GRRLIB_FreeTTF(debugFont);
+    for (int i = 0; i < HydroArcha.maxFish; i++)
+    {
+        HydroArcha.fishStorage[i].active = 0;
+    }
+    hookStorage[0].reset();
+}
 void LoadLevelObjects()
 {
     fishIndex.loadImages();
@@ -179,6 +206,15 @@ int main(int argc, char **argv)
             if(gameMenu.startMenuCleaner==1)
             {
                 idChoice =0;
+                if(gameMenu.firstTime ==1)
+                {
+                    gameMenu.firstTime =0;
+                   
+                }
+                else
+                {
+                    UnloadLevelObjects();
+                }
                 gameMenu.startMenuCleaner= 0;
             }
             if(gameMenu.startMenuValueSystem ==1)
@@ -198,6 +234,7 @@ int main(int argc, char **argv)
             if(gameMenu.inGameCleaner ==1)
             {   
                 idChoice =0;
+                UnloadMenuObjects();
                 gameMenu.inGameCleaner =0;
             }
             if(gameMenu.inGameValueSystem ==1)
@@ -477,7 +514,48 @@ int main(int argc, char **argv)
                 }
                 if(gameState.pause ==1)
                 {
-                    GRRLIB_PrintfTTF(300-26,200,debugFont,"Paused",26, 0xFFFFFFFF);
+                     GRRLIB_PrintfTTF(300-26,100,debugFont,"Paused",26, 0xFFFFFFFF);
+                    for(int i=0;i < 2;i++)
+                    {
+                        if(idChoice == i)
+                        {
+                            GRRLIB_DrawImg(HydroArcha.pauseButtons[i].positionX-HydroArcha.pauseButtons[i].sizeX/2,HydroArcha.pauseButtons[i].positionY,HydroArcha.pauseButtons[i].buttonTextureCheck,0,1,1,0xFFFFFFFF);
+                        }
+                        else
+                        {
+                            GRRLIB_DrawImg(HydroArcha.pauseButtons[i].positionX-HydroArcha.pauseButtons[i].sizeX/2,HydroArcha.pauseButtons[i].positionY,HydroArcha.pauseButtons[i].buttonTexture,0,1,1,0xFFFFFFFF);
+                        }
+                        GRRLIB_PrintfTTF((HydroArcha.pauseButtons[i].positionX+HydroArcha.pauseButtons[i].sizeX/6)-7*HydroArcha.pauseButtons[i].text.length(),
+                        HydroArcha.pauseButtons[i].positionY+HydroArcha.pauseButtons[i].sizeY/8,debugFont,HydroArcha.pauseButtons[i].text.c_str(),14, 0xFFFFFFFF);
+                    }                
+                    if(WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_DOWN)
+                    {
+                        if(idChoice < 1)
+                        {
+                            idChoice +=1;
+                        }
+                    }
+                    if(WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_UP)
+                    {
+                        if(idChoice > 0)
+                        {
+                            idChoice -=1;
+                        }
+                    }
+                    if(WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_A)
+                    {
+                        switch(idChoice)
+                        {
+                            case 0:
+                                pauseControls =1;
+                                gameState.pause =0;
+                                gameState.playing =1;
+                            break;
+                            case 1:
+                                gameMenu.quitGame();
+                            break;
+                        }
+                    }
                 }
                 if(gameState.caught==1)
                 {
