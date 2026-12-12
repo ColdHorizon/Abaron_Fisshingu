@@ -23,6 +23,7 @@ public:
         {
             if(randomFish == 99)
             {
+                fish.monster = 1;
                 fish.fishName = "Mining Goliath Yellow Eyes";
                 fish.fishTexture = miningGoliathYellowEyesTexture;
                 fish.underwaterSizeMulti =3;
@@ -30,27 +31,28 @@ public:
                 fish.activeTime = 27260;
                 fish.reflexChance = std::rand() % 500 + 60;
                 fish.fishPowerActionTimer = 20;
-                fish.fishPowerActionPassive1 = -10.05;
-                fish.fishPowerActionPassive2 = -10.00;
-                fish.fishPowerActionPassive3 = -6.50;
-                fish.fishPowerActionPassive4 = -6.10;
+                fish.fishPowerActionPassive1 = -11.05;
+                fish.fishPowerActionPassive2 = -11.00;
+                fish.fishPowerActionPassive3 = -8.50;
+                fish.fishPowerActionPassive4 = -8.10;
                 fish.fishPowerActionPassive5 = 10.50;
                 fish.fishPowerActionPassive6 = 10.20;
                 fish.fishPowerActionNeutral1 = -10.75;
                 fish.fishPowerActionNeutral2 = -10.40;
                 fish.fishPowerActionNeutral3 = 15.00;
-                fish.fishPowerActionNeutral4 = -5.00;
+                fish.fishPowerActionNeutral4 = -7.00;
                 fish.fishPowerActionNeutral5 = 10.00;
-                fish.fishPowerActionNeutral6 = -8.20;
+                fish.fishPowerActionNeutral6 = -10.20;
                 fish.fishPowerActionAgressive1 = 16.00;
                 fish.fishPowerActionAgressive2 = -15.30;
-                fish.fishPowerActionAgressive3 = 12.90;
+                fish.fishPowerActionAgressive3 = 10.90;
                 fish.fishPowerActionAgressive4 = -17.00;
-                fish.fishPowerActionAgressive5 = 16.50;
+                fish.fishPowerActionAgressive5 = 14.50;
                 fish.fishPowerActionAgressive6 = 12.00;
             }
             else if(randomFish >= 80)
             {
+                fish.monster = 0;
                 fish.fishName = "Terefactua";
                 fish.fishTexture = terefactuaTexture;
                 fish.underwaterSizeMulti =1;
@@ -79,6 +81,7 @@ public:
             }
             else if(randomFish >= 50)
             {
+                fish.monster = 0;
                 fish.fishName = "Drazus";
                 fish.fishTexture = drazusTexture;
                 fish.underwaterSizeMulti =1;
@@ -107,6 +110,7 @@ public:
             }
             else if(randomFish >= 35)
             {
+                fish.monster = 0;
                 fish.fishName = "Radus";
                 fish.fishTexture = radusTexture;
                 fish.underwaterSizeMulti =1;
@@ -135,6 +139,7 @@ public:
             }
             else if(randomFish >= 20)
             {
+                fish.monster = 0;
                 fish.fishName = "Filtrazalo";
                 fish.fishTexture = filtrazaloTexture;
                 fish.underwaterSizeMulti =1;
@@ -163,6 +168,7 @@ public:
             }
             else
             {
+                fish.monster = 0;
                 fish.fishName = "Tiricatlis";
                 fish.fishTexture = tiricatlisTexture;
                 fish.underwaterSizeMulti =1;

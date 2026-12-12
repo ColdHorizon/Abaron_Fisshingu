@@ -78,6 +78,7 @@ public:
 
     int currentFishHealth = 500;
 
+    int monster;
     GRRLIB_texImg* fishTexture;
 
     //make better movement

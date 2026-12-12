@@ -26,6 +26,7 @@
 #include "Bubbles_png.h"
 #include "FishingMeter_png.h"
 #include "CaughtFishScene_png.h"
+#include "CaughtFishSceneMonster_png.h"
 #include "ArrowMarker_png.h"
 #include "AvaliRod_png.h"
 #include "Bobber_png.h"
@@ -34,6 +35,7 @@
 #include "ButtonInCheck_png.h"
 #include "FreeMonoBold_ttf.h"
 #include "beyond__ambient_it.h"
+#include "beyond__ultra_it.h"
 int debug = 0;
 int idChoice =0;
 int pauseControls =0;
@@ -50,6 +52,7 @@ GameScene gameScene;
 GRRLIB_ttfFont *debugFont;
 GRRLIB_texImg* fishingMeter;
 GRRLIB_texImg* caughtFishSceneTexture;
+GRRLIB_texImg* caughtFishSceneMonsterTexture;
 GRRLIB_texImg* arrowMarker;
 void LoadMenuObjects()
 {
@@ -86,6 +89,7 @@ void UnloadLevelObjects()
     //GRRLIB_FreeTexture(bubblesTexture);
     GRRLIB_FreeTexture(fishingMeter);
     GRRLIB_FreeTexture(caughtFishSceneTexture);
+    GRRLIB_FreeTexture(caughtFishSceneMonsterTexture);
     GRRLIB_FreeTexture(arrowMarker);
     for (int i = 0; i < HydroArcha.maxFish; i++)
     {
@@ -145,6 +149,7 @@ void LoadLevelObjects()
     
     fishingMeter = GRRLIB_LoadTexture(FishingMeter_png);
     caughtFishSceneTexture = GRRLIB_LoadTexture(CaughtFishScene_png);
+    caughtFishSceneMonsterTexture = GRRLIB_LoadTexture(CaughtFishSceneMonster_png);
     arrowMarker = GRRLIB_LoadTexture(ArrowMarker_png);
     for (int i = 0; i < HydroArcha.maxFish; i++)
     {
@@ -198,9 +203,6 @@ int main(int argc, char **argv)
     GRRLIB_Init();
     //sound start
     GRRMOD_Init(true);
-    GRRMOD_SetMOD(beyond__ambient_it, beyond__ambient_it_size);
-    GRRMOD_SetVolume(64, 64);
-    GRRMOD_Start();
     //sound end
     WPAD_Init();
     WPAD_SetDataFormat(WPAD_CHAN_0, WPAD_FMT_BTNS_ACC_IR);
@@ -235,13 +237,19 @@ int main(int argc, char **argv)
                 else
                 {
                     UnloadLevelObjects();
+                    GRRMOD_Stop();
+                    GRRMOD_Unload();
                 }
                 gameMenu.startMenuCleaner= 0;
             }
             if(gameMenu.startMenuValueSystem ==1)
             {
                 LoadMenuObjects();
+                GRRMOD_SetMOD(beyond__ambient_it, beyond__ambient_it_size);
+                GRRMOD_SetVolume(64, 64);
+                GRRMOD_Start();
                 gameMenu.startMenuValueSystem = 0;
+                
             }
             if(menuState.start ==1)
             {
@@ -273,11 +281,16 @@ int main(int argc, char **argv)
             {   
                 idChoice =0;
                 UnloadMenuObjects();
+                GRRMOD_Stop();
+                GRRMOD_Unload();
                 gameMenu.inGameCleaner =0;
             }
             if(gameMenu.inGameValueSystem ==1)
             {
                 LoadLevelObjects();
+                GRRMOD_SetMOD(beyond__ultra_it, beyond__ultra_it_size);
+                GRRMOD_SetVolume(64, 64);
+                GRRMOD_Start();
                 gameMenu.inGameValueSystem = 0;
             }
             if(gameScene.topOfWater ==1)
@@ -636,7 +649,14 @@ int main(int argc, char **argv)
             }
             else if(gameScene.caughtFish == 1)
             {
-                GRRLIB_DrawImg(0, 0, caughtFishSceneTexture, 0, 1, 1, 0xFFFFFFFF);
+                if(HydroArcha.fishStorage[fishInBattle].monster==1)
+                {
+                    GRRLIB_DrawImg(0, 0, caughtFishSceneMonsterTexture, 0, 1, 1, 0xFFFFFFFF);
+                }
+                else
+                {
+                    GRRLIB_DrawImg(0, 0, caughtFishSceneTexture, 0, 1, 1, 0xFFFFFFFF);
+                }
                 GRRLIB_DrawImg(320-(HydroArcha.fishStorage[fishInBattle].underwaterSizeX/2), 240, HydroArcha.fishStorage[fishInBattle].fishTexture, 0, HydroArcha.fishStorage[fishInBattle].underwaterSizeMulti, HydroArcha.fishStorage[fishInBattle].underwaterSizeMulti, 0xFFFFFFFF);
                 GRRLIB_PrintfTTF(265, 70, debugFont, HydroArcha.fishStorage[fishInBattle].fishName.c_str(), 20, 0xFFFFFFFF);
                 GRRLIB_PrintfTTF(265, 30, debugFont, "Caught", 32, 0xFFFFFFFF);
