@@ -517,31 +517,34 @@ int main(int argc, char **argv)
                 {
                     GRRLIB_Rectangle(219,336,202*(float)HydroArcha.fishStorage[fishInBattle].currentResistance/HydroArcha.fishStorage[fishInBattle].maxResistance,40,0x00FF00FF,true);
                 }
-                if(HydroArcha.fishStorage[fishInBattle].reflexActive ==1)
+                if(gameState.playing==1)
                 {
-                    if(HydroArcha.fishStorage[fishInBattle].reflexSide == 0)
+                    if(HydroArcha.fishStorage[fishInBattle].reflexActive ==1)
                     {
-                        if(wiiMoteAccelerationXInt <= -70 && reflexStage1 ==1)
+                        if(HydroArcha.fishStorage[fishInBattle].reflexSide == 0)
                         {
-                            HydroArcha.fishStorage[fishInBattle].resetReflex();
+                            if(wiiMoteAccelerationXInt <= -70 && reflexStage1 ==1)
+                            {
+                                HydroArcha.fishStorage[fishInBattle].resetReflex();
+                            }
+                            else if(wiiMoteAccelerationXInt >= -50)
+                            {
+                                reflexStage1 =1;
+                            }
+                            GRRLIB_DrawImg(40, 240, arrowMarker, 0, 1, 1, 0xFFFFFFFF);
                         }
-                        else if(wiiMoteAccelerationXInt >= -50)
+                        else
                         {
-                            reflexStage1 =1;
+                            if(wiiMoteAccelerationXInt >= 70 && reflexStage1 ==1)
+                            {
+                                HydroArcha.fishStorage[fishInBattle].resetReflex();
+                            }
+                            else if(wiiMoteAccelerationXInt <= 50)
+                            {
+                                reflexStage1 =1;
+                            }        
+                            GRRLIB_DrawImg(600, 240, arrowMarker, 0, -1, 1, 0xFFFFFFFF);
                         }
-                        GRRLIB_DrawImg(40, 240, arrowMarker, 0, 1, 1, 0xFFFFFFFF);
-                    }
-                    else
-                    {
-                        if(wiiMoteAccelerationXInt >= 70 && reflexStage1 ==1)
-                        {
-                            HydroArcha.fishStorage[fishInBattle].resetReflex();
-                        }
-                        else if(wiiMoteAccelerationXInt <= 50)
-                        {
-                            reflexStage1 =1;
-                        }        
-                        GRRLIB_DrawImg(600, 240, arrowMarker, 0, -1, 1, 0xFFFFFFFF);
                     }
                 }
                 GRRLIB_DrawImg(HydroArcha.bubbles[0].positionX,0,HydroArcha.bubbles[0].bubbleTexture,0,1,1,0xFFFFFFFF);
@@ -552,7 +555,7 @@ int main(int argc, char **argv)
                 }
                 if(gameState.pause ==1)
                 {
-                     GRRLIB_PrintfTTF(300-26,100,debugFont,"Paused",26, 0xFFFFFFFF);
+                    GRRLIB_PrintfTTF(300-26,100,debugFont,"Paused",26, 0xFFFFFFFF);
                     for(int i=0;i < 2;i++)
                     {
                         if(idChoice == i)
