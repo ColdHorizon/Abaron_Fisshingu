@@ -19,6 +19,7 @@ public:
     void addFishStats(Fish& fish,int levelIndex)
     {
         int randomFish = std::rand() % 100;
+        //int randomFish =99;
         if(levelIndex==2)
         {
             if(randomFish == 99)

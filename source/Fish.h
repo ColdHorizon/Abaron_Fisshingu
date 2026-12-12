@@ -7,6 +7,7 @@
 #include "Hook.h"
 #include "GameScene.h"
 #include "GameState.h"
+#include "MusicManager.h"
 #include "Rod.h"
 
 class Fish {
@@ -422,12 +423,12 @@ public:
         }
     }
     template <typename FishIndexType>
-    void actInBattle(Hook& hook,GameScene& gameScene,Rod& rod,FishIndexType& fishIndex,int levelIndex)
+    void actInBattle(Hook& hook,GameScene& gameScene,Rod& rod,FishIndexType& fishIndex,int levelIndex,MusicManager& musicManager)
     {
         actInBattleMovement();
         actInBattleResistance();
         reflex();
-        testResistance(hook,gameScene,rod,fishIndex,levelIndex);
+        testResistance(hook,gameScene,rod,fishIndex,levelIndex,musicManager);
     }
     void actInBattleMovement()
     {
@@ -560,7 +561,7 @@ public:
         fishPowerActionTimer--;
     }
     template <typename FishIndexType>
-    void testResistance(Hook& hook,GameScene& gameScene,Rod& rod,FishIndexType& fishIndex,int levelIndex)
+    void testResistance(Hook& hook,GameScene& gameScene,Rod& rod,FishIndexType& fishIndex,int levelIndex,MusicManager& musicManager)
     {
         if((currentResistance > maxResistance && rod.reeling ==1) || (currentResistance < 0 && rod.reeling ==0))
         {
@@ -568,8 +569,8 @@ public:
         }
         if(lineBreakCurrentTimer >= lineBreakTimer)
         {
-            gameScene.underWater =0;
-            gameScene.topOfWater =1;
+            gameScene.timer = 120;
+            gameScene.changeSceneWater(musicManager);
             reset(hook,fishIndex,levelIndex);
         }
         if(CurrentlineBreakTimerReseter>= lineBreakTimerReseter)

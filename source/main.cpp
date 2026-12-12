@@ -14,6 +14,7 @@
 #include "GameScene.h"
 #include "GameMenu.h"
 #include "MenuState.h"
+#include "MusicManager.h"
 #include "LiquidAmmoniaSpots.h"
 #include "LiquidAmmoniaBorders.h"
 #include "Button.h"
@@ -34,8 +35,6 @@
 #include "Button_png.h"
 #include "ButtonInCheck_png.h"
 #include "FreeMonoBold_ttf.h"
-#include "beyond__ambient_it.h"
-#include "beyond__ultra_it.h"
 int debug = 0;
 int idChoice =0;
 int pauseControls =0;
@@ -48,6 +47,7 @@ Rod avaliRod;
 Hook hookStorage[1];
 GameState gameState;
 GameScene gameScene;
+MusicManager musicManager;
 //load issues here
 GRRLIB_ttfFont *debugFont;
 GRRLIB_texImg* fishingMeter;
@@ -237,17 +237,14 @@ int main(int argc, char **argv)
                 else
                 {
                     UnloadLevelObjects();
-                    GRRMOD_Stop();
-                    GRRMOD_Unload();
+                    musicManager.unloadMusic();
                 }
                 gameMenu.startMenuCleaner= 0;
             }
             if(gameMenu.startMenuValueSystem ==1)
             {
                 LoadMenuObjects();
-                GRRMOD_SetMOD(beyond__ambient_it, beyond__ambient_it_size);
-                GRRMOD_SetVolume(64, 64);
-                GRRMOD_Start();
+                musicManager.ActivateMenuMusic();
                 gameMenu.startMenuValueSystem = 0;
                 
             }
@@ -281,20 +278,23 @@ int main(int argc, char **argv)
             {   
                 idChoice =0;
                 UnloadMenuObjects();
-                GRRMOD_Stop();
-                GRRMOD_Unload();
+                musicManager.unloadMusic();
                 gameMenu.inGameCleaner =0;
             }
             if(gameMenu.inGameValueSystem ==1)
             {
                 LoadLevelObjects();
-                GRRMOD_SetMOD(beyond__ultra_it, beyond__ultra_it_size);
-                GRRMOD_SetVolume(64, 64);
-                GRRMOD_Start();
+                musicManager.ActivateGameMusic();
                 gameMenu.inGameValueSystem = 0;
             }
             if(gameScene.topOfWater ==1)
             {
+                if(musicManager.changeMusic==1)
+                {
+                    musicManager.unloadMusic();
+                    musicManager.ActivateGameMusic();
+                    musicManager.changeMusic =0;
+                }
                 if(gameState.caught ==1)
                 {
                     gameState.currentStateCaught();
@@ -402,7 +402,7 @@ int main(int argc, char **argv)
                 if(gameState.hooked==1)
                 {
                     GRRLIB_PrintfTTF(300-26,200,debugFont,"Hit!!!",26, 0xFFFFFFFF);
-                    gameScene.changeSceneWater();
+                    gameScene.changeSceneWater(musicManager);
                 }
                 if(gameState.pause ==1)
                 {
@@ -497,13 +497,26 @@ int main(int argc, char **argv)
             }
             else if(gameScene.underWater ==1)
             {
+                if(musicManager.changeMusic ==1)
+                {
+                    musicManager.unloadMusic();
+                    if(HydroArcha.fishStorage[fishInBattle].monster ==1)
+                    {
+                        musicManager.ActivateMonsterMusic();
+                    }
+                    else
+                    {
+                        musicManager.ActivateBattleMusic();
+                    }
+                    musicManager.changeMusic =0;
+                }
                 if(gameState.hooked ==1)
                 {
                     gameState.currentStateHooked();
                 }
                 if(gameState.playing ==1)
                 {
-                    HydroArcha.fishStorage[fishInBattle].actInBattle(hookStorage[0],gameScene,avaliRod,fishIndex,HydroArcha.levelIndex);
+                    HydroArcha.fishStorage[fishInBattle].actInBattle(hookStorage[0],gameScene,avaliRod,fishIndex,HydroArcha.levelIndex,musicManager);
                 }
                 GRRLIB_DrawImg(0, 0, HydroArcha.underwaterTexture, 0, 1, 1, 0xFFFFFFFF);
                 //the line is not perfect(gonna have to make it more quality in the future)
@@ -614,7 +627,7 @@ int main(int argc, char **argv)
                 if(gameState.caught==1)
                 {
                     GRRLIB_PrintfTTF(300-26,200,debugFont,"Caught!!!",26, 0xFFFFFFFF);
-                    gameScene.changeSceneCaught();
+                    gameScene.changeSceneCaught(musicManager);
                 }
                 if(gameState.playing==1)
                 {
@@ -664,7 +677,7 @@ int main(int argc, char **argv)
                 if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_A)
                 {
                     gameScene.timer = 120;
-                    gameScene.changeSceneCaught();
+                    gameScene.changeSceneCaught(musicManager);
                     HydroArcha.fishStorage[fishInBattle].reset(hookStorage[0],fishIndex,HydroArcha.levelIndex);
                 }      
             }

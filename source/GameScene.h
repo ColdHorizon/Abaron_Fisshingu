@@ -1,6 +1,6 @@
 #ifndef GAME_SCENE_H
 #define GAME_SCENE_H
-
+#include "MusicManager.h"
 class GameScene {
 public:
     int topOfWater;
@@ -8,12 +8,13 @@ public:
     int caughtFish;
     int timer =0;
 
-    void changeSceneWater()
+    void changeSceneWater(MusicManager& musicManager)
     {
         if(timer >= 120)
         {
             if(topOfWater ==1)
             {
+                musicManager.changeMusic =1;
                 caughtFish =0;
                 topOfWater =0;
                 underWater =1;
@@ -22,6 +23,7 @@ public:
             }
             else
             {
+                musicManager.changeMusic =1;
                 caughtFish =0;
                 topOfWater =1;
                 underWater =0;
@@ -31,12 +33,13 @@ public:
         }
         timer++;
     }
-    void changeSceneCaught()
+    void changeSceneCaught(MusicManager& musicManager)
     {
         if(timer >= 120)
         {
             if(caughtFish ==1)
             {
+                musicManager.changeMusic =1;
                 underWater =0;
                 caughtFish =0;
                 topOfWater =1;
