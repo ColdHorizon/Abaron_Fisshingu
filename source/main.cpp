@@ -18,6 +18,7 @@
 #include "LiquidAmmoniaSpots.h"
 #include "LiquidAmmoniaBorders.h"
 #include "Button.h"
+#include "MenuPointer.h"
 #include "HydroArcha_png.h"
 #include "HydroArcha2_png.h"
 #include "Uresk_png.h"
@@ -34,6 +35,11 @@
 #include "FishMarker_png.h"
 #include "Button_png.h"
 #include "ButtonInCheck_png.h"
+#include "AButton_png.h"
+#include "BButton_png.h"
+#include "DPad_png.h"
+#include "Border_png.h"
+#include "MenuPointer_png.h"
 #include "FreeMonoBold_ttf.h"
 int debug = 0;
 int idChoice =0;
@@ -54,10 +60,17 @@ GRRLIB_texImg* fishingMeter;
 GRRLIB_texImg* caughtFishSceneTexture;
 GRRLIB_texImg* caughtFishSceneMonsterTexture;
 GRRLIB_texImg* arrowMarker;
+GRRLIB_texImg* aButton;
+GRRLIB_texImg* bButton;
+GRRLIB_texImg* dPad;
+GRRLIB_texImg* border;
+GRRLIB_texImg* menuPointer;
 void LoadMenuObjects()
 {
     menuState.start =1;
     menuState.planetSelection =0;
+    menuPointer = GRRLIB_LoadTexture(MenuPointer_png);
+    GRRLIB_SetHandle(menuPointer,10,10);
     menu.menuScreen = GRRLIB_LoadTexture(Uresk_png);
     menu.planetStorage[0].id = 0;
     menu.planetStorage[0].positionX = 300;
@@ -67,12 +80,45 @@ void LoadMenuObjects()
     menu.planetStorage[0].text = "Yellow Eyes";
     menu.planetStorage[0].planetTexture = GRRLIB_LoadTexture(YellowEyes_png);
     menu.planetStorage[0].planetOverworld = GRRLIB_LoadTexture(HydroArcha_png);
+    for(int i=0;i<4;i++)
+    {
+        menu.menuPointer[i].positionX = 300+menu.planetStorage[0].sizeX/2;
+        menu.menuPointer[i].positionY = 100+menu.planetStorage[0].sizeY/2;
+        switch(i)
+        {
+            case 1:
+                menu.menuPointer[i].modifierX = menu.planetStorage[0].sizeX/2;
+                menu.menuPointer[i].modifierY = -menu.planetStorage[0].sizeY;
+            break;
+            case 2:
+                menu.menuPointer[i].modifierX = menu.planetStorage[0].sizeX/2;
+                menu.menuPointer[i].modifierY = menu.planetStorage[0].sizeY/2;
+            break;
+            case 3:
+                menu.menuPointer[i].modifierX = -menu.planetStorage[0].sizeX;
+                menu.menuPointer[i].modifierY = menu.planetStorage[0].sizeY/2;
+            break;
+            default:
+                menu.menuPointer[i].modifierX = -menu.planetStorage[0].sizeX;
+                menu.menuPointer[i].modifierY = -menu.planetStorage[0].sizeY;
+            break;
+        }
+    }
+    aButton = GRRLIB_LoadTexture(AButton_png);
+    bButton = GRRLIB_LoadTexture(BButton_png);
+    dPad = GRRLIB_LoadTexture(DPad_png);
+    border = GRRLIB_LoadTexture(Border_png);
 }
 void UnloadMenuObjects()
 {
   GRRLIB_FreeTexture(menu.menuScreen);
   GRRLIB_FreeTexture(menu.planetStorage[0].planetTexture);
   GRRLIB_FreeTexture(menu.planetStorage[0].planetOverworld);
+  GRRLIB_FreeTexture(aButton);
+  GRRLIB_FreeTexture(bButton);
+  GRRLIB_FreeTexture(dPad);
+  GRRLIB_FreeTexture(border);
+  GRRLIB_FreeTexture(menuPointer);
 }
 void UnloadLevelObjects()
 {
@@ -262,13 +308,30 @@ int main(int argc, char **argv)
             else if(menuState.planetSelection ==1)
             {
                 GRRLIB_DrawImg(0,0,menu.menuScreen,0,1,1,0xFFFFFFFF);
-                GRRLIB_DrawImg(menu.planetStorage[0].positionX,menu.planetStorage[0].positionY,menu.planetStorage[0].planetTexture,0,1,1,0xFFFFFFFF);
-                GRRLIB_DrawImg(450,50,menu.planetStorage[0].planetOverworld,0,0.2,0.2,0xFFFFFFFF);
+                GRRLIB_DrawImg(menu.planetStorage[0].positionX,menu.planetStorage[0].positionY,menu.planetStorage[0].planetTexture,0,1,1,0xFFFFFFFF);  
+                GRRLIB_DrawImg(450,48,menu.planetStorage[0].planetOverworld,0,0.2,0.2,0xFFFFFFFF);
+                GRRLIB_DrawImg(440,36,border,0,1,1,0xFFFFFFFF);
                 GRRLIB_PrintfTTF(476-26,150,debugFont,menu.planetStorage[0].text.c_str(),16, 0xFFFFFFFF);
+                GRRLIB_DrawImg(20,440,dPad,0,1,1,0xFFFFFFFF);
+                GRRLIB_PrintfTTF(45,440,debugFont,"Choose The Planet",16, 0xFFFFFFFF);
+                GRRLIB_DrawImg(220,440,aButton,0,1,1,0xFFFFFFFF);
+                GRRLIB_PrintfTTF(245,440,debugFont,"Confirm The Planet",16, 0xFFFFFFFF);
+                GRRLIB_DrawImg(420,440,bButton,0,1,1,0xFFFFFFFF);
+                GRRLIB_PrintfTTF(445,440,debugFont,"Return To Start",16, 0xFFFFFFFF);
+                for(int i=0;i<4;i++)
+                {
+                    GRRLIB_DrawImg(menu.menuPointer[i].positionX+menu.menuPointer[i].modifierX,menu.menuPointer[i].positionY+menu.menuPointer[i].modifierY,menuPointer,menu.menuPointer[i].rotation,1,1,0xFFFFFFFF);
+                    menu.menuPointer[i].changeRotation();
+                }
                 if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_A)
                 {
                     pauseControls =1;
                     gameMenu.startGame();
+                }
+                if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_B)
+                {
+                    menuState.start =1;
+                    menuState.planetSelection =0;
                 }
             }
         }
