@@ -86,6 +86,7 @@ main.o: \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Fish.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Hook.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/LiquidAmmoniaSpots.h \
+ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/LiquidAmmoniaBorders.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/GameScene.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/MusicManager.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/beyond__ambient_it.h \
@@ -95,7 +96,6 @@ main.o: \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/GameState.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Rod.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Bubble.h \
- C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/LiquidAmmoniaBorders.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Button.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/FishIndex.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/Filtrazalo_png.h \
@@ -123,10 +123,17 @@ main.o: \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/AvaliRod_png.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/Bobber_png.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/FishMarker_png.h \
+ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/MonsterFishMarker_png.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/Button_png.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/ButtonInCheck_png.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/AButton_png.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/BButton_png.h \
+ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/OneButton_png.h \
+ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/TwoButton_png.h \
+ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/HomeButton_png.h \
+ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/WiiRemote_png.h \
+ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/MinusButton_png.h \
+ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/PlusButton_png.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/DPad_png.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/Border_png.h \
  C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/MenuPointer_png.h \
@@ -217,6 +224,7 @@ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Level.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Fish.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Hook.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/LiquidAmmoniaSpots.h:
+C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/LiquidAmmoniaBorders.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/GameScene.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/MusicManager.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/beyond__ambient_it.h:
@@ -226,7 +234,6 @@ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/technicolor_combusti
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/GameState.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Rod.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Bubble.h:
-C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/LiquidAmmoniaBorders.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/Button.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/source/FishIndex.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/Filtrazalo_png.h:
@@ -254,10 +261,17 @@ C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/ArrowMarker_png.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/AvaliRod_png.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/Bobber_png.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/FishMarker_png.h:
+C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/MonsterFishMarker_png.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/Button_png.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/ButtonInCheck_png.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/AButton_png.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/BButton_png.h:
+C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/OneButton_png.h:
+C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/TwoButton_png.h:
+C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/HomeButton_png.h:
+C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/WiiRemote_png.h:
+C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/MinusButton_png.h:
+C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/PlusButton_png.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/DPad_png.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/Border_png.h:
 C:/grr/GRRLIB-4.6.1/Abaron_Fisshingu/Abaron_Fisshingu/build/MenuPointer_png.h:

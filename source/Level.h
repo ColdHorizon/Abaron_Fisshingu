@@ -14,10 +14,11 @@ public:
     GRRLIB_texImg* mapAnimations[10];
     Bubble bubbles[2];
     GRRLIB_texImg* fishMarker;
+    GRRLIB_texImg* monsterFishMarker;
     GRRLIB_texImg* underwaterTexture;
     GRRLIB_texImg* levelDecorationTexture;
-    LiquidAmmoniaSpot liquidAmmoniaSpots[50];
-    LiquidAmmoniaBorder liquidAmmoniaBorder[35];
+    LiquidAmmoniaSpot liquidAmmoniaSpots[25];
+    LiquidAmmoniaBorder liquidAmmoniaBorder[25];
     Fish fishStorage[20];
     Button pauseButtons[2];
     int maxFish;

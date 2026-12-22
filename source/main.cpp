@@ -33,10 +33,17 @@
 #include "AvaliRod_png.h"
 #include "Bobber_png.h"
 #include "FishMarker_png.h"
+#include "MonsterFishMarker_png.h"
 #include "Button_png.h"
 #include "ButtonInCheck_png.h"
 #include "AButton_png.h"
 #include "BButton_png.h"
+#include "OneButton_png.h"
+#include "TwoButton_png.h"
+#include "HomeButton_png.h"
+#include "WiiRemote_png.h"
+#include "MinusButton_png.h"
+#include "PlusButton_png.h"
 #include "DPad_png.h"
 #include "Border_png.h"
 #include "MenuPointer_png.h"
@@ -62,6 +69,12 @@ GRRLIB_texImg* caughtFishSceneMonsterTexture;
 GRRLIB_texImg* arrowMarker;
 GRRLIB_texImg* aButton;
 GRRLIB_texImg* bButton;
+GRRLIB_texImg* oneButton;
+GRRLIB_texImg* twoButton;
+GRRLIB_texImg* plusButton;
+GRRLIB_texImg* minusButton;
+GRRLIB_texImg* homeButton;
+GRRLIB_texImg* wiiRemote;
 GRRLIB_texImg* dPad;
 GRRLIB_texImg* border;
 GRRLIB_texImg* menuPointer;
@@ -106,6 +119,12 @@ void LoadMenuObjects()
     }
     aButton = GRRLIB_LoadTexture(AButton_png);
     bButton = GRRLIB_LoadTexture(BButton_png);
+    plusButton = GRRLIB_LoadTexture(PlusButton_png);
+    minusButton = GRRLIB_LoadTexture(MinusButton_png);
+    oneButton = GRRLIB_LoadTexture(OneButton_png);
+    twoButton = GRRLIB_LoadTexture(TwoButton_png);
+    wiiRemote = GRRLIB_LoadTexture(WiiRemote_png);
+    homeButton = GRRLIB_LoadTexture(HomeButton_png);
     dPad = GRRLIB_LoadTexture(DPad_png);
     border = GRRLIB_LoadTexture(Border_png);
 }
@@ -116,6 +135,12 @@ void UnloadMenuObjects()
   GRRLIB_FreeTexture(menu.planetStorage[0].planetOverworld);
   GRRLIB_FreeTexture(aButton);
   GRRLIB_FreeTexture(bButton);
+  GRRLIB_FreeTexture(plusButton);
+  GRRLIB_FreeTexture(minusButton);
+  GRRLIB_FreeTexture(oneButton);
+  GRRLIB_FreeTexture(twoButton);
+  GRRLIB_FreeTexture(homeButton);
+  GRRLIB_FreeTexture(wiiRemote);
   GRRLIB_FreeTexture(dPad);
   GRRLIB_FreeTexture(border);
   GRRLIB_FreeTexture(menuPointer);
@@ -126,6 +151,7 @@ void UnloadLevelObjects()
     GRRLIB_FreeTexture(avaliRod.rodTexture);
     GRRLIB_FreeTexture(hookStorage[0].hookTexture);
     GRRLIB_FreeTexture(HydroArcha.fishMarker);
+    GRRLIB_FreeTexture(HydroArcha.monsterFishMarker);
     GRRLIB_FreeTexture(HydroArcha.mapAnimations[0]);
     GRRLIB_FreeTexture(HydroArcha.mapAnimations[1]);
     GRRLIB_FreeTexture(HydroArcha.underwaterTexture);
@@ -157,14 +183,15 @@ void LoadLevelObjects()
     HydroArcha.animationTimer = 0;
     HydroArcha.currentAnimation = 0;
     HydroArcha.maxAnimations = 1;
-    HydroArcha.maxLiquidAmmoniaSpots = 50;
-    HydroArcha.maxLiquidAmmoniaBorders = 35;
+    HydroArcha.maxLiquidAmmoniaSpots = 12;
+    HydroArcha.maxLiquidAmmoniaBorders = 20;
     HydroArcha.fishTimer = 0;
     HydroArcha.maxFish = 10;
     hookStorage[0].active = 0;
     avaliRod.rodTexture = GRRLIB_LoadTexture(AvaliRod_png);
     hookStorage[0].hookTexture = GRRLIB_LoadTexture(Bobber_png);
     HydroArcha.fishMarker = GRRLIB_LoadTexture(FishMarker_png);
+    HydroArcha.monsterFishMarker = GRRLIB_LoadTexture(MonsterFishMarker_png);
     HydroArcha.mapAnimations[0] = GRRLIB_LoadTexture(HydroArcha_png);
     HydroArcha.mapAnimations[1] = GRRLIB_LoadTexture(HydroArcha2_png);
     HydroArcha.underwaterTexture = GRRLIB_LoadTexture(HydroArchaUnderwater_png); 
@@ -203,17 +230,10 @@ void LoadLevelObjects()
     }
     
 
-    LiquidAmmoniaSpot liquidAmmoniaSpotsRec[50] = {
-        { 0, 318, 12, 43 }, { 12, 318, 13, 43 }, { 25, 318, 13, 43 }, { 38, 318, 13, 49 }, { 51, 318, 13, 49 },
-        { 64, 318, 12, 62 }, { 76, 318, 13, 62 }, { 89, 318, 13, 62 }, { 102, 318, 13, 73 }, { 115, 318, 13, 87 },
-        { 128, 318, 12, 87 }, { 140, 318, 13, 98 }, { 153, 322, 13, 94 }, { 166, 322, 13, 94 }, { 179, 322, 13, 94 },
-        { 192, 322, 12, 101 }, { 204, 322, 13, 101 }, { 217, 322, 13, 101 }, { 230, 322, 13, 101 }, { 243, 322, 13, 108 },
-        { 256, 322, 12, 108 }, { 268, 326, 13, 104 }, { 281, 326, 13, 104 }, { 294, 326, 13, 104 }, { 307, 326, 13, 104 },
-        { 320, 326, 12, 104 }, { 332, 326, 13, 104 }, { 345, 326, 13, 112 }, { 358, 326, 13, 112 }, { 371, 326, 13, 112 },
-        { 384, 337, 12, 101 }, { 396, 337, 13, 101 }, { 409, 337, 13, 101 }, { 422, 337, 13, 101 }, { 435, 337, 13, 101 },
-        { 448, 337, 12, 101 }, { 460, 337, 13, 110 }, { 473, 349, 13, 98 }, { 486, 349, 13, 98 }, { 499, 349, 13, 106 },
-        { 512, 349, 12, 106 }, { 524, 349, 13, 114 }, { 537, 363, 13, 100 }, { 550, 371, 13, 92 }, { 563, 371, 13, 92 },
-        { 576, 371, 12, 92 }, { 588, 371, 13, 92 }, { 601, 371, 13, 92 }, { 614, 381, 13, 82 }, { 627, 381, 13, 82 }
+    LiquidAmmoniaSpot liquidAmmoniaSpotsRec[12] = {
+        {0,318,142,43},{39,322,218,45},{70,326,313,54},{105,337,359,54},{121,349,410,56},
+        {151,363,397,53},{195,371,411,52},{254,381,386,49},{350,430,291,8},{468,437,172,10},
+        {506,447,134,8},{527,455,113,8}
     };
 
     for (int i = 0; i < HydroArcha.maxLiquidAmmoniaSpots; i++)
@@ -221,25 +241,18 @@ void LoadLevelObjects()
         HydroArcha.liquidAmmoniaSpots[i] = liquidAmmoniaSpotsRec[i];
     }
 
-    LiquidAmmoniaBorder liquidAmmoniaBordersRec[35] = {
-        { 0, 298, 38, 20 }, { 38, 298, 38, 20 }, { 76, 298, 39, 20 },
-        { 115, 298, 38, 20 }, { 153, 302, 39, 20 }, { 192, 302, 38, 20 },
-        { 230, 302, 38, 20 }, { 268, 306, 39, 20 }, { 307, 306, 38, 20 },
-        { 345, 306, 39, 20 }, { 384, 317, 51, 20 }, { 435, 317, 38, 20 },
-        { 473, 329, 64, 20 }, { 537, 343, 13, 20 }, { 550, 351, 38, 20 },
-        { 588, 351, 26, 20 }, { 614, 361, 26, 20 },
-        { 0, 361, 38, 20 }, { 38, 367, 26, 20 }, { 64, 380, 25, 20 },
-        { 89, 380, 13, 20 }, { 102, 391, 13, 20 }, { 115, 405, 25, 20 },
-        { 140, 416, 26, 20 }, { 166, 416, 26, 20 }, { 192, 423, 25, 20 },
-        { 217, 423, 26, 20 }, { 243, 430, 51, 20 }, { 294, 430, 51, 20 },
-        { 345, 438, 58, 20 }, { 403, 438, 57, 20 }, { 460, 447, 39, 20 },
-        { 499, 455, 25, 20 }, { 524, 463, 64, 20 }, { 588, 463, 52, 20 }
+    LiquidAmmoniaBorder liquidAmmoniaBordersRec[20] = {
+        {0,298,142,20},{142,302,114,20},{256,306,127,20},{383,317,81,20},{464,329,67,20},
+        {531,343,18,20},{548,351,58,20},{606,361,34,20},{0,361,39,20},{39,367,31,20},
+        {70,380,35,20},{105,391,16,20},{121,405,30,20},{151,416,44,20},{195,423,59,20},
+        {254,430,96,20},{350,438,118,20},{468,447,38,20},{506,455,21,20},{527,463,113,17}
     };
 
     for (int i = 0; i < HydroArcha.maxLiquidAmmoniaBorders; i++)
     {
         HydroArcha.liquidAmmoniaBorder[i] = liquidAmmoniaBordersRec[i];
     }
+    
 }
 
 int main(int argc, char **argv)
@@ -298,11 +311,17 @@ int main(int argc, char **argv)
             {
                 GRRLIB_DrawImg(0,0,menu.menuScreen,0,1,1,0xFFFFFFFF);
                 GRRLIB_PrintfTTF(300-26,100,debugFont,"Abaron Fisshingu",26, 0xFFFFFFFF);
-                GRRLIB_PrintfTTF(300-26,300,debugFont,"Press A to Start",26, 0xFFFFFFFF);
+                GRRLIB_PrintfTTF(300-26,200,debugFont,"Press A to Start",26, 0xFFFFFFFF);
+                GRRLIB_PrintfTTF(300-26,300,debugFont,"Press + to Instructions",26, 0xFFFFFFFF);
                 if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_A)
                 {
                     menuState.start =0;
                     menuState.planetSelection =1;
+                }
+                if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_PLUS)
+                {
+                    menuState.start =0;
+                    menuState.instructionsAndCredits =1;
                 }
             }
             else if(menuState.planetSelection ==1)
@@ -312,12 +331,12 @@ int main(int argc, char **argv)
                 GRRLIB_DrawImg(450,48,menu.planetStorage[0].planetOverworld,0,0.2,0.2,0xFFFFFFFF);
                 GRRLIB_DrawImg(440,36,border,0,1,1,0xFFFFFFFF);
                 GRRLIB_PrintfTTF(476-26,150,debugFont,menu.planetStorage[0].text.c_str(),16, 0xFFFFFFFF);
-                GRRLIB_DrawImg(20,440,dPad,0,1,1,0xFFFFFFFF);
-                GRRLIB_PrintfTTF(45,440,debugFont,"Choose The Planet",16, 0xFFFFFFFF);
-                GRRLIB_DrawImg(220,440,aButton,0,1,1,0xFFFFFFFF);
-                GRRLIB_PrintfTTF(245,440,debugFont,"Confirm The Planet",16, 0xFFFFFFFF);
-                GRRLIB_DrawImg(420,440,bButton,0,1,1,0xFFFFFFFF);
-                GRRLIB_PrintfTTF(445,440,debugFont,"Return To Start",16, 0xFFFFFFFF);
+                GRRLIB_DrawImg(15,440,dPad,0,1,1,0xFFFFFFFF);
+                GRRLIB_PrintfTTF(40,440,debugFont,"Choose The Planet",16, 0xFFFFFFFF);
+                GRRLIB_DrawImg(225,440,aButton,0,1,1,0xFFFFFFFF);
+                GRRLIB_PrintfTTF(250,440,debugFont,"Confirm The Planet",16, 0xFFFFFFFF);
+                GRRLIB_DrawImg(435,440,bButton,0,1,1,0xFFFFFFFF);
+                GRRLIB_PrintfTTF(455,440,debugFont,"Return To Start",16, 0xFFFFFFFF);
                 for(int i=0;i<4;i++)
                 {
                     GRRLIB_DrawImg(menu.menuPointer[i].positionX+menu.menuPointer[i].modifierX,menu.menuPointer[i].positionY+menu.menuPointer[i].modifierY,menuPointer,menu.menuPointer[i].rotation,1,1,0xFFFFFFFF);
@@ -332,6 +351,47 @@ int main(int argc, char **argv)
                 {
                     menuState.start =1;
                     menuState.planetSelection =0;
+                }
+            }
+            else if(menuState.instructionsAndCredits ==1)
+            {
+                GRRLIB_PrintfTTF(280,80,debugFont,"Instructions",16, 0xFFFFFFFF);
+
+                GRRLIB_DrawImg(50,120,aButton,0,1,1,0xFFFFFFFF);
+                GRRLIB_PrintfTTF(75,120,debugFont,"Launch the hook and reel the fish",12, 0xFFFFFFFF);
+
+                GRRLIB_DrawImg(50,150,bButton,0,1,1,0xFFFFFFFF);
+                GRRLIB_PrintfTTF(75,150,debugFont,"Use to start catching a fish",12, 0xFFFFFFFF);
+
+                GRRLIB_DrawImg(50,180,dPad,0,1,1,0xFFFFFFFF);
+                GRRLIB_PrintfTTF(75,180,debugFont,"Move your fishing rod",12, 0xFFFFFFFF);
+
+                GRRLIB_DrawImg(50,210,oneButton,0,1,1,0xFFFFFFFF);
+                GRRLIB_PrintfTTF(75,210,debugFont,"Retract your hook",12, 0xFFFFFFFF);
+
+                GRRLIB_DrawImg(50,240,twoButton,0,1,1,0xFFFFFFFF);
+                GRRLIB_PrintfTTF(75,240,debugFont,"Currently does Nothing",12, 0xFFFFFFFF);
+
+                GRRLIB_DrawImg(50,270,plusButton,0,1,1,0xFFFFFFFF);
+                GRRLIB_PrintfTTF(75,270,debugFont,"Pauses the game",12, 0xFFFFFFFF);
+
+                GRRLIB_DrawImg(50,300,minusButton,0,1,1,0xFFFFFFFF);
+                GRRLIB_PrintfTTF(75,300,debugFont,"Pauses the game",12, 0xFFFFFFFF);
+
+                GRRLIB_DrawImg(50,330,homeButton,0,1,1,0xFFFFFFFF);
+                GRRLIB_PrintfTTF(75,330,debugFont,"Quit the game",12, 0xFFFFFFFF);
+
+                GRRLIB_DrawImg(50,360,wiiRemote,0,1,1,0xFFFFFFFF);
+                GRRLIB_PrintfTTF(75,360,debugFont,"Pull the remote up when a fish got your hook",12, 0xFFFFFFFF);
+                GRRLIB_PrintfTTF(75,370,debugFont,"Swipe your remote left and right to fight against the fish moves(the arrows)",12, 0xFFFFFFFF);
+                GRRLIB_PrintfTTF(50,390,debugFont,"Credits to Beyond, MegaDestruction and Technicolor Combustion for the Music",12, 0xFFFFFFFF);
+                GRRLIB_PrintfTTF(50,420,debugFont,"Made in GRRLIB",12, 0xFFFFFFFF);
+                GRRLIB_PrintfTTF(50,450,debugFont,"Press B to go back",16, 0xFFFFFFFF);
+                
+                if (WPAD_ButtonsDown(WPAD_CHAN_0) & WPAD_BUTTON_B)
+                {
+                    menuState.start =1;
+                    menuState.instructionsAndCredits =0;
                 }
             }
         }
@@ -419,7 +479,13 @@ int main(int argc, char **argv)
                         }
                         else
                         {
-                        GRRLIB_DrawImg(HydroArcha.fishStorage[i].positionX,HydroArcha.fishStorage[i].positionY,HydroArcha.fishMarker,0, 1, 1, 0xFFFFFFFF);
+                            if(HydroArcha.fishStorage[i].monster ==1)
+                            {
+                                GRRLIB_DrawImg(HydroArcha.fishStorage[i].positionX,HydroArcha.fishStorage[i].positionY,HydroArcha.monsterFishMarker,0, 1, 1, 0xFFFFFFFF);
+                            }
+                            else{
+                                GRRLIB_DrawImg(HydroArcha.fishStorage[i].positionX,HydroArcha.fishStorage[i].positionY,HydroArcha.fishMarker,0, 1, 1, 0xFFFFFFFF);
+                            }
                         }
                     }
                 }
@@ -437,7 +503,7 @@ int main(int argc, char **argv)
                         }
                         else
                         {
-                            hookStorage[0].IsCollidingWithLiquidAmmoniaSpots(HydroArcha.liquidAmmoniaSpots, HydroArcha.maxLiquidAmmoniaSpots);
+                            hookStorage[0].CollidingInAmmonia(HydroArcha.liquidAmmoniaSpots,HydroArcha.liquidAmmoniaBorder, HydroArcha.maxLiquidAmmoniaSpots,HydroArcha.maxLiquidAmmoniaBorders);
                         }     
                         for(int i=0;i<HydroArcha.maxFish;i++)
                         {

@@ -3,6 +3,7 @@
 
 #include <grrlib.h>
 #include "LiquidAmmoniaSpots.h"
+#include "LiquidAmmoniaBorders.h"
 
 class Hook {
 public:
@@ -29,18 +30,28 @@ public:
             }
     }
 
-    void IsCollidingWithLiquidAmmoniaSpots(LiquidAmmoniaSpot liquidAmmoniaSpots[], int maxLiquidAmmoniaSpots)
+    void CollidingInAmmonia(LiquidAmmoniaSpot liquidAmmoniaSpots[],LiquidAmmoniaBorder liquidAmmoniaBorders[], int maxLiquidAmmoniaSpots, int maxLiquidAmmoniaBorders)
     {
         for (int i = 0; i < maxLiquidAmmoniaSpots; i++)
         {
             if (GRRLIB_RectOnRect(
-                    liquidAmmoniaSpots[i].positionX, liquidAmmoniaSpots[i].positionY,
-                    liquidAmmoniaSpots[i].sizeX, liquidAmmoniaSpots[i].sizeY,
+            liquidAmmoniaSpots[i].positionX, liquidAmmoniaSpots[i].positionY,
+            liquidAmmoniaSpots[i].sizeX, liquidAmmoniaSpots[i].sizeY,
+            positionX, positionY, sizeX, sizeY))
+            {
+                /*for(int j = 0;j< maxLiquidAmmoniaBorders;j++)
+                {
+                    if(GRRLIB_RectOnRect(liquidAmmoniaBorders[j].positionX, liquidAmmoniaBorders[j].positionY,
+                    liquidAmmoniaBorders[j].sizeX, liquidAmmoniaBorders[j].sizeY,
                     positionX, positionY, sizeX, sizeY))
                     {
-                        placed =1;
-                       return; 
+                        reset();
+                        return;
                     }
+                }*/
+                placed =1;
+                return; 
+            }
            
             
         }
