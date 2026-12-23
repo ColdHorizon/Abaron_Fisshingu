@@ -384,7 +384,7 @@ int main(int argc, char **argv)
                 GRRLIB_DrawImg(50,360,wiiRemote,0,1,1,0xFFFFFFFF);
                 GRRLIB_PrintfTTF(75,360,debugFont,"Pull the remote up when a fish got your hook",12, 0xFFFFFFFF);
                 GRRLIB_PrintfTTF(75,370,debugFont,"Swipe your remote left and right to fight against the fish moves(the arrows)",12, 0xFFFFFFFF);
-                GRRLIB_PrintfTTF(50,390,debugFont,"Credits to Beyond, MegaDestruction and Technicolor Combustion for the Music",12, 0xFFFFFFFF);
+                GRRLIB_PrintfTTF(50,390,debugFont,"Credits to Beyond, Zilly Mike and christofori for the Music",12, 0xFFFFFFFF);
                 GRRLIB_PrintfTTF(50,420,debugFont,"Made in GRRLIB",12, 0xFFFFFFFF);
                 GRRLIB_PrintfTTF(50,450,debugFont,"Press B to go back",16, 0xFFFFFFFF);
                 
